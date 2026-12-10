@@ -180,4 +180,66 @@
     });
   }
 
+  /* ---------- Reduced motion helper ---------- */
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------- Hero role typewriter ---------- */
+  var typer = document.getElementById("roleTyper");
+  if (typer && !reducedMotion.matches) {
+    var phrases = ["Backend Developer", "Software Developer", "Full-Stack Developer"];
+    var phraseIdx = 0;
+    var charIdx = phrases[0].length;
+    var deleting = false;
+    (function tick() {
+      var word = phrases[phraseIdx];
+      typer.textContent = word.slice(0, charIdx);
+      var delay = deleting ? 38 : 72;
+      if (!deleting && charIdx === word.length) { delay = 1700; deleting = true; }
+      else if (deleting && charIdx === 0) {
+        deleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+        delay = 320;
+      } else {
+        charIdx += deleting ? -1 : 1;
+      }
+      setTimeout(tick, delay);
+    })();
+  }
+
+  /* ---------- Scroll progress bar + back-to-top button ---------- */
+  var progressBar = document.getElementById("scrollProgress");
+  var backTop = document.getElementById("backTop");
+  var scrollTicking = false;
+  function onScroll() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(function () {
+      scrollTicking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+      if (progressBar) progressBar.style.width = pct + "%";
+      if (backTop) backTop.classList.toggle("show", window.scrollY > 600);
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  if (backTop) {
+    backTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
+    });
+  }
+
+  /* ---------- 3D tilt on cards (fine-pointer devices only) ---------- */
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reducedMotion.matches) {
+    document.querySelectorAll(".project-card, .skill-card, .mini-card, .edu-card").forEach(function (card) {
+      card.addEventListener("mousemove", function (e) {
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform =
+          "perspective(900px) rotateX(" + (py * -5).toFixed(2) + "deg) rotateY(" + (px * 5).toFixed(2) + "deg) translateY(-3px)";
+      });
+      card.addEventListener("mouseleave", function () { card.style.transform = ""; });
+    });
+  }
 })();

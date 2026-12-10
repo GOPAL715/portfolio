@@ -21,6 +21,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- ============ HEADER ============ -->
   <header class="site-header" id="top">
@@ -55,7 +56,7 @@
         <div class="hero-copy reveal">
           <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Software Developer Intern @ Leadrat Real Estate CRM</p>
           <h1>Gopal Gudipati<span class="accent">.</span></h1>
-          <p class="hero-role">Backend Developer <span aria-hidden="true">/</span> Software Developer</p>
+          <p class="hero-role" aria-label="Backend Developer / Software Developer"><span id="roleTyper" aria-hidden="true">Backend Developer</span><span class="caret" aria-hidden="true"></span></p>
           <p class="hero-lede">
             M.Tech Computer Science graduate and Backend Developer. I build secure Spring Boot REST APIs
             with React frontends and PostgreSQL — plus AI features like machine-learning models and
@@ -412,6 +413,10 @@
       </nav>
     </div>
   </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+  </button>
 
   <script src="script.js" defer></script>
 </body>
