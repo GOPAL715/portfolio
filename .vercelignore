@@ -1,0 +1,5 @@
+.openai
+dist
+.git
+README.md
+*.tar.gz
