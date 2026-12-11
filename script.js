@@ -89,6 +89,10 @@
           card.classList.toggle("is-hidden", !matches);
           if (matches) card.classList.add("visible");
         });
+        if (kind === "project") {
+          var moreVisible = document.querySelector(".more-projects [data-category]:not(.is-hidden)");
+          if (moreVisible) document.querySelector(".more-projects").open = true;
+        }
       });
     });
   }
@@ -125,7 +129,7 @@
     return document.querySelector(".main-nav a.nav-active");
   }
 
-  var sections = ["home", "about", "skills", "experience", "play", "projects", "education", "contact"]
+  var sections = ["home", "projects", "experience", "skills", "about", "play", "education", "contact"]
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
   if ("IntersectionObserver" in window && sections.length) {

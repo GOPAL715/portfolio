@@ -70,11 +70,11 @@
       </a>
       <nav class="main-nav" id="mainNav" aria-label="Primary">
         <span class="nav-pill" id="navPill" aria-hidden="true"></span>
-        <a href="#about" data-nav>About</a>
-        <a href="#skills" data-nav>Skills</a>
-        <a href="#experience" data-nav>Experience</a>
-        <a href="#play" data-nav>Play</a>
         <a href="#projects" data-nav>Projects</a>
+        <a href="#experience" data-nav>Experience</a>
+        <a href="#skills" data-nav>Skills</a>
+        <a href="#about" data-nav>About</a>
+        <a href="#play" data-nav>Play</a>
         <a href="#education" data-nav>Education</a>
         <a href="#contact" data-nav>Contact</a>
       </nav>
@@ -94,17 +94,16 @@
       <div class="container hero-grid">
         <div class="hero-copy reveal">
           <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Software Developer Intern @ Leadrat Real Estate CRM</p>
-          <h1>Gopal Gudipati<span class="accent">.</span></h1>
+          <h1>Hi, I&rsquo;m Gopal Gudipati<span class="accent">.</span></h1>
           <p class="hero-role" aria-label="Backend Developer / Software Developer"><span id="roleTyper" aria-hidden="true">Backend Developer</span><span class="caret" aria-hidden="true"></span></p>
           <p class="hero-lede">
-            M.Tech Computer Science graduate and Backend Developer. I build secure Spring Boot REST APIs
-            with React frontends and PostgreSQL, plus AI features like machine-learning models and
-            LLM-powered coaching, and Cyber-Heist, a server-authoritative multiplayer puzzle game
-            with WebSocket duels.
+            Java and Spring Boot developer specializing in secure REST APIs, PostgreSQL and authentication,
+            with full-stack applications in React. Currently gaining enterprise CRM experience at Leadrat
+            Real Estate CRM, and shipping my own products like Cyber-Heist and Smart Todo.
           </p>
           <div class="hero-actions">
             <a href="#projects" class="btn btn-accent">View Projects</a>
-            <a href="#contact" class="btn btn-outline">Get in Touch</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
             <a href="Gopal-Gudipati-Resume.pdf" download="Gopal-Gudipati-Resume.pdf" class="btn btn-outline">Download Résumé ↓</a>
           </div>
           <div class="social-row" aria-label="Social links">
@@ -123,8 +122,236 @@
           </div>
           <a class="availability" href="#contact"><span class="status-dot" aria-hidden="true"></span> Open to Backend Developer roles, Remote · Hybrid · On-site</a>
           <div class="chip-list hero-tech" aria-label="Core technologies">
-            <span>Java</span><span>Spring Boot</span><span>REST APIs</span><span>React</span><span>PostgreSQL</span><span>Supabase</span><span>Docker</span><span>AI / ML</span><span>JWT Security</span><span>WebSockets</span>
+            <span>Java</span><span>Spring Boot</span><span>PostgreSQL</span><span>REST APIs</span><span>Docker</span><span>JWT Security</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">01: Projects</p>
+          <h2>Featured work.</h2>
+          <p class="section-sub">A live multiplayer game, full-stack platforms, a production task app, and a machine-learning research project, most with live demos.</p>
+        </header>
+        <div class="filter-row reveal" role="group" aria-label="Filter projects by type">
+          <button class="filter-btn active" data-project-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" data-project-filter="fullstack" aria-pressed="false">Full-Stack</button>
+          <button class="filter-btn" data-project-filter="frontend" aria-pressed="false">Frontend</button>
+          <button class="filter-btn" data-project-filter="ml" aria-pressed="false">ML / AI</button>
+          <button class="filter-btn" data-project-filter="java" aria-pressed="false">Java</button>
+        </div>
+        <div class="projects-grid" id="projectsGrid">
+
+          <article class="project-card project-featured reveal" data-category="fullstack java">
+            <div class="project-top">
+              <span class="project-badge">Featured · Full-Stack Game</span>
+              <span class="project-links">
+                <a href="https://github.com/GOPAL715/Cyber-Heist" target="_blank" rel="noopener">Code ↗</a>
+                <a href="https://cyber-heist-nine.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
+                <a href="#play">Play Teaser ↓</a>
+              </span>
+            </div>
+            <img class="project-shot" src="project-shots/cyber-heist.jpg" alt="Cyber-Heist login screen: Jack in, start your run" width="1152" height="720" loading="lazy" />
+            <h3>Cyber-Heist: Server-Authoritative Multiplayer Puzzle Game</h3>
+            <p>
+              A cyberpunk browser game on a versioned Spring Boot REST API with a React 19 frontend.
+              Puzzles are generated server-side and <strong>the correct answer is never stored or sent</strong>,
+              it is re-derived from a seed, so DevTools and database dumps leak nothing. Includes JWT auth
+              with rotating refresh cookies, progression, boss encounters, <strong>WebSocket duels with
+              matchmaking</strong> and weekly tournaments across 22 shipped phases.
+            </p>
+            <ul class="chip-list"><li>Java</li><li>Spring Boot</li><li>Spring Security · JWT</li><li>React 19</li><li>TypeScript</li><li>PostgreSQL</li><li>Flyway</li><li>WebSockets</li><li>Tailwind CSS</li><li>Vite</li></ul>
+          </article>
+
+          <article class="project-card reveal" data-category="fullstack java">
+            <div class="project-top">
+              <span class="project-badge">Full-Stack</span>
+              <span class="project-links">
+                <a href="https://github.com/GOPAL715/Stay-Nest" target="_blank" rel="noopener">Code ↗</a>
+                <a href="https://stay-nest-delta.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
+              </span>
+            </div>
+            <img class="project-shot" src="project-shots/staynest.jpg" alt="StayNest home page with destination search" width="1152" height="720" loading="lazy" />
+            <h3>StayNest: Full-Stack Property Rental Platform</h3>
+            <p>
+              An Airbnb-style rental platform with separate customer and admin/host applications.
+              Role-based workflows for <strong>Guests, Hosts, Property Managers, and Admins</strong>,
+              property listings, search, bookings, availability, and moderation, secured with JWT
+              authentication via Spring Security and persisted with Spring Data JPA/Hibernate on PostgreSQL.
+            </p>
+            <ul class="chip-list"><li>Java 25</li><li>Spring Boot 4</li><li>React 19</li><li>PostgreSQL</li><li>JWT + Spring Security</li><li>TanStack Query</li><li>Tailwind CSS</li><li>Liquibase</li><li>Docker Compose</li><li>JUnit 5 · Mockito</li></ul>
+          </article>
+
+          <article class="project-card reveal" data-category="fullstack java ml">
+            <div class="project-top">
+              <span class="project-badge">Full-Stack + AI</span>
+              <span class="project-links"><a href="https://fitness-tracker-sepia-nine.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a><span class="project-private">Private repository</span></span>
+            </div>
+            <img class="project-shot" src="project-shots/fittrack.jpg" alt="AI FitTrack sign in screen" width="1152" height="720" loading="lazy" />
+            <h3>AI FitTrack: Fitness &amp; Nutrition Platform</h3>
+            <p>
+              A multi-user fitness platform tracking training to the individual set and nutrition to the
+              individual food item, with health metrics, habits and goals. Includes an
+              <strong>AI photo food scanner</strong> with portion estimation, a backend-only AI Coach,
+              Fitbit sync and JWT auth.
+            </p>
+            <ul class="chip-list"><li>React 18</li><li>TypeScript</li><li>Vite</li><li>Spring Boot 3.3</li><li>Java 21</li><li>PostgreSQL</li><li>Flyway</li><li>JWT Auth</li><li>AI Coach</li><li>Fitbit API</li><li>Docker</li><li>PWA</li></ul>
+          </article>
+
+          <article class="project-card reveal" data-category="ml">
+            <div class="project-top">
+              <span class="project-badge">M.Tech Research · ML</span>
+              <span class="project-links"><a href="https://github.com/GOPAL715/M.Tech-Project" target="_blank" rel="noopener">Code ↗</a><a href="https://smart-air-pollution-detection.onrender.com" target="_blank" rel="noopener">Live Demo ↗</a></span>
+            </div>
+            <img class="project-shot" src="project-shots/air-pollution.jpg" alt="Smart Air Pollution Detector home page with city and date picker" width="1152" height="720" loading="lazy" />
+            <h3>Smart Air Pollution Detector</h3>
+            <p>
+              A Flask web application that predicts air-pollution levels using supervised machine
+              learning. Trained and compared Logistic Regression, Random Forest, Decision Tree, and
+              CatBoost models, achieving <strong>92%+ accuracy</strong> after data preprocessing,
+              outlier handling, normalization, and feature selection.
+            </p>
+            <ul class="chip-list"><li>Python</li><li>Flask</li><li>scikit-learn</li><li>CatBoost</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li></ul>
+          </article>
+
+          <article class="project-card reveal" data-category="fullstack frontend">
+            <div class="project-top">
+              <span class="project-badge">Full-Stack · Production</span>
+              <span class="project-links">
+                <a href="https://github.com/GOPAL715/Smart-Todo" target="_blank" rel="noopener">Code ↗</a>
+                <a href="https://smart-todo-murex.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
+              </span>
+            </div>
+            <img class="project-shot" src="project-shots/smart-todo.jpg" alt="Smart Todo sign in page with reminders feature list" width="1152" height="720" loading="lazy" />
+            <h3>Smart Todo: Production Task Management App</h3>
+            <p>
+              A production task-management platform with auth, full CRUD, recurring tasks, sharing, tags,
+              subtasks, calendar and timezone-aware analytics. Reminders fire
+              <strong>server-side every minute</strong> via pg_cron (in-app, email, optional Web Push), so
+              they arrive even with the browser closed. Backed by Supabase PostgreSQL with row-level
+              security, shipped as a PWA, and guarded by <strong>628 automated tests</strong> in CI.
+            </p>
+            <ul class="chip-list"><li>React 18</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li><li>PostgreSQL · RLS</li><li>pg_cron Scheduler</li><li>TanStack Query</li><li>PWA</li><li>Vitest · Playwright</li></ul>
+          </article>
+
+          
+
+          
+
+        </div>
+        <details class="more-projects reveal" id="moreProjects">
+          <summary>More projects: Library Management System and Todo List (Vanilla JS)</summary>
+          <div class="projects-grid more-grid">
+<article class="project-card reveal" data-category="fullstack java">
+            <div class="project-top">
+              <span class="project-badge">Full-Stack · Java</span>
+              <span class="project-links"><a href="https://github.com/GOPAL715/Library-Management-System" target="_blank" rel="noopener">Code ↗</a></span>
+            </div>
+            <h3>Library Management System</h3>
+            <p>
+              Upload, borrow, and return books through a system designed with both frontend and
+              backend technologies, a classic CRUD application built the Java way.
+            </p>
+            <ul class="chip-list"><li>Java</li><li>Frontend + Backend</li><li>CRUD</li></ul>
+          </article>
+
+<article class="project-card reveal" data-category="frontend">
+            <div class="project-top">
+              <span class="project-badge">Frontend Basics</span>
+              <span class="project-links"><a href="https://github.com/GOPAL715/TODO-LIST" target="_blank" rel="noopener">Code ↗</a><a href="https://gopal715.github.io/TODO-LIST/" target="_blank" rel="noopener">Live Demo ↗</a></span>
+            </div>
+            <img class="project-shot" src="project-shots/todo-list.jpg" alt="Simple Todo List app with add task input" width="1152" height="720" loading="lazy" />
+            <h3>Todo List (Vanilla JS)</h3>
+            <p>A simple todo-list application built with HTML, CSS, and JavaScript, where the frontend fundamentals clicked.</p>
+            <ul class="chip-list"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+          </article>
+          </div>
+        </details>
+        <p class="section-note reveal">See everything, including ongoing experiments, on
+          <a href="https://github.com/GOPAL715?tab=repositories" target="_blank" rel="noopener">github.com/GOPAL715</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">02: Experience</p>
+          <h2>Where I&rsquo;ve worked.</h2>
+        </header>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-meta">
+              <span class="timeline-date">Jun 2026 to Present</span>
+              <span class="timeline-tag">Current role</span>
+            </div>
+            <div class="timeline-body">
+              <h3>Software Developer Intern at Leadrat Real Estate CRM</h3>
+              <p class="timeline-stack">Java · Spring Boot · React · TypeScript · PostgreSQL · Redis · Git/GitHub</p>
+              <ul>
+                <li>Build and debug features on an enterprise CRM (Java, Spring Boot, React, TypeScript, PostgreSQL), covering UI behaviour, date filtering, data handling and document workflows.</li>
+                <li>Trace issues across frontend, backend services and databases, isolate the root cause, and ship verified fixes with the team through Git/GitHub.</li>
+                <li>Work with multi-tenancy, JWT authentication, Redis caching, database migrations and microservice architecture in a production codebase.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <p class="section-note reveal">Always learning in public, explore my code and experiments on
+          <a href="https://github.com/GOPAL715" target="_blank" rel="noopener">GitHub @GOPAL715</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">03: Skills</p>
+          <h2>What I build with.</h2>
+        </header>
+        <div class="filter-row reveal" role="group" aria-label="Filter skills by category">
+          <button class="filter-btn active" data-skill-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" data-skill-filter="backend" aria-pressed="false">Backend</button>
+          <button class="filter-btn" data-skill-filter="frontend" aria-pressed="false">Frontend</button>
+          <button class="filter-btn" data-skill-filter="database" aria-pressed="false">Databases</button>
+          <button class="filter-btn" data-skill-filter="tools" aria-pressed="false">Tools &amp; DevOps</button>
+          <button class="filter-btn" data-skill-filter="quality" aria-pressed="false">Security &amp; Testing</button>
+          <button class="filter-btn" data-skill-filter="data" aria-pressed="false">Languages</button>
+          <button class="filter-btn" data-skill-filter="ai" aria-pressed="false">AI &amp; ML</button>
+        </div>
+        <div class="skills-grid" id="skillsGrid">
+          <article class="skill-card reveal" data-skill="backend">
+            <h3>Backend Development</h3>
+            <ul class="chip-list"><li>Java 25</li><li>Spring Boot 4</li><li>Spring MVC</li><li>Spring Data JPA</li><li>Hibernate</li><li>JDBC</li><li>REST APIs</li><li>Microservices</li><li>Redis Caching</li><li>Multi-tenancy</li><li>WebSockets</li><li>Server-side Scheduling</li></ul>
+          </article>
+          <article class="skill-card reveal" data-skill="database">
+            <h3>Databases</h3>
+            <ul class="chip-list"><li>PostgreSQL</li><li>MySQL</li><li>Supabase</li><li>SQL</li><li>CRUD Operations</li><li>Liquibase Migrations</li><li>Flyway Migrations</li><li>Row-Level Security</li><li>Database Design</li></ul>
+          </article>
+          <article class="skill-card reveal" data-skill="quality">
+            <h3>Security &amp; Testing</h3>
+            <ul class="chip-list"><li>Spring Security</li><li>JWT Authentication</li><li>Refresh-Token Rotation</li><li>Swagger / OpenAPI</li><li>JUnit 5</li><li>Mockito</li><li>Playwright</li><li>Vitest</li></ul>
+          </article>
+          <article class="skill-card reveal" data-skill="tools">
+            <h3>Linux &amp; Tools</h3>
+            <ul class="chip-list"><li>Git &amp; GitHub</li><li>Docker</li><li>Docker Compose</li><li>Maven</li><li>Linux</li><li>Bash / Shell</li></ul>
+          </article>
+          <article class="skill-card reveal" data-skill="frontend">
+            <h3>Frontend Development</h3>
+            <ul class="chip-list"><li>React 19</li><li>TypeScript</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>Tailwind CSS</li><li>TanStack Query</li><li>Vite</li><li>PWA</li></ul>
+          </article>
+          <article class="skill-card reveal" data-skill="data">
+            <h3>Programming Languages</h3>
+            <ul class="chip-list"><li>Java</li><li>C++</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li><li>Microsoft Excel</li></ul>
+          </article>
+          <article class="skill-card reveal" data-skill="ai">
+            <h3>AI &amp; Machine Learning</h3>
+            <ul class="chip-list"><li>Machine Learning</li><li>scikit-learn</li><li>CatBoost</li><li>Random Forest</li><li>Logistic Regression</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>Flask</li><li>LLM Integration</li><li>OpenAI APIs</li><li>AI Photo Scanning</li><li>Data Preprocessing</li><li>Model Evaluation</li></ul>
+          </article>
         </div>
       </div>
     </section>
@@ -133,7 +360,7 @@
     <section id="about" class="section">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-kicker">01: About</p>
+          <p class="section-kicker">04: About</p>
           <h2>I turn messy problems<br />into reliable backends.</h2>
         </header>
         <div class="about-grid">
@@ -189,93 +416,11 @@
       </div>
     </section>
 
-    <!-- ============ SKILLS ============ -->
-    <section id="skills" class="section section-alt">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="section-kicker">02: Skills</p>
-          <h2>What I build with.</h2>
-        </header>
-        <div class="filter-row reveal" role="group" aria-label="Filter skills by category">
-          <button class="filter-btn active" data-skill-filter="all" aria-pressed="true">All</button>
-          <button class="filter-btn" data-skill-filter="backend" aria-pressed="false">Backend</button>
-          <button class="filter-btn" data-skill-filter="frontend" aria-pressed="false">Frontend</button>
-          <button class="filter-btn" data-skill-filter="database" aria-pressed="false">Databases</button>
-          <button class="filter-btn" data-skill-filter="tools" aria-pressed="false">Tools &amp; DevOps</button>
-          <button class="filter-btn" data-skill-filter="quality" aria-pressed="false">Security &amp; Testing</button>
-          <button class="filter-btn" data-skill-filter="data" aria-pressed="false">Languages</button>
-          <button class="filter-btn" data-skill-filter="ai" aria-pressed="false">AI &amp; ML</button>
-        </div>
-        <div class="skills-grid" id="skillsGrid">
-          <article class="skill-card reveal" data-skill="backend">
-            <h3>Backend Development</h3>
-            <ul class="chip-list"><li>Java 25</li><li>Spring Boot 4</li><li>Spring MVC</li><li>Spring Data JPA</li><li>Hibernate</li><li>JDBC</li><li>REST APIs</li><li>Microservices</li><li>Redis Caching</li><li>Multi-tenancy</li><li>WebSockets</li><li>Server-side Scheduling</li></ul>
-          </article>
-          <article class="skill-card reveal" data-skill="frontend">
-            <h3>Frontend Development</h3>
-            <ul class="chip-list"><li>React 19</li><li>TypeScript</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>Tailwind CSS</li><li>TanStack Query</li><li>Vite</li><li>PWA</li></ul>
-          </article>
-          <article class="skill-card reveal" data-skill="database">
-            <h3>Databases</h3>
-            <ul class="chip-list"><li>PostgreSQL</li><li>MySQL</li><li>Supabase</li><li>SQL</li><li>CRUD Operations</li><li>Liquibase Migrations</li><li>Flyway Migrations</li><li>Row-Level Security</li><li>Database Design</li></ul>
-          </article>
-          <article class="skill-card reveal" data-skill="tools">
-            <h3>Linux &amp; Tools</h3>
-            <ul class="chip-list"><li>Git &amp; GitHub</li><li>Docker</li><li>Docker Compose</li><li>Maven</li><li>Linux</li><li>Bash / Shell</li></ul>
-          </article>
-          <article class="skill-card reveal" data-skill="quality">
-            <h3>Security &amp; Testing</h3>
-            <ul class="chip-list"><li>Spring Security</li><li>JWT Authentication</li><li>Refresh-Token Rotation</li><li>Swagger / OpenAPI</li><li>JUnit 5</li><li>Mockito</li><li>Playwright</li><li>Vitest</li></ul>
-          </article>
-          <article class="skill-card reveal" data-skill="data">
-            <h3>Programming Languages</h3>
-            <ul class="chip-list"><li>Java</li><li>C++</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li><li>Microsoft Excel</li></ul>
-          </article>
-          <article class="skill-card reveal" data-skill="ai">
-            <h3>AI &amp; Machine Learning</h3>
-            <ul class="chip-list"><li>Machine Learning</li><li>scikit-learn</li><li>CatBoost</li><li>Random Forest</li><li>Logistic Regression</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>Flask</li><li>LLM Integration</li><li>OpenAI APIs</li><li>AI Photo Scanning</li><li>Data Preprocessing</li><li>Model Evaluation</li></ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ EXPERIENCE ============ -->
-    <section id="experience" class="section">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="section-kicker">03: Experience</p>
-          <h2>Where I&rsquo;ve worked.</h2>
-        </header>
-        <div class="timeline">
-          <article class="timeline-item reveal">
-            <div class="timeline-meta">
-              <span class="timeline-date">Jun 2026 to Present</span>
-              <span class="timeline-tag">Current role</span>
-            </div>
-            <div class="timeline-body">
-              <h3>Software Developer Intern at Leadrat Real Estate CRM</h3>
-              <p class="timeline-stack">Java · Spring Boot · React · TypeScript · PostgreSQL · Redis · Git/GitHub</p>
-              <ul>
-                <li>Working on an enterprise CRM application using Java, Spring Boot, React, TypeScript, and PostgreSQL.</li>
-                <li>Debugging and resolving issues involving UI behaviour, date filtering, data handling, and document workflows.</li>
-                <li>Collaborating with the team using Git and GitHub in an enterprise software development environment.</li>
-                <li>Working with multi-tenancy, JWT authentication, Redis caching, database migrations, and microservice architecture.</li>
-                <li>Analysing application behaviour and troubleshooting issues across backend services, databases, and frontend workflows.</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-        <p class="section-note reveal">Always learning in public, explore my code and experiments on
-          <a href="https://github.com/GOPAL715" target="_blank" rel="noopener">GitHub @GOPAL715</a>.
-        </p>
-      </div>
-    </section>
-
     <!-- ============ PLAY TEASER ============ -->
-    <section id="play" class="section">
+    <section id="play" class="section section-alt">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-kicker">04: Play the Proof</p>
+          <p class="section-kicker">05: Play the Proof</p>
           <h2>Cyber-Heist, in miniature.</h2>
           <p class="section-sub">Don&rsquo;t take my word for the puzzle engine. Try it. Sixty seconds, four puzzle families, answers checked instantly. In the real game the server generates every puzzle and the answer is never stored or sent; it&rsquo;s re-derived from a seed. This teaser runs entirely in your browser.</p>
         </header>
@@ -307,145 +452,6 @@
       </div>
     </section>
 
-    <!-- ============ PROJECTS ============ -->
-    <section id="projects" class="section section-alt">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="section-kicker">05: Projects</p>
-          <h2>Featured work.</h2>
-          <p class="section-sub">A live multiplayer game, full-stack platforms, a production task app, and a machine-learning research project, most with live demos.</p>
-        </header>
-        <div class="filter-row reveal" role="group" aria-label="Filter projects by type">
-          <button class="filter-btn active" data-project-filter="all" aria-pressed="true">All</button>
-          <button class="filter-btn" data-project-filter="fullstack" aria-pressed="false">Full-Stack</button>
-          <button class="filter-btn" data-project-filter="frontend" aria-pressed="false">Frontend</button>
-          <button class="filter-btn" data-project-filter="ml" aria-pressed="false">ML / AI</button>
-          <button class="filter-btn" data-project-filter="java" aria-pressed="false">Java</button>
-        </div>
-        <div class="projects-grid" id="projectsGrid">
-
-          <article class="project-card project-featured reveal" data-category="fullstack java">
-            <div class="project-top">
-              <span class="project-badge">Featured · Full-Stack Game</span>
-              <span class="project-links">
-                <a href="https://github.com/GOPAL715/Cyber-Heist" target="_blank" rel="noopener">Code ↗</a>
-                <a href="https://cyber-heist-nine.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
-                <a href="#play">Play Teaser ↓</a>
-              </span>
-            </div>
-            <h3>Cyber-Heist: Server-Authoritative Multiplayer Puzzle Game</h3>
-            <p>
-              A cyberpunk browser game on a versioned Spring Boot REST API with a React 19 SPA.
-              Missions are server-generated puzzles, cipher, sequence, pattern, logic, timed,
-              anagram, arithmetic, where <strong>the correct answer is never stored or sent</strong>:
-              it&rsquo;s re-derived from a seed on the server, so neither DevTools nor a database dump
-              can leak it. Ships JWT auth with rotating refresh cookies, XP/level/energy progression,
-              a skill tree, boss encounters, shop &amp; inventory, achievements, daily challenges,
-              <strong>WebSocket async duels with matchmaking</strong>, and weekly tournament seasons,
-              22 phases built and deployed.
-            </p>
-            <ul class="chip-list"><li>Java</li><li>Spring Boot</li><li>Spring Security · JWT</li><li>React 19</li><li>TypeScript</li><li>PostgreSQL</li><li>Flyway</li><li>WebSockets</li><li>Tailwind CSS</li><li>Vite</li></ul>
-          </article>
-
-          <article class="project-card reveal" data-category="fullstack java">
-            <div class="project-top">
-              <span class="project-badge">Full-Stack</span>
-              <span class="project-links">
-                <a href="https://github.com/GOPAL715/Stay-Nest" target="_blank" rel="noopener">Code ↗</a>
-                <a href="https://stay-nest-delta.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
-              </span>
-            </div>
-            <h3>StayNest: Full-Stack Property Rental Platform</h3>
-            <p>
-              An Airbnb-style rental platform with separate customer and admin/host applications.
-              Role-based workflows for <strong>Guests, Hosts, Property Managers, and Admins</strong>,
-              property listings, search, bookings, availability, and moderation, secured with JWT
-              authentication via Spring Security and persisted with Spring Data JPA/Hibernate on PostgreSQL.
-            </p>
-            <ul class="chip-list"><li>Java 25</li><li>Spring Boot 4</li><li>React 19</li><li>PostgreSQL</li><li>JWT + Spring Security</li><li>TanStack Query</li><li>Tailwind CSS</li><li>Liquibase</li><li>Docker Compose</li><li>JUnit 5 · Mockito</li></ul>
-          </article>
-
-          <article class="project-card reveal" data-category="fullstack java ml">
-            <div class="project-top">
-              <span class="project-badge">Full-Stack + AI</span>
-              <span class="project-links"><a href="https://fitness-tracker-sepia-nine.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a><span class="project-private">Private repository</span></span>
-            </div>
-            <h3>AI FitTrack: Fitness &amp; Nutrition Platform</h3>
-            <p>
-              A multi-user fitness platform that tracks training down to the individual set, nutrition
-              down to the individual food item, health metrics, habits, and goals, turning it all into
-              explainable insights and <strong>AI-assisted coaching</strong>. Includes set-level workout
-              logging, an <strong>AI photo food scanner</strong> with portion estimation, an AI Coach
-              (OpenAI-compatible provider invoked only by the backend), Fitbit health sync, and JWT auth.
-            </p>
-            <ul class="chip-list"><li>React 18</li><li>TypeScript</li><li>Vite</li><li>Spring Boot 3.3</li><li>Java 21</li><li>PostgreSQL</li><li>Flyway</li><li>JWT Auth</li><li>AI Coach</li><li>Fitbit API</li><li>Docker</li><li>PWA</li></ul>
-          </article>
-
-          <article class="project-card reveal" data-category="ml">
-            <div class="project-top">
-              <span class="project-badge">M.Tech Research · ML</span>
-              <span class="project-links"><a href="https://github.com/GOPAL715/M.Tech-Project" target="_blank" rel="noopener">Code ↗</a><a href="https://smart-air-pollution-detection.onrender.com" target="_blank" rel="noopener">Live Demo ↗</a></span>
-            </div>
-            <h3>Smart Air Pollution Detector</h3>
-            <p>
-              A Flask web application that predicts air-pollution levels using supervised machine
-              learning. Trained and compared Logistic Regression, Random Forest, Decision Tree, and
-              CatBoost models, achieving <strong>92%+ accuracy</strong> after data preprocessing,
-              outlier handling, normalization, and feature selection.
-            </p>
-            <ul class="chip-list"><li>Python</li><li>Flask</li><li>scikit-learn</li><li>CatBoost</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li></ul>
-          </article>
-
-          <article class="project-card reveal" data-category="fullstack frontend">
-            <div class="project-top">
-              <span class="project-badge">Full-Stack · Production</span>
-              <span class="project-links">
-                <a href="https://github.com/GOPAL715/Smart-Todo" target="_blank" rel="noopener">Code ↗</a>
-                <a href="https://smart-todo-murex.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
-              </span>
-            </div>
-            <h3>Smart Todo: Production Task Management App</h3>
-            <p>
-              A production task-management platform, auth, full task CRUD, recurring tasks, sharing,
-              tags &amp; subtasks, calendar and dashboard analytics in the user&rsquo;s own timezone.
-              Reminders fire <strong>server-side every minute</strong> via a pg_cron scheduler
-              (in-app, email, and optional Web Push), so they arrive even with the browser closed.
-              Backed by Supabase PostgreSQL with row-level security, shipped as an installable PWA,
-              and guarded by <strong>628 automated tests</strong> plus pgTAP database suites in CI.
-            </p>
-            <ul class="chip-list"><li>React 18</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li><li>PostgreSQL · RLS</li><li>pg_cron Scheduler</li><li>TanStack Query</li><li>PWA</li><li>Vitest · Playwright</li></ul>
-          </article>
-
-          <article class="project-card reveal" data-category="fullstack java">
-            <div class="project-top">
-              <span class="project-badge">Full-Stack · Java</span>
-              <span class="project-links"><a href="https://github.com/GOPAL715/Library-Management-System" target="_blank" rel="noopener">Code ↗</a></span>
-            </div>
-            <h3>Library Management System</h3>
-            <p>
-              Upload, borrow, and return books through a system designed with both frontend and
-              backend technologies, a classic CRUD application built the Java way.
-            </p>
-            <ul class="chip-list"><li>Java</li><li>Frontend + Backend</li><li>CRUD</li></ul>
-          </article>
-
-          <article class="project-card reveal" data-category="frontend">
-            <div class="project-top">
-              <span class="project-badge">Frontend Basics</span>
-              <span class="project-links"><a href="https://github.com/GOPAL715/TODO-LIST" target="_blank" rel="noopener">Code ↗</a><a href="https://gopal715.github.io/TODO-LIST/" target="_blank" rel="noopener">Live Demo ↗</a></span>
-            </div>
-            <h3>Todo List (Vanilla JS)</h3>
-            <p>A simple todo-list application built with HTML, CSS, and JavaScript, where the frontend fundamentals clicked.</p>
-            <ul class="chip-list"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
-          </article>
-
-        </div>
-        <p class="section-note reveal">See everything, including ongoing experiments, on
-          <a href="https://github.com/GOPAL715?tab=repositories" target="_blank" rel="noopener">github.com/GOPAL715</a>.
-        </p>
-      </div>
-    </section>
-
     <!-- ============ EDUCATION ============ -->
     <section id="education" class="section">
       <div class="container">
@@ -455,13 +461,13 @@
         </header>
         <div class="edu-grid">
           <article class="edu-card reveal">
-            <span class="edu-date">Apr 2024</span>
+            <span class="edu-date">Completed Apr 2024</span>
             <h3>Master of Technology: Computer Science &amp; Engineering</h3>
             <p class="edu-school">Gandhi Institute of Technology and Management (GITAM)</p>
             <p class="edu-gpa">GPA: <strong>8.1</strong> · Research: Smart Air Pollution Detector (ML)</p>
           </article>
           <article class="edu-card reveal">
-            <span class="edu-date">Aug 2022</span>
+            <span class="edu-date">Completed Aug 2022</span>
             <h3>Bachelor of Technology: Food Technology</h3>
             <p class="edu-school">Dr. NTR College of Food Science and Technology</p>
             <p class="edu-gpa">GPA: <strong>7.0</strong> · The data-and-process foundation of my engineering career</p>
