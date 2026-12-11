@@ -74,7 +74,7 @@
       btn.addEventListener("click", function () {
         buttons.forEach(function (b) {
           b.classList.toggle("active", b === btn);
-          b.setAttribute("aria-selected", String(b === btn));
+          b.setAttribute("aria-pressed", String(b === btn));
         });
         var filter = btn.getAttribute(
           kind === "skill" ? "data-skill-filter" : "data-project-filter"

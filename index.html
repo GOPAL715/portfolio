@@ -9,7 +9,36 @@
   <meta property="og:title" content="Gopal Gudipati — Backend Developer" />
   <meta property="og:description" content="Java • Spring Boot • REST APIs • React • PostgreSQL — building secure, scalable backend systems." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gopal-gudipati-portfolio.vercel.app/" />
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/177768986?v=4" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Gopal Gudipati — Backend Developer" />
+  <meta name="twitter:description" content="Java • Spring Boot • REST APIs • React • PostgreSQL — building secure, scalable backend systems." />
+  <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/177768986?v=4" />
+  <meta name="theme-color" content="#0c0f0e" />
+  <link rel="canonical" href="https://gopal-gudipati-portfolio.vercel.app/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Gopal Gudipati",
+    "url": "https://gopal-gudipati-portfolio.vercel.app/",
+    "image": "https://avatars.githubusercontent.com/u/177768986?v=4",
+    "jobTitle": "Backend Developer",
+    "email": "mailto:gopalgudipati8@gmail.com",
+    "telephone": "+91-9182835241",
+    "sameAs": [
+      "https://github.com/GOPAL715",
+      "https://www.linkedin.com/in/v-s-s-s-gopal-gudipati/"
+    ],
+    "knowsAbout": ["Java", "Spring Boot", "REST APIs", "Spring Security", "JWT", "React", "TypeScript", "PostgreSQL", "MySQL", "Supabase", "Docker", "Machine Learning"],
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Gandhi Institute of Technology and Management (GITAM)" },
+      { "@type": "CollegeOrUniversity", "name": "Dr. NTR College of Food Science and Technology" }
+    ],
+    "worksFor": { "@type": "Organization", "name": "Leadrat Real Estate CRM" }
+  }
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -60,11 +89,13 @@
           <p class="hero-lede">
             M.Tech Computer Science graduate and Backend Developer. I build secure Spring Boot REST APIs
             with React frontends and PostgreSQL — plus AI features like machine-learning models and
-            LLM-powered coaching.
+            LLM-powered coaching, and Cyber-Heist, a server-authoritative multiplayer puzzle game
+            with WebSocket duels.
           </p>
           <div class="hero-actions">
             <a href="#projects" class="btn btn-accent">View Projects</a>
             <a href="#contact" class="btn btn-outline">Get in Touch</a>
+            <a href="Gopal-Gudipati-Resume.pdf" download="Gopal-Gudipati-Resume.pdf" class="btn btn-outline">Download Résumé ↓</a>
           </div>
           <div class="social-row" aria-label="Social links">
             <a href="https://github.com/GOPAL715" target="_blank" rel="noopener" aria-label="GitHub — GOPAL715 (primary)">
@@ -85,7 +116,7 @@
             </a>
           </div>
           <div class="chip-list hero-tech" aria-label="Core technologies">
-            <span>Java</span><span>Spring Boot</span><span>REST APIs</span><span>React</span><span>PostgreSQL</span><span>Docker</span><span>AI / ML</span><span>JWT Security</span>
+            <span>Java</span><span>Spring Boot</span><span>REST APIs</span><span>React</span><span>PostgreSQL</span><span>Supabase</span><span>Docker</span><span>AI / ML</span><span>JWT Security</span><span>WebSockets</span>
           </div>
         </div>
       </div>
@@ -121,6 +152,7 @@
             </p>
             <div class="about-points">
               <span>Currently: Software Developer Intern — Leadrat CRM (Jun 2026 – Present)</span>
+              <span>Latest build: Cyber-Heist — server-authoritative puzzle game with WebSocket duels (22 phases shipped, live demo)</span>
               <span>Open to: Backend Developer / Software Developer opportunities — Remote · Hybrid · On-site</span>
             </div>
           </div>
@@ -157,28 +189,28 @@
           <p class="section-kicker">02 — Skills</p>
           <h2>What I build with.</h2>
         </header>
-        <div class="filter-row reveal" role="tablist" aria-label="Filter skills by category">
-          <button class="filter-btn active" data-skill-filter="all" role="tab" aria-selected="true">All</button>
-          <button class="filter-btn" data-skill-filter="backend" role="tab" aria-selected="false">Backend</button>
-          <button class="filter-btn" data-skill-filter="frontend" role="tab" aria-selected="false">Frontend</button>
-          <button class="filter-btn" data-skill-filter="database" role="tab" aria-selected="false">Databases</button>
-          <button class="filter-btn" data-skill-filter="tools" role="tab" aria-selected="false">Tools &amp; DevOps</button>
-          <button class="filter-btn" data-skill-filter="quality" role="tab" aria-selected="false">Security &amp; Testing</button>
-          <button class="filter-btn" data-skill-filter="data" role="tab" aria-selected="false">Languages</button>
-          <button class="filter-btn" data-skill-filter="ai" role="tab" aria-selected="false">AI &amp; ML</button>
+        <div class="filter-row reveal" role="group" aria-label="Filter skills by category">
+          <button class="filter-btn active" data-skill-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" data-skill-filter="backend" aria-pressed="false">Backend</button>
+          <button class="filter-btn" data-skill-filter="frontend" aria-pressed="false">Frontend</button>
+          <button class="filter-btn" data-skill-filter="database" aria-pressed="false">Databases</button>
+          <button class="filter-btn" data-skill-filter="tools" aria-pressed="false">Tools &amp; DevOps</button>
+          <button class="filter-btn" data-skill-filter="quality" aria-pressed="false">Security &amp; Testing</button>
+          <button class="filter-btn" data-skill-filter="data" aria-pressed="false">Languages</button>
+          <button class="filter-btn" data-skill-filter="ai" aria-pressed="false">AI &amp; ML</button>
         </div>
         <div class="skills-grid" id="skillsGrid">
           <article class="skill-card reveal" data-skill="backend">
             <h3>Backend Development</h3>
-            <ul class="chip-list"><li>Java 25</li><li>Spring Boot 4</li><li>Spring MVC</li><li>Spring Data JPA</li><li>Hibernate</li><li>JDBC</li><li>REST APIs</li><li>Microservices</li><li>Redis Caching</li><li>Multi-tenancy</li></ul>
+            <ul class="chip-list"><li>Java 25</li><li>Spring Boot 4</li><li>Spring MVC</li><li>Spring Data JPA</li><li>Hibernate</li><li>JDBC</li><li>REST APIs</li><li>Microservices</li><li>Redis Caching</li><li>Multi-tenancy</li><li>WebSockets</li><li>Server-side Scheduling</li></ul>
           </article>
           <article class="skill-card reveal" data-skill="frontend">
             <h3>Frontend Development</h3>
-            <ul class="chip-list"><li>React 19</li><li>TypeScript</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>Tailwind CSS</li><li>TanStack Query</li></ul>
+            <ul class="chip-list"><li>React 19</li><li>TypeScript</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>Tailwind CSS</li><li>TanStack Query</li><li>Vite</li><li>PWA</li></ul>
           </article>
           <article class="skill-card reveal" data-skill="database">
             <h3>Databases</h3>
-            <ul class="chip-list"><li>PostgreSQL</li><li>MySQL</li><li>SQL</li><li>CRUD Operations</li><li>Liquibase Migrations</li><li>Database Design</li></ul>
+            <ul class="chip-list"><li>PostgreSQL</li><li>MySQL</li><li>Supabase</li><li>SQL</li><li>CRUD Operations</li><li>Liquibase Migrations</li><li>Flyway Migrations</li><li>Row-Level Security</li><li>Database Design</li></ul>
           </article>
           <article class="skill-card reveal" data-skill="tools">
             <h3>Linux &amp; Tools</h3>
@@ -186,7 +218,7 @@
           </article>
           <article class="skill-card reveal" data-skill="quality">
             <h3>Security &amp; Testing</h3>
-            <ul class="chip-list"><li>Spring Security</li><li>JWT Authentication</li><li>Swagger / OpenAPI</li><li>JUnit 5</li><li>Mockito</li></ul>
+            <ul class="chip-list"><li>Spring Security</li><li>JWT Authentication</li><li>Refresh-Token Rotation</li><li>Swagger / OpenAPI</li><li>JUnit 5</li><li>Mockito</li><li>Playwright</li><li>Vitest</li></ul>
           </article>
           <article class="skill-card reveal" data-skill="data">
             <h3>Programming Languages</h3>
@@ -238,20 +270,42 @@
         <header class="section-head reveal">
           <p class="section-kicker">04 — Projects</p>
           <h2>Featured work.</h2>
-          <p class="section-sub">Full-stack platforms, a machine-learning research project, and the smaller apps that taught me the basics — all on GitHub.</p>
+          <p class="section-sub">A live multiplayer game, full-stack platforms, a production task app, and a machine-learning research project — most with live demos.</p>
         </header>
-        <div class="filter-row reveal" role="tablist" aria-label="Filter projects by type">
-          <button class="filter-btn active" data-project-filter="all" role="tab" aria-selected="true">All</button>
-          <button class="filter-btn" data-project-filter="fullstack" role="tab" aria-selected="false">Full-Stack</button>
-          <button class="filter-btn" data-project-filter="frontend" role="tab" aria-selected="false">Frontend</button>
-          <button class="filter-btn" data-project-filter="ml" role="tab" aria-selected="false">ML / AI</button>
-          <button class="filter-btn" data-project-filter="java" role="tab" aria-selected="false">Java</button>
+        <div class="filter-row reveal" role="group" aria-label="Filter projects by type">
+          <button class="filter-btn active" data-project-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" data-project-filter="fullstack" aria-pressed="false">Full-Stack</button>
+          <button class="filter-btn" data-project-filter="frontend" aria-pressed="false">Frontend</button>
+          <button class="filter-btn" data-project-filter="ml" aria-pressed="false">ML / AI</button>
+          <button class="filter-btn" data-project-filter="java" aria-pressed="false">Java</button>
         </div>
         <div class="projects-grid" id="projectsGrid">
 
           <article class="project-card project-featured reveal" data-category="fullstack java">
             <div class="project-top">
-              <span class="project-badge">Featured · Full-Stack</span>
+              <span class="project-badge">Featured · Full-Stack Game</span>
+              <span class="project-links">
+                <a href="https://github.com/GOPAL715/Cyber-Heist" target="_blank" rel="noopener">Code ↗</a>
+                <a href="https://cyber-heist-nine.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
+              </span>
+            </div>
+            <h3>Cyber-Heist — Server-Authoritative Multiplayer Puzzle Game</h3>
+            <p>
+              A cyberpunk browser game on a versioned Spring Boot REST API with a React 19 SPA.
+              Missions are server-generated puzzles — cipher, sequence, pattern, logic, timed,
+              anagram, arithmetic — where <strong>the correct answer is never stored or sent</strong>:
+              it&rsquo;s re-derived from a seed on the server, so neither DevTools nor a database dump
+              can leak it. Ships JWT auth with rotating refresh cookies, XP/level/energy progression,
+              a skill tree, boss encounters, shop &amp; inventory, achievements, daily challenges,
+              <strong>WebSocket async duels with matchmaking</strong>, and weekly tournament seasons —
+              22 phases built and deployed.
+            </p>
+            <ul class="chip-list"><li>Java</li><li>Spring Boot</li><li>Spring Security · JWT</li><li>React 19</li><li>TypeScript</li><li>PostgreSQL</li><li>Flyway</li><li>WebSockets</li><li>Tailwind CSS</li><li>Vite</li></ul>
+          </article>
+
+          <article class="project-card reveal" data-category="fullstack java">
+            <div class="project-top">
+              <span class="project-badge">Full-Stack</span>
               <span class="project-links">
                 <a href="https://github.com/GOPAL715/Stay-Nest" target="_blank" rel="noopener">Code ↗</a>
                 <a href="https://stay-nest-delta.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
@@ -270,7 +324,7 @@
           <article class="project-card reveal" data-category="fullstack java ml">
             <div class="project-top">
               <span class="project-badge">Full-Stack + AI</span>
-              <span class="project-links"><a href="https://github.com/GOPAL715/Fitness-Tracker" target="_blank" rel="noopener">Code ↗</a></span>
+              <span class="project-links"><span class="project-private">Private repository</span></span>
             </div>
             <h3>AI FitTrack — Fitness &amp; Nutrition Platform</h3>
             <p>
@@ -298,17 +352,24 @@
             <ul class="chip-list"><li>Python</li><li>Flask</li><li>scikit-learn</li><li>CatBoost</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li></ul>
           </article>
 
-          <article class="project-card reveal" data-category="frontend">
+          <article class="project-card reveal" data-category="fullstack frontend">
             <div class="project-top">
-              <span class="project-badge">Frontend</span>
+              <span class="project-badge">Full-Stack · Production</span>
               <span class="project-links">
                 <a href="https://github.com/GOPAL715/Smart-Todo" target="_blank" rel="noopener">Code ↗</a>
                 <a href="https://smart-todo-murex.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
               </span>
             </div>
-            <h3>Smart Todo</h3>
-            <p>A TypeScript to-do application focused on a clean, fast everyday-task workflow — my modern front-end companion to the original vanilla-JS todo list below.</p>
-            <ul class="chip-list"><li>TypeScript</li><li>React-style components</li><li>Deployed on Vercel</li></ul>
+            <h3>Smart Todo — Production Task Management App</h3>
+            <p>
+              A production task-management platform — auth, full task CRUD, recurring tasks, sharing,
+              tags &amp; subtasks, calendar and dashboard analytics in the user&rsquo;s own timezone.
+              Reminders fire <strong>server-side every minute</strong> via a pg_cron scheduler
+              (in-app, email, and optional Web Push), so they arrive even with the browser closed.
+              Backed by Supabase PostgreSQL with row-level security, shipped as an installable PWA,
+              and guarded by <strong>628 automated tests</strong> plus pgTAP database suites in CI.
+            </p>
+            <ul class="chip-list"><li>React 18</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li><li>PostgreSQL · RLS</li><li>pg_cron Scheduler</li><li>TanStack Query</li><li>PWA</li><li>Vitest · Playwright</li></ul>
           </article>
 
           <article class="project-card reveal" data-category="fullstack java">
@@ -335,7 +396,7 @@
           </article>
 
         </div>
-        <p class="section-note reveal">See everything — including Cyber-Heist and ongoing experiments — on
+        <p class="section-note reveal">See everything — including ongoing experiments — on
           <a href="https://github.com/GOPAL715?tab=repositories" target="_blank" rel="noopener">github.com/GOPAL715</a>.
         </p>
       </div>
@@ -390,6 +451,7 @@
               <a href="mailto:gopalgudipati8@gmail.com">gopalgudipati8@gmail.com</a>
               <button class="copy-btn" id="copyEmail" type="button" aria-label="Copy email address">Copy</button>
             </li>
+            <li><span class="contact-label">Phone</span><a href="tel:+919182835241">+91-9182835241</a></li>
             <li><span class="contact-label">LinkedIn</span><a href="https://www.linkedin.com/in/v-s-s-s-gopal-gudipati/" target="_blank" rel="noopener">Gopal Gudipati</a></li>
             <li><span class="contact-label">GitHub</span>
               <span><a href="https://github.com/GOPAL715" target="_blank" rel="noopener">@GOPAL715</a></span>

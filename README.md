@@ -2,14 +2,21 @@
 
 Personal portfolio website for **Gopal Gudipati**, Backend Developer / Software Developer.
 
+**Live:** https://gopal-gudipati-portfolio.vercel.app/
+
 - M.Tech Computer Science & Engineering (GITAM, GPA 8.1)
 - Software Developer Intern at Leadrat Real Estate CRM (Jun 2026 – Present)
-- Stack: Java · Spring Boot · REST APIs · React 19 · TypeScript · PostgreSQL
+- Stack: Java · Spring Boot · REST APIs · React 19 · TypeScript · PostgreSQL · Supabase · WebSockets
 
 ## Sections
 
 Hero · About · Skills (filterable) · Experience · Projects (filterable, with live-demo links) ·
-Education & Certifications · Contact (email / GitHub / LinkedIn / Gmail)
+Education & Certifications · Contact (email / phone / GitHub / LinkedIn / Gmail)
+
+Featured projects (updated Dec 2026): **Cyber-Heist** (server-authoritative multiplayer puzzle game,
+Spring Boot + React 19 + WebSocket duels — live), **StayNest** (property rental platform — live),
+**Smart Todo** (production React + Supabase task app with pg_cron reminder scheduler — live),
+**AI FitTrack** (private repo), and the M.Tech ML research project.
 
 Links included: GitHub [@GOPAL715](https://github.com/GOPAL715) and
 [LinkedIn](https://www.linkedin.com/in/v-s-s-s-gopal-gudipati/).
@@ -51,3 +58,9 @@ All content lives in `index.html`; colours/fonts are in `styles.css`
 (`:root` tokens at the top); interactions (filters, scroll animations,
 mobile menu, copy-email, and the light/dark theme toggle — light palette lives
 under `:root[data-theme="light"]` in `styles.css`) are in `script.js`.
+
+The downloadable résumé (`Gopal-Gudipati-Resume.pdf`) is regenerated from the
+same content as this site — keep the project cards in both in sync when adding
+new work. `dist/` is a gitignored local copy of the deployable files; refresh
+it by copying `index.html`, `styles.css`, `script.js`, `favicon.svg`, and the
+PDF into it.
