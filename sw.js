@@ -1,5 +1,5 @@
 /* Portfolio service worker — network-first HTML, cache-first assets. Bump CACHE on releases. */
-var CACHE = "gopal-portfolio-v1";
+var CACHE = "gopal-portfolio-v2";
 var SHELL = ["./", "./index.html", "./styles.css", "./script.js", "./favicon.svg", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (e) {
