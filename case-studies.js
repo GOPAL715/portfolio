@@ -14,6 +14,7 @@
         { label: "Code on GitHub", href: "https://github.com/GOPAL715/Cyber-Heist" },
         { label: "Play the teaser", href: "/#play" }
       ],
+      article: { label: "Deep dive: the puzzle engine", href: "writing-puzzle-engine.html" },
       stats: [
         ["22", "Phases shipped"],
         ["7", "Puzzle families"],
@@ -100,6 +101,7 @@
         { label: "Live Demo", href: "https://smart-todo-murex.vercel.app" },
         { label: "Code on GitHub", href: "https://github.com/GOPAL715/Smart-Todo" }
       ],
+      article: { label: "Deep dive: the database scheduler", href: "writing-db-scheduler.html" },
       stats: [
         ["628", "Automated tests"],
         ["60s", "Scheduler interval"],
@@ -230,6 +232,12 @@
     }
   });
 
+
+  if (study.article) {
+    var art = el("a", "btn btn-accent btn-sm", study.article.label + " ↗");
+    art.href = study.article.href;
+    links.insertBefore(art, links.firstChild);
+  }
 
   var overview = document.getElementById("csOverview");
   study.overview.forEach(function (para) { overview.appendChild(el("p", "cs-body", para)); });

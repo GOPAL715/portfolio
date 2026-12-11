@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The database is the scheduler: Smart Todo reminders · Gopal Gudipati</title>
+  <meta name="description" content="How Smart Todo fires reminders server-side every minute with pg_cron, pg_net and a Supabase Edge Function, including exactly-once delivery, scheduler credentials in Vault, and timezone-correct recurrence." />
+  <meta name="author" content="Gopal Gudipati" />
+  <meta property="og:title" content="The database is the scheduler: Smart Todo reminders" />
+  <meta property="og:description" content="pg_cron, pg_net and an Edge Function deliver reminders even with the browser closed, exactly once." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://gopal-gudipati-portfolio.vercel.app/writing-db-scheduler.html" />
+  <meta property="og:image" content="https://gopal-gudipati-portfolio.vercel.app/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0c0f0e" />
+  <link rel="canonical" href="https://gopal-gudipati-portfolio.vercel.app/writing-db-scheduler.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj4PVnskPMA.woff2" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hiA.woff2" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark" aria-hidden="true">GG</span>
+        <span class="logo-text">Gopal <span>Gudipati</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Article">
+        <a href="/#projects">Projects</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="container case-study">
+      <a class="cs-back" href="/#projects">← Back to all projects</a>
+      <p class="section-kicker" style="margin-top:20px">Writing · Smart Todo deep dive</p>
+      <h1 class="cs-title">The database is the scheduler</h1>
+      <p class="cs-tagline">A browser tab is a terrible place to keep a promise. Smart Todo fires its reminders from inside PostgreSQL instead, every minute, whether or not anyone has the app open.</p>
+
+      <h2 class="cs-h2">Reminders cannot trust the browser</h2>
+      <p class="cs-body">The obvious implementation, checking due reminders on a timer in the page, fails exactly when it matters: the tab is closed, the laptop is asleep, the phone killed the webview. A reminder product has to fire while its owner is doing anything else. That pushes scheduling to the one component that is always running: the database.</p>
+
+      <h2 class="cs-h2">The moving parts</h2>
+      <div class="cs-flow">
+        <div class="cs-flow-box"><strong>Task created</strong><span>Stored in UTC with per-task reminder offsets (1 day down to at-start)</span></div>
+        <div class="cs-arrow" aria-hidden="true">↓</div>
+        <div class="cs-flow-box"><strong>pg_cron, every minute</strong><span>invoke_reminder_processor() runs inside PostgreSQL</span></div>
+        <div class="cs-arrow" aria-hidden="true">↓</div>
+        <div class="cs-flow-box"><strong>pg_net HTTPS call</strong><span>Plus a scheduler token read from Vault at call time</span></div>
+        <div class="cs-arrow" aria-hidden="true">↓</div>
+        <div class="cs-flow-box"><strong>Edge Function fan-out</strong><span>In-app notification, optional email digest, optional Web Push, all best-effort after the scheduler commits</span></div>
+      </div>
+      <p class="cs-body">When a task is created, the app computes reminder times from the chosen offsets and stores them as rows. A task that has not started ten minutes after its start gets a NOT_STARTED notification; one still pending past its end gets marked OVERDUE by the same sweep. The Edge Function is deliberately thin: the durable record is the notification row the scheduler already wrote, and push and email are best-effort fan-out after that commit. If the push provider is down, the in-app record still exists.</p>
+
+      <h2 class="cs-h2">Exactly once, twice over</h2>
+      <p class="cs-body">There are two processors: the server scheduler, which is primary, and a client-side fallback RPC that runs while the app is open. Two processors racing the same reminder is an invitation to notify twice, so exactly-once comes from the transaction, not from timing. The processing function selects only unsent reminders, locks them with SELECT ... FOR UPDATE SKIP LOCKED, and marks them sent inside the same transaction. Whichever processor loses the lock race simply never sees those rows. The failure direction is also the safe one: if a tick dies midway, nothing is marked sent, and the next minute retries. A failed tick delays a reminder; it never drops one and never duplicates one.</p>
+
+      <h2 class="cs-h2">Credentials that never reach the browser</h2>
+      <p class="cs-body">The call chain crosses a trust boundary, so it is worth being precise about who may invoke what. The browser carries only the publishable anon key. The Edge Function keeps JWT verification on, accepts calls only from a holder of the service-role key or from the in-database scheduler, and the scheduler authenticates with a 256-bit token stored in Vault that never leaves the database. The token check is constant-time. Row-level security then scopes every table by owner (or by parent task for reminders), and a database trigger enforces legal status transitions, so bypassing the API does not bypass the rules. This division is what lets a public demo run real accounts without exposing real power.</p>
+
+      <h2 class="cs-h2">Recurrence materializes in SQL</h2>
+      <p class="cs-body">Daily, weekly and monthly series generate their next occurrence on the server when the current one ends, reminders included, with a unique constraint on (series, start) so generation cannot double-fire. Skipping one occurrence does not cancel the series; cancelling one does. All of this happens in the user&rsquo;s timezone: UTC storage, local interpretation at display and at generation time, which keeps a daily 09:00 task at 09:00 across daylight-saving changes because the next occurrence is computed from the wall-clock time in the stored timezone, not by adding 24 hours to a UTC instant.</p>
+
+      <h2 class="cs-h2">Knowing it still works at 3 a.m.</h2>
+      <p class="cs-body">A scheduler you cannot observe is a scheduler you cannot trust. Smart Todo runs a read-only health check against the live database on a schedule and on manual dispatch, covering the cron job itself, recent runs, and data sanity, and it fails loudly when any check reports FAIL. The runs table is pruned after 30 days by a cleanup function in the same migration chain, so observability does not become unbounded growth. Wannabe silence is the failure mode this guards against: if pg_cron stops, the health check notices before users do.</p>
+
+      <h2 class="cs-h2">Trade-offs, honestly</h2>
+      <p class="cs-body">Minute granularity is the floor pg_cron gives us, and reminder offsets are therefore minute-based. Email digests are opt-in and inert until provider secrets are configured, which is the correct default. The client fallback duplicates a small amount of processing logic, accepted in exchange for instant feedback while the app is open. And the whole design leans on Postgres features (cron, net, row locking, RLS) that are excellent inside Supabase and would need rethinking on a plainer database. For a single-database product, the trade is right: one less moving service, and the scheduler lives exactly where the data already is.</p>
+
+      <div class="cs-foot">
+        <p class="cs-foot-label">Keep reading</p>
+        <div class="cs-links">
+          <a class="btn btn-outline btn-sm" href="https://smart-todo-murex.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
+          <a class="btn btn-outline btn-sm" href="https://github.com/GOPAL715/Smart-Todo" target="_blank" rel="noopener">Code on GitHub ↗</a>
+          <a class="btn btn-outline btn-sm" href="case-study.html?project=smart-todo">Smart Todo case study ↗</a>
+          <a class="btn btn-outline btn-sm" href="writing-puzzle-engine.html">Previous: the answer is never stored ↗</a>
+        </div>
+        <a class="cs-back" href="/#projects">← Back to all projects</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="/" class="logo"><span class="logo-mark" aria-hidden="true">GG</span><span class="logo-text">Gopal <span>Gudipati</span></span></a>
+      <p>Backend Developer · © <span id="year">2026</span></p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="https://github.com/GOPAL715" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/v-s-s-s-gopal-gudipati/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="/#projects">Projects</a>
+      </nav>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+  </button>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

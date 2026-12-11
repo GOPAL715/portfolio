@@ -473,6 +473,139 @@
       .catch(function () { /* keep the static fallback items already in the HTML */ });
   }
 
+  /* ---------- Command palette (Ctrl/Cmd+K) ---------- */
+  var palette = document.getElementById("palette");
+  var paletteBtn = document.getElementById("paletteBtn");
+  var paletteInput = document.getElementById("paletteInput");
+  var paletteList = document.getElementById("paletteList");
+  if (palette && paletteInput && paletteList) {
+    var COMMANDS = [
+      { label: "Go to Projects", hint: "Section", href: "#projects" },
+      { label: "Go to Experience", hint: "Section", href: "#experience" },
+      { label: "Go to Skills", hint: "Section", href: "#skills" },
+      { label: "Go to About", hint: "Section", href: "#about" },
+      { label: "Play the Cyber-Heist teaser", hint: "Section", href: "#play" },
+      { label: "Go to Education", hint: "Section", href: "#education" },
+      { label: "Go to Contact", hint: "Section", href: "#contact" },
+      { label: "Cyber-Heist case study", hint: "Case study", href: "case-study.html?project=cyber-heist" },
+      { label: "StayNest case study", hint: "Case study", href: "case-study.html?project=staynest" },
+      { label: "Smart Todo case study", hint: "Case study", href: "case-study.html?project=smart-todo" },
+      { label: "AI FitTrack case study", hint: "Case study", href: "case-study.html?project=fittrack" },
+      { label: "Cyber-Heist live demo", hint: "External", href: "https://cyber-heist-nine.vercel.app", external: true },
+      { label: "StayNest live demo", hint: "External", href: "https://stay-nest-delta.vercel.app", external: true },
+      { label: "Smart Todo live demo", hint: "External", href: "https://smart-todo-murex.vercel.app", external: true },
+      { label: "AI FitTrack live demo", hint: "External", href: "https://fitness-tracker-sepia-nine.vercel.app", external: true },
+      { label: "Air Pollution live demo", hint: "External", href: "https://smart-air-pollution-detection.onrender.com", external: true },
+      { label: "GitHub profile", hint: "External", href: "https://github.com/GOPAL715", external: true },
+      { label: "LinkedIn profile", hint: "External", href: "https://www.linkedin.com/in/v-s-s-s-gopal-gudipati/", external: true },
+      { label: "Email Gopal", hint: "Email", href: "mailto:gopalgudipati8@gmail.com" },
+      { label: "Download resume PDF", hint: "File", href: "Gopal-Gudipati-Resume.pdf", download: "Gopal-Gudipati-Resume.pdf" },
+      { label: "Toggle light/dark theme", hint: "Action", action: "theme" }
+    ];
+    var activeIndex = 0;
+    var visibleCommands = COMMANDS.slice();
+    var lastFocus = null;
+
+    function renderPalette(filter) {
+      var q = (filter || "").trim().toLowerCase();
+      visibleCommands = COMMANDS.filter(function (c) {
+        return !q || (c.label + " " + c.hint).toLowerCase().indexOf(q) !== -1;
+      });
+      activeIndex = 0;
+      paletteList.textContent = "";
+      if (!visibleCommands.length) {
+        var empty = document.createElement("li");
+        empty.className = "palette-empty";
+        empty.textContent = "No matches. Try \"projects\", \"demo\" or \"contact\".";
+        paletteList.appendChild(empty);
+        return;
+      }
+      visibleCommands.forEach(function (cmd, i) {
+        var li = document.createElement("li");
+        li.className = "palette-item" + (i === activeIndex ? " active" : "");
+        var a = document.createElement("a");
+        a.href = cmd.href || "#";
+        a.textContent = cmd.label;
+        if (cmd.external) { a.target = "_blank"; a.rel = "noopener"; }
+        if (cmd.download) a.download = cmd.download;
+        var hint = document.createElement("span");
+        hint.className = "palette-hint";
+        hint.textContent = cmd.hint;
+        a.appendChild(hint);
+        a.addEventListener("mouseenter", function () { setActive(i); });
+        a.addEventListener("click", function (e) {
+          if (cmd.action === "theme") {
+            e.preventDefault();
+            closePalette();
+            if (themeToggle) themeToggle.click();
+          } else {
+            closePalette();
+          }
+        });
+        li.appendChild(a);
+        paletteList.appendChild(li);
+      });
+    }
+    function setActive(i) {
+      if (!visibleCommands.length) return;
+      activeIndex = (i + visibleCommands.length) % visibleCommands.length;
+      paletteList.querySelectorAll(".palette-item").forEach(function (li, j) {
+        li.classList.toggle("active", j === activeIndex);
+      });
+      var activeEl = paletteList.querySelectorAll(".palette-item")[activeIndex];
+      if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
+    }
+    function activateCurrent() {
+      var cmd = visibleCommands[activeIndex];
+      if (!cmd) return;
+      if (cmd.action === "theme") {
+        closePalette();
+        if (themeToggle) themeToggle.click();
+        return;
+      }
+      closePalette();
+      if (cmd.external) {
+        window.open(cmd.href, "_blank", "noopener");
+      } else if (cmd.download) {
+        var a = document.createElement("a");
+        a.href = cmd.href;
+        a.download = cmd.download;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } else {
+        window.location.href = cmd.href;
+      }
+    }
+    function openPalette() {
+      lastFocus = document.activeElement;
+      palette.hidden = false;
+      paletteInput.value = "";
+      renderPalette("");
+      paletteInput.focus();
+    }
+    function closePalette() {
+      palette.hidden = true;
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    if (paletteBtn) paletteBtn.addEventListener("click", openPalette);
+    palette.addEventListener("click", function (e) { if (e.target === palette) closePalette(); });
+    paletteInput.addEventListener("input", function () { renderPalette(paletteInput.value); });
+    paletteInput.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); setActive(activeIndex + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); setActive(activeIndex - 1); }
+      else if (e.key === "Enter") { e.preventDefault(); activateCurrent(); }
+      else if (e.key === "Escape") { e.preventDefault(); closePalette(); }
+    });
+    document.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) {
+        e.preventDefault();
+        if (palette.hidden) openPalette(); else closePalette();
+      }
+    });
+  }
+
   /* ---------- PWA service worker ---------- */
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
