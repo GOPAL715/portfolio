@@ -10,8 +10,8 @@ Personal portfolio website for **Gopal Gudipati**, Backend Developer / Software 
 
 ## Sections
 
-Hero (availability badge) · Projects (filterable, screenshots in `project-shots/`, live-demo links,
-collapsible More projects) · Experience · Skills (filterable, backend-first order) · About ·
+Hero (availability badge, live GitHub strip) · About · Projects (filterable, live-demo links,
+collapsible More projects) · Experience · Skills (filterable, backend-first order) ·
 **Play the Proof** (60-second Cyber-Heist puzzle teaser, client-side) · Education & Certifications ·
 Contact (email / phone / GitHub / LinkedIn / Gmail + mailto-composer hire form)
 

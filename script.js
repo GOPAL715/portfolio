@@ -129,7 +129,7 @@
     return document.querySelector(".main-nav a.nav-active");
   }
 
-  var sections = ["home", "projects", "experience", "skills", "about", "play", "education", "contact"]
+  var sections = ["home", "about", "projects", "experience", "skills", "play", "education", "contact"]
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
   if ("IntersectionObserver" in window && sections.length) {
