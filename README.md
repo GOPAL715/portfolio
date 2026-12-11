@@ -22,7 +22,7 @@ Also: PWA (`manifest.webmanifest` + `sw.js` offline shell), `og-image.png` socia
 Featured projects (updated Dec 2026): **Cyber-Heist** (server-authoritative multiplayer puzzle game,
 Spring Boot + React 19 + WebSocket duels — live), **StayNest** (property rental platform — live),
 **Smart Todo** (production React + Supabase task app with pg_cron reminder scheduler — live),
-**AI FitTrack** (private repo), and the M.Tech ML research project.
+**AI FitTrack** ([live demo](https://fitness-tracker-sepia-nine.vercel.app), private repo), and the M.Tech ML research project.
 
 Links included: GitHub [@GOPAL715](https://github.com/GOPAL715) and
 [LinkedIn](https://www.linkedin.com/in/v-s-s-s-gopal-gudipati/).
