@@ -14,6 +14,11 @@
         { label: "Code on GitHub", href: "https://github.com/GOPAL715/Cyber-Heist" },
         { label: "Play the teaser", href: "/#play" }
       ],
+      stats: [
+        ["22", "Phases shipped"],
+        ["7", "Puzzle families"],
+        ["23", "Missions on the board"]
+      ],
       overview: [
         "Cyber-Heist is a cyberpunk browser game that grew through 22 shipped phases: missions, boss fights, a skill tree, shop and inventory, achievements, realtime duels and weekly tournaments.",
         "Every reward decision is made on the server. The client renders state and submits answers; it is never trusted with XP, coins, damage or win conditions. That single constraint shaped the whole architecture."
@@ -53,6 +58,11 @@
         { label: "Live Demo", href: "https://stay-nest-delta.vercel.app" },
         { label: "Code on GitHub", href: "https://github.com/GOPAL715/Stay-Nest" }
       ],
+      stats: [
+        ["4", "User roles, guest to admin"],
+        ["2", "Frontend applications"],
+        ["JWT", "Server-side authentication"]
+      ],
       overview: [
         "StayNest is an Airbnb-style property rental platform with separate customer and admin/host applications, built as a Spring Boot REST API with a React 19 frontend.",
         "The interesting part is authorization: Guests, Hosts, Property Managers and Admins get different capabilities over listings, bookings, availability and moderation, enforced on the server rather than hidden in the UI."
@@ -89,6 +99,11 @@
       links: [
         { label: "Live Demo", href: "https://smart-todo-murex.vercel.app" },
         { label: "Code on GitHub", href: "https://github.com/GOPAL715/Smart-Todo" }
+      ],
+      stats: [
+        ["628", "Automated tests"],
+        ["60s", "Scheduler interval"],
+        ["9/9", "Production health checks"]
       ],
       overview: [
         "Smart Todo started as a to-do list and grew into a production task-management platform: authentication, recurring tasks, sharing, tags, subtasks, calendar views and timezone-aware analytics.",
@@ -127,6 +142,11 @@
       links: [
         { label: "Live Demo", href: "https://fitness-tracker-sepia-nine.vercel.app" },
         { label: "Private repository", href: null }
+      ],
+      stats: [
+        ["0", "AI keys in the browser"],
+        ["2", "AI features (scanner, coach)"],
+        ["Fitbit", "Health sync built in"]
       ],
       overview: [
         "AI FitTrack tracks training at the individual set level and nutrition at the individual food item level, alongside health metrics, habits and goals, and turns that data into explainable insights and AI-assisted coaching.",
@@ -242,6 +262,16 @@
 
   var outcomes = document.getElementById("csOutcomes");
   study.outcomes.forEach(function (o) { outcomes.appendChild(el("li", null, o)); });
+
+  var statsWrap = document.getElementById("csStats");
+  if (statsWrap && study.stats) {
+    study.stats.forEach(function (s) {
+      var tile = el("div", "cs-stat");
+      tile.appendChild(el("strong", null, s[0]));
+      tile.appendChild(el("span", null, s[1]));
+      statsWrap.appendChild(tile);
+    });
+  }
 
   var footerLinks = document.getElementById("csFooterLinks");
   Object.keys(STUDIES).forEach(function (k) {

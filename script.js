@@ -426,6 +426,53 @@
     });
   }
 
+  /* ---------- GitHub activity strip (live API, static HTML fallback) ---------- */
+  var activityList = document.getElementById("activityList");
+  if (activityList && window.fetch) {
+    var LANG_COLORS = { Java: "#b07219", TypeScript: "#3178c6", JavaScript: "#e8d44d", HTML: "#e34c26", CSS: "#a074c4", Python: "#3572a5", Shell: "#89e051", Vue: "#41b883" };
+    function relativeTime(iso) {
+      var secs = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
+      if (secs < 3600) return Math.max(1, Math.floor(secs / 60)) + "m ago";
+      if (secs < 86400) return Math.floor(secs / 3600) + "h ago";
+      var days = Math.floor(secs / 86400);
+      if (days < 30) return days + (days === 1 ? " day ago" : " days ago");
+      return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+    }
+    var ctrl = "AbortController" in window ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+    fetch("https://api.github.com/users/GOPAL715/repos?per_page=30&sort=pushed&direction=desc", { signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (repos) {
+        if (timer) clearTimeout(timer);
+        var fresh = repos.filter(function (repo) { return repo.name !== "GOPAL715" && repo.name !== "demo" && !repo.fork; }).slice(0, 4);
+        if (!fresh.length) return;
+        activityList.textContent = "";
+        fresh.forEach(function (repo) {
+          var li = document.createElement("li");
+          if (repo.language) {
+            var dot = document.createElement("span");
+            dot.className = "activity-dot";
+            dot.style.background = LANG_COLORS[repo.language] || "#8b949e";
+            dot.setAttribute("aria-hidden", "true");
+            li.appendChild(dot);
+          }
+          var a = document.createElement("a");
+          a.href = repo.html_url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = repo.name;
+          li.appendChild(a);
+          li.appendChild(document.createTextNode(" pushed "));
+          var time = document.createElement("time");
+          time.dateTime = repo.pushed_at;
+          time.textContent = relativeTime(repo.pushed_at);
+          li.appendChild(time);
+          activityList.appendChild(li);
+        });
+      })
+      .catch(function () { /* keep the static fallback items already in the HTML */ });
+  }
+
   /* ---------- PWA service worker ---------- */
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {

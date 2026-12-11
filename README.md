@@ -15,7 +15,7 @@ collapsible More projects) · Experience · Skills (filterable, backend-first or
 **Play the Proof** (60-second Cyber-Heist puzzle teaser, client-side) · Education & Certifications ·
 Contact (email / phone / GitHub / LinkedIn / Gmail + mailto-composer hire form)
 
-Also: PWA (`manifest.webmanifest` + `sw.js` offline shell), `og-image.png` social card,
+Also: live GitHub activity strip under the hero (GitHub API with static fallback), PWA (`manifest.webmanifest` + `sw.js` offline shell), `og-image.png` social card,
 `sitemap.xml`/`robots.txt`, Person JSON-LD, and Vercel Analytics-ready
 (`/_vercel/insights/script.js`, enable under the Vercel project's Analytics tab).
 
