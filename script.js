@@ -125,7 +125,7 @@
     return document.querySelector(".main-nav a.nav-active");
   }
 
-  var sections = ["home", "about", "skills", "experience", "projects", "education", "contact"]
+  var sections = ["home", "about", "skills", "experience", "play", "projects", "education", "contact"]
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
   if ("IntersectionObserver" in window && sections.length) {
@@ -240,6 +240,192 @@
           "perspective(900px) rotateX(" + (py * -5).toFixed(2) + "deg) rotateY(" + (px * 5).toFixed(2) + "deg) translateY(-3px)";
       });
       card.addEventListener("mouseleave", function () { card.style.transform = ""; });
+    });
+  }
+
+  /* ---------- Cyber-Heist teaser: 60-second puzzle blitz (client-side demo) ----------
+     The real game validates server-side and never sends/stores the answer —
+     this teaser is purely for play, generated and checked in the browser. */
+  var gameCard = document.getElementById("gameCard");
+  if (gameCard) {
+    var el = {
+      score: document.getElementById("gameScore"),
+      solved: document.getElementById("gameSolved"),
+      streak: document.getElementById("gameStreak"),
+      clock: document.getElementById("gameClock"),
+      bar: document.getElementById("gameTimerBar"),
+      type: document.getElementById("gameType"),
+      prompt: document.getElementById("gamePrompt"),
+      hint: document.getElementById("gameHint"),
+      form: document.getElementById("gameForm"),
+      answer: document.getElementById("gameAnswer"),
+      submit: document.getElementById("gameSubmit"),
+      feedback: document.getElementById("gameFeedback"),
+      start: document.getElementById("gameStart")
+    };
+    var WORDS = ["JAVA", "CYBER", "SECRET", "PUZZLE", "CIPHER", "HEIST", "SIGNAL", "VECTOR", "MATRIX"];
+    var state = { playing: false, timeLeft: 60, timerId: null, score: 0, solved: 0, streak: 0, lastType: "", current: null };
+
+    function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function scramble(s) {
+      var guard = 0, out = s;
+      while (out === s && guard < 12) {
+        var a = s.split("");
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        out = a.join("");
+        guard++;
+      }
+      return out;
+    }
+
+    function makePuzzle() {
+      var types = ["cipher", "sequence", "anagram", "arithmetic"], type, guard = 0;
+      do { type = pick(types); guard++; } while (type === state.lastType && guard < 8);
+      state.lastType = type;
+
+      if (type === "cipher") {
+        var word = pick(WORDS), shift = rand(2, 8);
+        var enc = word.split("").map(function (ch) {
+          return String.fromCharCode(((ch.charCodeAt(0) - 65 + shift) % 26) + 65);
+        }).join(" ");
+        return {
+          type: "Cipher · decode the word",
+          prompt: enc,
+          hint: "Caesar cipher, each letter shifted forward by " + shift + ".",
+          answer: word.toLowerCase()
+        };
+      }
+      if (type === "sequence") {
+        var kind = rand(0, 2), start = rand(2, 12), terms = [], answer;
+        if (kind === 0) {
+          var step = rand(2, 9);
+          for (var i = 0; i < 4; i++) terms.push(start + i * step);
+          answer = String(start + 4 * step);
+        } else if (kind === 1) {
+          var mult = rand(2, 3), v = start;
+          for (var j = 0; j < 4; j++) { terms.push(v); v *= mult; }
+          answer = String(v);
+        } else {
+          for (var k = 0; k < 4; k++) terms.push(start + k * k);
+          answer = String(start + 16);
+        }
+        return { type: "Sequence · what's next?", prompt: terms.join(", ") + ", ?", hint: "Look for steady addition, multiplication, or squares.", answer: answer };
+      }
+      if (type === "anagram") {
+        var w = pick(WORDS);
+        return { type: "Anagram · unscramble it", prompt: scramble(w), hint: "Letters are shuffled — think like a hacker.", answer: w.toLowerCase() };
+      }
+      var a = rand(3, 19), b = rand(3, 14);
+      if (rand(0, 1) === 0) {
+        return { type: "Arithmetic · missing number", prompt: a + " + ? = " + (a + b), hint: "Simple addition.", answer: String(b) };
+      }
+      return { type: "Arithmetic · missing number", prompt: b + " × ? = " + (a * b), hint: "Think times tables.", answer: String(a) };
+    }
+
+    function renderStats() {
+      el.score.textContent = String(state.score);
+      el.solved.textContent = String(state.solved);
+      el.streak.textContent = String(state.streak);
+      el.clock.textContent = String(state.timeLeft);
+      el.bar.style.width = (state.timeLeft / 60) * 100 + "%";
+    }
+    function setFeedback(text, kind) {
+      el.feedback.textContent = text;
+      el.feedback.className = "game-feedback" + (kind ? " " + kind : "");
+    }
+    function nextPuzzle() {
+      if (!state.playing) return;
+      state.current = makePuzzle();
+      el.type.textContent = state.current.type;
+      el.prompt.textContent = state.current.prompt;
+      el.hint.textContent = state.current.hint;
+      el.answer.value = "";
+      el.answer.focus({ preventScroll: true });
+    }
+    function endGame() {
+      state.playing = false;
+      if (state.timerId) clearInterval(state.timerId);
+      state.timerId = null;
+      el.answer.disabled = true;
+      el.submit.disabled = true;
+      el.start.disabled = false;
+      el.start.textContent = "Play Again — 60s Blitz";
+      el.type.textContent = "Blitz complete";
+      el.prompt.textContent = state.score + " XP · " + state.solved + " solved";
+      el.hint.textContent = "Nice run. The full game adds progression, bosses, duels and tournaments.";
+      setFeedback("Time! " + state.solved + " puzzle" + (state.solved === 1 ? "" : "s") + " cracked. Try the live game for the real leaderboard.", "good");
+      renderStats();
+    }
+    function startGame() {
+      state.playing = true; state.timeLeft = 60; state.score = 0; state.solved = 0; state.streak = 0; state.lastType = "";
+      el.answer.disabled = false;
+      el.submit.disabled = false;
+      el.start.disabled = true;
+      el.start.textContent = "Blitz running…";
+      renderStats();
+      nextPuzzle();
+      setFeedback("Go! Wrong answers reset your streak — streaks pay bonus XP.", null);
+      if (state.timerId) clearInterval(state.timerId);
+      state.timerId = setInterval(function () {
+        state.timeLeft -= 1;
+        if (state.timeLeft <= 0) { state.timeLeft = 0; renderStats(); endGame(); return; }
+        renderStats();
+      }, 1000);
+    }
+
+    el.start.addEventListener("click", startGame);
+    el.form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!state.playing || !state.current) return;
+      var guess = el.answer.value.trim().toLowerCase();
+      if (!guess) return;
+      if (guess === state.current.answer) {
+        state.streak += 1;
+        var gained = 100 + (state.streak - 1) * 25;
+        state.score += gained;
+        state.solved += 1;
+        setFeedback("Solved! +" + gained + " XP" + (state.streak > 1 ? " · streak ×" + state.streak : ""), "good");
+        renderStats();
+        setTimeout(nextPuzzle, 650);
+      } else {
+        state.streak = 0;
+        setFeedback("Not quite — streak reset. Check the hint and try again.", "bad");
+        renderStats();
+        gameCard.classList.remove("game-shake");
+        void gameCard.offsetWidth; // restart CSS animation
+        gameCard.classList.add("game-shake");
+        el.answer.select();
+      }
+    });
+    renderStats();
+  }
+
+  /* ---------- Hire-me contact form (mailto composer, no backend) ---------- */
+  var hireForm = document.getElementById("hireForm");
+  if (hireForm) {
+    hireForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("hireName").value.trim();
+      var email = document.getElementById("hireEmail").value.trim();
+      var subject = document.getElementById("hireSubject").value.trim() || "Hello Gopal — from your portfolio";
+      var message = document.getElementById("hireMessage").value.trim();
+      var body = message + "\n\n— " + name + " (" + email + ")";
+      var note = document.getElementById("hireNote");
+      window.location.href =
+        "mailto:gopalgudipati8@gmail.com?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+      if (note) note.textContent = "Opening your mail app with the message prefilled…";
+    });
+  }
+
+  /* ---------- PWA service worker ---------- */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () { /* offline cache is progressive enhancement */ });
     });
   }
 })();

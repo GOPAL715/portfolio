@@ -1,0 +1,15 @@
+{
+  "name": "Gopal Gudipati — Backend Developer",
+  "short_name": "Gopal Gudipati",
+  "description": "Portfolio of Gopal Gudipati — Backend Developer building Spring Boot REST APIs, React frontends, and PostgreSQL-backed applications.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c0f0e",
+  "theme_color": "#0c0f0e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

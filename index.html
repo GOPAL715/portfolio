@@ -10,12 +10,21 @@
   <meta property="og:description" content="Java • Spring Boot • REST APIs • React • PostgreSQL — building secure, scalable backend systems." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gopal-gudipati-portfolio.vercel.app/" />
-  <meta property="og:image" content="https://avatars.githubusercontent.com/u/177768986?v=4" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://gopal-gudipati-portfolio.vercel.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Gopal Gudipati — Backend Developer" />
   <meta name="twitter:description" content="Java • Spring Boot • REST APIs • React • PostgreSQL — building secure, scalable backend systems." />
-  <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/177768986?v=4" />
+  <meta name="twitter:image" content="https://gopal-gudipati-portfolio.vercel.app/og-image.png" />
   <meta name="theme-color" content="#0c0f0e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <!-- Vercel Analytics: enable in the Vercel project dashboard (Analytics tab); harmless 404 until enabled -->
+  <script defer src="/_vercel/insights/script.js"></script>
   <link rel="canonical" href="https://gopal-gudipati-portfolio.vercel.app/" />
   <script type="application/ld+json">
   {
@@ -64,6 +73,7 @@
         <a href="#about" data-nav>About</a>
         <a href="#skills" data-nav>Skills</a>
         <a href="#experience" data-nav>Experience</a>
+        <a href="#play" data-nav>Play</a>
         <a href="#projects" data-nav>Projects</a>
         <a href="#education" data-nav>Education</a>
         <a href="#contact" data-nav>Contact</a>
@@ -99,7 +109,7 @@
           </div>
           <div class="social-row" aria-label="Social links">
             <a href="https://github.com/GOPAL715" target="_blank" rel="noopener" aria-label="GitHub — GOPAL715 (primary)">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28 1.06.41 1.06.83 0 1.65-.04 1.12-.07 2.27.07.15.26.21.58.79.97A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg>
               <span>GOPAL715</span>
             </a>
             <a href="https://www.linkedin.com/in/v-s-s-s-gopal-gudipati/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
@@ -115,6 +125,7 @@
               <span>Resume</span>
             </a>
           </div>
+          <a class="availability" href="#contact"><span class="status-dot" aria-hidden="true"></span> Open to Backend Developer roles — Remote · Hybrid · On-site</a>
           <div class="chip-list hero-tech" aria-label="Core technologies">
             <span>Java</span><span>Spring Boot</span><span>REST APIs</span><span>React</span><span>PostgreSQL</span><span>Supabase</span><span>Docker</span><span>AI / ML</span><span>JWT Security</span><span>WebSockets</span>
           </div>
@@ -264,11 +275,47 @@
       </div>
     </section>
 
+    <!-- ============ PLAY TEASER ============ -->
+    <section id="play" class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">04 — Play the Proof</p>
+          <h2>Cyber-Heist, in miniature.</h2>
+          <p class="section-sub">Don&rsquo;t take my word for the puzzle engine — try it. Sixty seconds, four puzzle families, answers checked instantly. In the real game the server generates every puzzle and the answer is never stored or sent; it&rsquo;s re-derived from a seed. This teaser runs entirely in your browser.</p>
+        </header>
+        <div class="game-card reveal" id="gameCard">
+          <div class="game-stats" aria-label="Game status">
+            <span>XP <strong id="gameScore">0</strong></span>
+            <span>Solved <strong id="gameSolved">0</strong></span>
+            <span>Streak <strong id="gameStreak">0</strong></span>
+            <span>Time <strong id="gameClock">60</strong>s</span>
+          </div>
+          <div class="game-timer" aria-hidden="true"><span id="gameTimerBar"></span></div>
+          <p class="game-type" id="gameType">Ready when you are</p>
+          <p class="game-prompt" id="gamePrompt">60 seconds. How many can you crack?</p>
+          <p class="game-hint" id="gameHint">Cipher, sequence, anagram and arithmetic puzzles — the same families as the full game.</p>
+          <form class="game-form" id="gameForm">
+            <label class="visually-hidden" for="gameAnswer">Your answer</label>
+            <input id="gameAnswer" type="text" placeholder="Type your answer…" autocomplete="off" autocapitalize="off" spellcheck="false" disabled />
+            <button class="btn btn-accent" id="gameSubmit" type="submit" disabled>Submit</button>
+          </form>
+          <p class="game-feedback" id="gameFeedback" role="status" aria-live="polite"></p>
+          <div class="game-controls">
+            <button class="btn btn-accent btn-sm" id="gameStart" type="button">Start 60s Blitz</button>
+            <a class="btn btn-outline btn-sm" href="https://cyber-heist-nine.vercel.app" target="_blank" rel="noopener">Play the full Cyber-Heist ↗</a>
+          </div>
+        </div>
+        <p class="section-note reveal">Built the engine behind this? Read the puzzle-provider architecture in the
+          <a href="https://github.com/GOPAL715/Cyber-Heist" target="_blank" rel="noopener">Cyber-Heist README</a>.
+        </p>
+      </div>
+    </section>
+
     <!-- ============ PROJECTS ============ -->
     <section id="projects" class="section section-alt">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-kicker">04 — Projects</p>
+          <p class="section-kicker">05 — Projects</p>
           <h2>Featured work.</h2>
           <p class="section-sub">A live multiplayer game, full-stack platforms, a production task app, and a machine-learning research project — most with live demos.</p>
         </header>
@@ -287,6 +334,7 @@
               <span class="project-links">
                 <a href="https://github.com/GOPAL715/Cyber-Heist" target="_blank" rel="noopener">Code ↗</a>
                 <a href="https://cyber-heist-nine.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
+                <a href="#play">Play Teaser ↓</a>
               </span>
             </div>
             <h3>Cyber-Heist — Server-Authoritative Multiplayer Puzzle Game</h3>
@@ -406,7 +454,7 @@
     <section id="education" class="section">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-kicker">05 — Education &amp; Certifications</p>
+          <p class="section-kicker">06 — Education &amp; Certifications</p>
           <h2>Learning journey.</h2>
         </header>
         <div class="edu-grid">
@@ -439,7 +487,7 @@
     <section id="contact" class="section section-alt">
       <div class="container contact-grid">
         <div class="reveal">
-          <p class="section-kicker">06 — Contact</p>
+          <p class="section-kicker">07 — Contact</p>
           <h2 class="contact-title">Let&rsquo;s build something<br />reliable together.</h2>
           <p class="lead">
             I&rsquo;m looking for opportunities where backend engineering, clean REST APIs, and
@@ -456,7 +504,31 @@
             <li><span class="contact-label">GitHub</span>
               <span><a href="https://github.com/GOPAL715" target="_blank" rel="noopener">@GOPAL715</a></span>
             </li>
+            <li><span class="contact-label">Kind words</span><a href="https://www.linkedin.com/in/v-s-s-s-gopal-gudipati/" target="_blank" rel="noopener">Recommendations on LinkedIn ↗</a></li>
           </ul>
+          <form class="hire-form reveal" id="hireForm">
+            <h3>Send a message</h3>
+            <div class="hire-grid">
+              <div>
+                <label for="hireName">Your name</label>
+                <input id="hireName" name="name" type="text" required autocomplete="name" placeholder="Jane Recruiter" />
+              </div>
+              <div>
+                <label for="hireEmail">Your email</label>
+                <input id="hireEmail" name="email" type="email" required autocomplete="email" placeholder="jane@company.com" />
+              </div>
+              <div class="hire-field-full">
+                <label for="hireSubject">Subject</label>
+                <input id="hireSubject" name="subject" type="text" placeholder="Backend Developer opportunity" />
+              </div>
+              <div class="hire-field-full">
+                <label for="hireMessage">Message</label>
+                <textarea id="hireMessage" name="message" rows="5" required placeholder="Hi Gopal, I saw your portfolio and Cyber-Heist — we'd love to chat about…"></textarea>
+              </div>
+            </div>
+            <button class="btn btn-accent" type="submit">Compose Email ↗</button>
+            <p class="hire-note" id="hireNote" role="status" aria-live="polite">Opens your mail app with everything prefilled — nothing is stored on this site.</p>
+          </form>
         </div>
       </div>
     </section>

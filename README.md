@@ -10,8 +10,14 @@ Personal portfolio website for **Gopal Gudipati**, Backend Developer / Software 
 
 ## Sections
 
-Hero · About · Skills (filterable) · Experience · Projects (filterable, with live-demo links) ·
-Education & Certifications · Contact (email / phone / GitHub / LinkedIn / Gmail)
+Hero (availability badge) · About · Skills (filterable) · Experience ·
+**Play the Proof** (60-second Cyber-Heist puzzle teaser, client-side) ·
+Projects (filterable, with live-demo links) · Education & Certifications ·
+Contact (email / phone / GitHub / LinkedIn / Gmail + mailto-composer hire form)
+
+Also: PWA (`manifest.webmanifest` + `sw.js` offline shell), `og-image.png` social card,
+`sitemap.xml`/`robots.txt`, Person JSON-LD, and Vercel Analytics-ready
+(`/_vercel/insights/script.js` — enable under the Vercel project's Analytics tab).
 
 Featured projects (updated Dec 2026): **Cyber-Heist** (server-authoritative multiplayer puzzle game,
 Spring Boot + React 19 + WebSocket duels — live), **StayNest** (property rental platform — live),
