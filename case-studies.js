@@ -9,8 +9,8 @@
       tagline: "How I built a multiplayer puzzle game where the server is the only referee.",
       role: "Solo build: system design, Spring Boot backend, React frontend, game economy",
       stack: ["Java", "Spring Boot", "Spring Security · JWT", "React 19", "TypeScript", "PostgreSQL", "Flyway", "WebSockets", "Tailwind CSS", "Vite"],
-      image: "project-shots/cyber-heist.jpg",
-      imageAlt: "Cyber-Heist login screen: Jack in, start your run",
+      image: "project-shots/cyber-heist-v2.jpg",
+      imageAlt: "Cyber-Heist gameplay: sequence puzzle with timer and answer options",
       links: [
         { label: "Live Demo", href: "https://cyber-heist-nine.vercel.app" },
         { label: "Code on GitHub", href: "https://github.com/GOPAL715/Cyber-Heist" },
@@ -130,8 +130,8 @@
       tagline: "Fitness tracking down to the set and the food item, with AI coaching that keeps its keys on the server.",
       role: "Full-stack build: React frontend, Spring Boot backend, AI integration, Fitbit sync",
       stack: ["React 18", "TypeScript", "Vite", "Spring Boot 3.3", "Java 21", "PostgreSQL", "Flyway", "JWT Auth", "AI Coach", "Fitbit API", "Docker", "PWA"],
-      image: "project-shots/fittrack.jpg",
-      imageAlt: "AI FitTrack sign in screen",
+      image: "project-shots/fittrack-v2.jpg",
+      imageAlt: "AI FitTrack dashboard after login: daily readiness briefing and health scores",
       links: [
         { label: "Live Demo", href: "https://fitness-tracker-sepia-nine.vercel.app" },
         { label: "Private repository", href: null }

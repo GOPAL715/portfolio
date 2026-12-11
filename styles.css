@@ -251,10 +251,10 @@ a:hover { text-decoration: underline; }
 .timeline-body li strong { color: var(--text); }
 
 /* ============ Projects ============ */
-.projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .project-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 28px; display: flex; flex-direction: column; gap: 14px;
+  padding: 28px; display: flex; flex-direction: column; gap: 14px; min-width: 0;
   transition: transform .15s, border-color .15s;
 }
 .project-card:hover { transform: translateY(-4px); border-color: var(--accent); }
@@ -269,7 +269,7 @@ a:hover { text-decoration: underline; }
 .project-card p strong { color: var(--text); }
 .project-card .chip-list { margin-top: auto; }
 .project-shot {
-  width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center;
+  width: 100%; max-width: 100%; height: auto; min-width: 0; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center;
   border: 1px solid var(--border); border-radius: 12px; background: var(--bg);
 }
 .more-projects {
@@ -497,7 +497,7 @@ a:hover { text-decoration: underline; }
 .cs-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 24px 0 30px; }
 .cs-private { font-family: var(--font-mono); font-size: 0.83rem; color: var(--muted); font-style: italic; }
 .cs-shot {
-  width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center;
+  width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center;
   border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
 }
 .cs-h2 { font-family: var(--font-display); font-size: 1.65rem; margin: 46px 0 14px; }
