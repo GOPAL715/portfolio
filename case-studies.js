@@ -9,8 +9,6 @@
       tagline: "How I built a multiplayer puzzle game where the server is the only referee.",
       role: "Solo build: system design, Spring Boot backend, React frontend, game economy",
       stack: ["Java", "Spring Boot", "Spring Security · JWT", "React 19", "TypeScript", "PostgreSQL", "Flyway", "WebSockets", "Tailwind CSS", "Vite"],
-      image: "project-shots/cyber-heist-v2.jpg",
-      imageAlt: "Cyber-Heist gameplay: sequence puzzle with timer and answer options",
       links: [
         { label: "Live Demo", href: "https://cyber-heist-nine.vercel.app" },
         { label: "Code on GitHub", href: "https://github.com/GOPAL715/Cyber-Heist" },
@@ -51,8 +49,6 @@
       tagline: "A rental platform with four user roles and separate customer and host applications.",
       role: "Full-stack build: Spring Boot API, two React applications, data model and deployment",
       stack: ["Java 25", "Spring Boot 4", "React 19", "PostgreSQL", "JWT + Spring Security", "TanStack Query", "Tailwind CSS", "Liquibase", "Docker Compose", "JUnit 5 · Mockito"],
-      image: "project-shots/staynest.jpg",
-      imageAlt: "StayNest home page with destination search",
       links: [
         { label: "Live Demo", href: "https://stay-nest-delta.vercel.app" },
         { label: "Code on GitHub", href: "https://github.com/GOPAL715/Stay-Nest" }
@@ -90,8 +86,6 @@
       tagline: "A task app whose reminders work with the browser closed, because a database scheduler fires them every minute.",
       role: "Full-stack build: React frontend, Supabase backend, scheduling architecture, testing",
       stack: ["React 18", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL · RLS", "pg_cron Scheduler", "TanStack Query", "PWA", "Vitest · Playwright"],
-      image: "project-shots/smart-todo.jpg",
-      imageAlt: "Smart Todo sign in page with reminders feature list",
       links: [
         { label: "Live Demo", href: "https://smart-todo-murex.vercel.app" },
         { label: "Code on GitHub", href: "https://github.com/GOPAL715/Smart-Todo" }
@@ -130,8 +124,6 @@
       tagline: "Fitness tracking down to the set and the food item, with AI coaching that keeps its keys on the server.",
       role: "Full-stack build: React frontend, Spring Boot backend, AI integration, Fitbit sync",
       stack: ["React 18", "TypeScript", "Vite", "Spring Boot 3.3", "Java 21", "PostgreSQL", "Flyway", "JWT Auth", "AI Coach", "Fitbit API", "Docker", "PWA"],
-      image: "project-shots/fittrack-v2.jpg",
-      imageAlt: "AI FitTrack dashboard after login: daily readiness briefing and health scores",
       links: [
         { label: "Live Demo", href: "https://fitness-tracker-sepia-nine.vercel.app" },
         { label: "Private repository", href: null }
@@ -218,9 +210,6 @@
     }
   });
 
-  var img = document.getElementById("csShot");
-  img.src = study.image;
-  img.alt = study.imageAlt;
 
   var overview = document.getElementById("csOverview");
   study.overview.forEach(function (para) { overview.appendChild(el("p", "cs-body", para)); });
