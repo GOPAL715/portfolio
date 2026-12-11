@@ -1,11 +1,11 @@
-# Gopal Gudipati — Portfolio
+# Gopal Gudipati: Portfolio
 
 Personal portfolio website for **Gopal Gudipati**, Backend Developer / Software Developer.
 
 **Live:** https://gopal-gudipati-portfolio.vercel.app/
 
 - M.Tech Computer Science & Engineering (GITAM, GPA 8.1)
-- Software Developer Intern at Leadrat Real Estate CRM (Jun 2026 – Present)
+- Software Developer Intern at Leadrat Real Estate CRM (Jun 2026 to Present)
 - Stack: Java · Spring Boot · REST APIs · React 19 · TypeScript · PostgreSQL · Supabase · WebSockets
 
 ## Sections
@@ -17,11 +17,11 @@ Contact (email / phone / GitHub / LinkedIn / Gmail + mailto-composer hire form)
 
 Also: PWA (`manifest.webmanifest` + `sw.js` offline shell), `og-image.png` social card,
 `sitemap.xml`/`robots.txt`, Person JSON-LD, and Vercel Analytics-ready
-(`/_vercel/insights/script.js` — enable under the Vercel project's Analytics tab).
+(`/_vercel/insights/script.js`, enable under the Vercel project's Analytics tab).
 
 Featured projects (updated Dec 2026): **Cyber-Heist** (server-authoritative multiplayer puzzle game,
-Spring Boot + React 19 + WebSocket duels — live), **StayNest** (property rental platform — live),
-**Smart Todo** (production React + Supabase task app with pg_cron reminder scheduler — live),
+Spring Boot + React 19 + WebSocket duels, live), **StayNest** (property rental platform, live),
+**Smart Todo** (production React + Supabase task app with pg_cron reminder scheduler, live),
 **AI FitTrack** ([live demo](https://fitness-tracker-sepia-nine.vercel.app), private repo), and the M.Tech ML research project.
 
 Links included: GitHub [@GOPAL715](https://github.com/GOPAL715) and
@@ -29,7 +29,7 @@ Links included: GitHub [@GOPAL715](https://github.com/GOPAL715) and
 
 ## Run locally
 
-No build step — plain HTML, CSS, and JavaScript.
+No build step, plain HTML, CSS, and JavaScript.
 
 ```bash
 # Option 1: just open the file
@@ -56,17 +56,17 @@ npx vercel --prod
 Deploy this directory with the Vercel CLI. The included configuration serves the static files without a build step. Ensure production Deployment Protection is disabled for public access.
 
 ### Netlify
-Drag this folder onto [app.netlify.com/drop](https://app.netlify.com/drop) — done.
+Drag this folder onto [app.netlify.com/drop](https://app.netlify.com/drop), done.
 
 ## Editing
 
 All content lives in `index.html`; colours/fonts are in `styles.css`
 (`:root` tokens at the top); interactions (filters, scroll animations,
-mobile menu, copy-email, and the light/dark theme toggle — light palette lives
+mobile menu, copy-email, and the light/dark theme toggle, light palette lives
 under `:root[data-theme="light"]` in `styles.css`) are in `script.js`.
 
 The downloadable résumé (`Gopal-Gudipati-Resume.pdf`) is regenerated from the
-same content as this site — keep the project cards in both in sync when adding
+same content as this site, keep the project cards in both in sync when adding
 new work. `dist/` is a gitignored local copy of the deployable files; refresh
 it by copying `index.html`, `styles.css`, `script.js`, `favicon.svg`, and the
 PDF into it.

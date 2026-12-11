@@ -1,4 +1,4 @@
-/* Gopal Gudipati — portfolio interactions */
+/* Gopal Gudipati: portfolio interactions */
 (function () {
   "use strict";
 
@@ -244,7 +244,7 @@
   }
 
   /* ---------- Cyber-Heist teaser: 60-second puzzle blitz (client-side demo) ----------
-     The real game validates server-side and never sends/stores the answer —
+     The real game validates server-side and never sends/stores the answer,
      this teaser is purely for play, generated and checked in the browser. */
   var gameCard = document.getElementById("gameCard");
   if (gameCard) {
@@ -317,7 +317,7 @@
       }
       if (type === "anagram") {
         var w = pick(WORDS);
-        return { type: "Anagram · unscramble it", prompt: scramble(w), hint: "Letters are shuffled — think like a hacker.", answer: w.toLowerCase() };
+        return { type: "Anagram · unscramble it", prompt: scramble(w), hint: "Letters are shuffled, think like a hacker.", answer: w.toLowerCase() };
       }
       var a = rand(3, 19), b = rand(3, 14);
       if (rand(0, 1) === 0) {
@@ -353,7 +353,7 @@
       el.answer.disabled = true;
       el.submit.disabled = true;
       el.start.disabled = false;
-      el.start.textContent = "Play Again — 60s Blitz";
+      el.start.textContent = "Play Again (60s Blitz)";
       el.type.textContent = "Blitz complete";
       el.prompt.textContent = state.score + " XP · " + state.solved + " solved";
       el.hint.textContent = "Nice run. The full game adds progression, bosses, duels and tournaments.";
@@ -368,7 +368,7 @@
       el.start.textContent = "Blitz running…";
       renderStats();
       nextPuzzle();
-      setFeedback("Go! Wrong answers reset your streak — streaks pay bonus XP.", null);
+      setFeedback("Go! Wrong answers reset your streak. Streaks pay bonus XP.", null);
       if (state.timerId) clearInterval(state.timerId);
       state.timerId = setInterval(function () {
         state.timeLeft -= 1;
@@ -393,7 +393,7 @@
         setTimeout(nextPuzzle, 650);
       } else {
         state.streak = 0;
-        setFeedback("Not quite — streak reset. Check the hint and try again.", "bad");
+        setFeedback("Not quite, streak reset. Check the hint and try again.", "bad");
         renderStats();
         gameCard.classList.remove("game-shake");
         void gameCard.offsetWidth; // restart CSS animation
@@ -411,9 +411,9 @@
       e.preventDefault();
       var name = document.getElementById("hireName").value.trim();
       var email = document.getElementById("hireEmail").value.trim();
-      var subject = document.getElementById("hireSubject").value.trim() || "Hello Gopal — from your portfolio";
+      var subject = document.getElementById("hireSubject").value.trim() || "Hello Gopal, from your portfolio";
       var message = document.getElementById("hireMessage").value.trim();
-      var body = message + "\n\n— " + name + " (" + email + ")";
+      var body = message + "\n\n" + name + " (" + email + ")";
       var note = document.getElementById("hireNote");
       window.location.href =
         "mailto:gopalgudipati8@gmail.com?subject=" + encodeURIComponent(subject) +
