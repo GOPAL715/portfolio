@@ -501,6 +501,13 @@ a:hover { text-decoration: underline; }
 .hire-form textarea { resize: vertical; }
 .hire-form .btn { margin-top: 16px; }
 .hire-note { color: var(--muted); font-size: 0.85rem; margin-top: 12px; }
+.qr-card {
+  display: flex; align-items: center; gap: 22px; margin-top: 22px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
+}
+.qr-img { width: 132px; height: auto; flex-shrink: 0; border-radius: 10px; background: #fff; }
+.qr-card h3 { font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 6px; }
+.qr-card p { color: var(--muted); font-size: 0.92rem; }
 
 /* ============ Case study pages ============ */
 .case-study { padding: 52px 0 84px; max-width: 880px; }
@@ -586,6 +593,7 @@ a:hover { text-decoration: underline; }
   .skills-grid, .cert-list { grid-template-columns: 1fr; }
   .contact-list li { flex-direction: column; align-items: flex-start; gap: 6px; }
   .contact-label { width: auto; }
+  .qr-card { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
