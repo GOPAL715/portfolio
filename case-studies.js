@@ -143,7 +143,7 @@
       stack: ["React 18", "TypeScript", "Vite", "Spring Boot 3.3", "Java 21", "PostgreSQL", "Flyway", "JWT Auth", "AI Coach", "Fitbit API", "Docker", "PWA"],
       links: [
         { label: "Live Demo", href: "https://fitness-tracker-sepia-nine.vercel.app" },
-        { label: "Private repository", href: null }
+        { label: "Code on GitHub", href: "https://github.com/GOPAL715/Fitness-Tracker" }
       ],
       stats: [
         ["0", "AI keys in the browser"],
@@ -222,14 +222,10 @@
 
   var links = document.getElementById("csLinks");
   study.links.forEach(function (l) {
-    if (l.href) {
-      var a = el("a", "btn btn-outline btn-sm", l.label + " ↗");
-      a.href = l.href;
-      if (l.href.indexOf("http") === 0) { a.target = "_blank"; a.rel = "noopener"; }
-      links.appendChild(a);
-    } else {
-      links.appendChild(el("span", "cs-private", l.label));
-    }
+    var a = el("a", "btn btn-outline btn-sm", l.label + " ↗");
+    a.href = l.href;
+    if (l.href.indexOf("http") === 0) { a.target = "_blank"; a.rel = "noopener"; }
+    links.appendChild(a);
   });
 
 

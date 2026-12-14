@@ -264,7 +264,6 @@ a:hover { text-decoration: underline; }
 .project-badge { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; color: #161006; background: var(--accent); padding: 5px 12px; border-radius: 999px; }
 .project-links { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-family: var(--font-mono); font-size: 0.83rem; font-weight: 500; }
 .project-links a { white-space: nowrap; }
-.project-private { color: var(--muted); font-style: italic; }
 .project-card h3 { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.3; }
 .project-featured h3 { font-size: 1.55rem; }
 .project-card p { color: var(--muted); font-size: 0.96rem; }
@@ -515,7 +514,6 @@ a:hover { text-decoration: underline; }
 .cs-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
 .cs-stat strong { display: block; font-family: var(--font-display); font-size: 1.6rem; color: var(--accent); line-height: 1.15; }
 .cs-stat span { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 5px; }
-.cs-private { font-family: var(--font-mono); font-size: 0.83rem; color: var(--muted); font-style: italic; }
 .cs-h2 { font-family: var(--font-display); font-size: 1.65rem; margin: 46px 0 14px; }
 .cs-body { color: var(--muted); margin-top: 12px; max-width: 70ch; }
 .cs-flow { display: flex; flex-direction: column; margin-top: 20px; }
