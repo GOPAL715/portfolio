@@ -1,7 +1,8 @@
-/* Case study data + renderer for case-study.html */
+/* case-studies.js: case study content and page renderer. Language: JavaScript (plain objects + DOM). */
 (function () {
   "use strict";
 
+  /* Content data: each case study is a JavaScript object holding text and arrays only */
   var STUDIES = {
     "cyber-heist": {
       title: "Cyber-Heist",
@@ -178,6 +179,7 @@
     }
   };
 
+  /* DOM helpers: create elements and text safely - JavaScript (DOM API) */
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -188,6 +190,7 @@
     items.forEach(function (item) { container.appendChild(builder(item)); });
   }
 
+  /* Routing: read ?project= from the URL and choose a study or the index - JavaScript (URLSearchParams) */
   var key = new URLSearchParams(window.location.search).get("project");
   var study = key ? STUDIES[key] : null;
   var studyWrap = document.getElementById("csStudy");
@@ -209,6 +212,7 @@
     return;
   }
 
+  /* Renderer: fills the HTML skeleton from the chosen study object - JavaScript (DOM) */
   document.title = s_title(study);
   function s_title(s) { return s.headline + " · Gopal Gudipati"; }
 

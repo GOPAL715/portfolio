@@ -1,8 +1,8 @@
-/* Gopal Gudipati: portfolio interactions */
+/* script.js: all interactive behavior for the portfolio. Language: JavaScript (browser DOM APIs, no framework). */
 (function () {
   "use strict";
 
-  /* ---------- Theme toggle (light / dark) with symbiote spread ---------- */
+  /* ---------- Theme toggle: light or dark mode - JavaScript (DOM, localStorage, View Transitions API) ---------- */
   var themeToggle = document.getElementById("themeToggle");
   var rootEl = document.documentElement;
   var reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
@@ -95,11 +95,11 @@
   }
   syncThemeToggle();
 
-  /* ---------- Footer year ---------- */
+  /* ---------- Footer year: writes the current year into the page - JavaScript (Date) ---------- */
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  /* ---------- Mobile nav toggle ---------- */
+  /* ---------- Mobile nav toggle: opens and closes the hamburger menu - JavaScript (DOM events + ARIA attributes) ---------- */
   var navToggle = document.getElementById("navToggle");
   var mainNav = document.getElementById("mainNav");
   if (navToggle && mainNav) {
@@ -115,7 +115,7 @@
     });
   }
 
-  /* ---------- Scroll-reveal animations ---------- */
+  /* ---------- Scroll-reveal animations - JavaScript (IntersectionObserver API) ---------- */
   var revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     var revealObserver = new IntersectionObserver(
@@ -134,12 +134,13 @@
     revealEls.forEach(function (el) { el.classList.add("visible"); });
   }
 
-  /* ---------- Skill filter ---------- */
+  /* ---------- Skill filter: button clicks hide or show cards by category - JavaScript (DOM events) ---------- */
   wireFilter("[data-skill-filter]", "[data-skill]", "skill");
 
-  /* ---------- Project filter ---------- */
+  /* ---------- Project filter: same helper reused for project categories - JavaScript (DOM events) ---------- */
   wireFilter("[data-project-filter]", "[data-category]", "project");
 
+  /* Shared filter helper - JavaScript (classList, data-* attributes) */
   function wireFilter(btnSelector, cardSelector, kind) {
     var buttons = document.querySelectorAll(btnSelector);
     var cards = document.querySelectorAll(cardSelector);
@@ -171,7 +172,7 @@
     });
   }
 
-  /* ---------- Active nav link + sliding pill on scroll ---------- */
+  /* ---------- Active nav link and sliding pill while scrolling - JavaScript (IntersectionObserver + DOM) ---------- */
   var navLinks = document.querySelectorAll("[data-nav]");
   var navPill = document.getElementById("navPill");
   var mobileQuery = window.matchMedia("(max-width: 920px)");
@@ -231,7 +232,7 @@
   }
   window.addEventListener("load", function () { movePill(currentActiveLink()); });
 
-  /* ---------- Copy email ---------- */
+  /* ---------- Copy email button: copies the address to the clipboard - JavaScript (Clipboard API) ---------- */
   var copyBtn = document.getElementById("copyEmail");
   if (copyBtn) {
     copyBtn.addEventListener("click", function () {
@@ -258,10 +259,10 @@
     });
   }
 
-  /* ---------- Reduced motion helper ---------- */
+  /* ---------- Reduced motion helper: checks the visitor's motion preference - JavaScript (matchMedia) ---------- */
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* ---------- Hero role typewriter ---------- */
+  /* ---------- Hero role typewriter: cycles job titles letter by letter - JavaScript (setTimeout + strings) ---------- */
   var typer = document.getElementById("roleTyper");
   if (typer && !reducedMotion.matches) {
     var phrases = ["Backend Developer", "Software Developer", "Full-Stack Developer"];
@@ -284,7 +285,7 @@
     })();
   }
 
-  /* ---------- Scroll progress bar + back-to-top button ---------- */
+  /* ---------- Scroll progress bar and back-to-top button - JavaScript (scroll event + requestAnimationFrame) ---------- */
   var progressBar = document.getElementById("scrollProgress");
   var backTop = document.getElementById("backTop");
   var scrollTicking = false;
@@ -307,7 +308,7 @@
     });
   }
 
-  /* ---------- 3D tilt on cards (fine-pointer devices only) ---------- */
+  /* ---------- 3D tilt on cards: mouse movement rotates the card - JavaScript (mousemove + CSS transforms) ---------- */
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reducedMotion.matches) {
     document.querySelectorAll(".project-card, .skill-card, .mini-card, .edu-card").forEach(function (card) {
       card.addEventListener("mousemove", function (e) {
@@ -321,7 +322,7 @@
     });
   }
 
-  /* ---------- Cyber-Heist teaser: 60-second puzzle blitz (client-side demo) ----------
+  /* ---------- Cyber-Heist teaser: 60-second puzzle blitz - JavaScript (DOM, setInterval, Math.random) ----------
      The real game validates server-side and never sends/stores the answer,
      this teaser is purely for play, generated and checked in the browser. */
   var gameCard = document.getElementById("gameCard");
@@ -360,6 +361,7 @@
       return out;
     }
 
+    /* Puzzle generator: builds one random puzzle of four types - JavaScript (strings, arrays, Math.random) */
     function makePuzzle() {
       var types = ["cipher", "sequence", "anagram", "arithmetic"], type, guard = 0;
       do { type = pick(types); guard++; } while (type === state.lastType && guard < 8);
@@ -482,7 +484,7 @@
     renderStats();
   }
 
-  /* ---------- Hire-me contact form (mailto composer, no backend) ---------- */
+  /* ---------- Contact form: builds a mailto link from the fields - JavaScript (form submit event + encodeURIComponent) ---------- */
   var hireForm = document.getElementById("hireForm");
   if (hireForm) {
     hireForm.addEventListener("submit", function (e) {
@@ -500,7 +502,7 @@
     });
   }
 
-  /* ---------- GitHub activity strip (live API, static HTML fallback) ---------- */
+  /* ---------- GitHub activity strip: live repo list - JavaScript (Fetch API + DOM) ---------- */
   var activityList = document.getElementById("activityList");
   if (activityList && window.fetch) {
     var LANG_COLORS = { Java: "#b07219", TypeScript: "#3178c6", JavaScript: "#e8d44d", HTML: "#e34c26", CSS: "#a074c4", Python: "#3572a5", Shell: "#89e051", Vue: "#41b883" };
@@ -547,7 +549,7 @@
       .catch(function () { /* keep the static fallback items already in the HTML */ });
   }
 
-  /* ---------- Spider-Man cursor companion (mouse, pen and touch) ----------
+  /* ---------- Spider-Man companion - JavaScript + inline SVG (requestAnimationFrame, pointer events) ----------
      Spidey starts out hanging in the top-left corner, then webs the pointer
      and swings after the cursor like a little pet, settling just beside it.
      On touch screens a tap calls him over. After a long pause he dozes off. */
@@ -572,6 +574,7 @@
     var REST_X = -16;
     var REST_Y = 28;
     var MAX_STEP = 12;
+    /* Build the SVG sprite: each character of the pixel grid becomes an SVG rect - JavaScript + SVG */
     var PALETTE = { K: "#101116", R: "#e23636", D: "#9e1725", B: "#2c63d9", U: "#1d3d8c", W: "#f8f5ed" };
     var SPRITE = [
       "..............KK....",
@@ -779,6 +782,7 @@
       if (e.pointerId === state.touchId) state.touchId = null;
     }
 
+    /* Animation loop: spring motion, web curve, splat and rotation - JavaScript (requestAnimationFrame) + SVG */
     function tick(now) {
       state.raf = 0;
       if (!state.shown || document.hidden) return;
@@ -874,6 +878,7 @@
     svg.classList.add("is-visible");
     ensureLoop();
 
+    /* Input listeners: mouse and pen movement, touch tap and drag, reduced motion changes - JavaScript events */
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
     window.addEventListener("pointerup", onPointerUp, { passive: true });
@@ -896,7 +901,7 @@
     }
   })();
 
-  /* ---------- PWA service worker ---------- */
+  /* ---------- PWA service worker: enables offline caching - JavaScript (Service Worker API) ---------- */
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("sw.js").catch(function () { /* offline cache is progressive enhancement */ });

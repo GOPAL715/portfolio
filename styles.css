@@ -1,4 +1,6 @@
-/* ============ Tokens ============ */
+/* styles.css: all visual styling for the portfolio. Language: CSS3 (custom properties, Grid, Flexbox, media queries). */
+
+/* ============ Design tokens: colors, fonts and spacing as CSS custom properties ============ */
 :root {
   --bg: #0c0f0e;
   --bg-alt: #10140f;
@@ -17,7 +19,7 @@
   --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
 
-/* ============ Light theme ============ */
+/* ============ Light theme: CSS variable overrides selected by a data-theme attribute ============ */
 :root[data-theme="light"] {
   --bg: #faf7f1;
   --bg-alt: #f3eee3;
@@ -34,7 +36,7 @@
 :root[data-theme="light"] .icon-sun { display: none; }
 :root[data-theme="light"] .icon-moon { display: block; }
 
-/* ============ Theme transition: symbiote spread ============ */
+/* ============ Theme change transition: CSS View Transitions API + clip-path animation ============ */
 /* Freeze normal CSS transitions while the snapshots are taken, so the old
    and new themes capture cleanly instead of fading mid-swap. */
 html.theme-venom *,
@@ -53,6 +55,7 @@ html[data-theme="dark"]::view-transition-new(root) {
   filter: drop-shadow(0 0 16px rgba(0, 0, 0, 0.55));
 }
 
+/* ============ Base styles: box-sizing reset, page colors, links and focus ring - CSS ============ */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
@@ -83,7 +86,7 @@ a:hover { text-decoration: underline; }
 }
 .skip-link:focus { left: 12px; top: 12px; }
 
-/* ============ Header ============ */
+/* ============ Header: sticky bar with Flexbox layout and mobile hamburger - CSS ============ */
 .site-header {
   position: sticky; top: 0; z-index: 50;
   background: rgba(12, 15, 14, 0.92);
@@ -137,7 +140,7 @@ a:hover { text-decoration: underline; }
 .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* ============ Buttons ============ */
+/* ============ Buttons: reusable button classes (accent, outline, sizes) - CSS ============ */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   font-family: var(--font-body); font-weight: 600; font-size: 0.98rem;
@@ -152,7 +155,7 @@ a:hover { text-decoration: underline; }
 .btn-sm { padding: 9px 18px; font-size: 0.9rem; }
 .btn-block { width: 100%; }
 
-/* ============ Hero ============ */
+/* ============ Hero: centered intro with Grid and Flexbox, animated status dot - CSS ============ */
 .hero { padding: 60px 0 52px; border-bottom: 1px solid var(--border); text-align: center; }
 .hero-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
 .hero-copy { max-width: 860px; margin-inline: auto; }
@@ -196,7 +199,7 @@ a:hover { text-decoration: underline; }
 }
 .social-row a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; transform: translateY(-2px); }
 
-/* ============ Sections ============ */
+/* ============ Section shells: shared spacing, headings and kicker labels - CSS ============ */
 .section { padding: 84px 0; }
 .section-alt { background: var(--bg-alt); border-block: 1px solid var(--border); }
 .section-head { margin-bottom: 40px; max-width: 720px; }
@@ -214,7 +217,7 @@ a:hover { text-decoration: underline; }
 .about-grid p.lead { margin-top: 0; }
 .about-grid em { color: var(--accent); font-style: normal; font-weight: 500; }
 
-/* ============ About ============ */
+/* ============ About: two-column Grid text layout and highlight cards - CSS ============ */
 .about-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: start; }
 .about-points { display: flex; flex-direction: column; gap: 10px; margin-top: 26px; }
 .about-points span {
@@ -229,7 +232,7 @@ a:hover { text-decoration: underline; }
 .mini-card h3 { font-family: var(--font-display); font-size: 1.02rem; margin-bottom: 8px; }
 .mini-card p { color: var(--muted); font-size: 0.9rem; margin-top: 0; }
 
-/* ============ Filters & chips ============ */
+/* ============ Filters and chips: pill-shaped buttons and technology tags - CSS ============ */
 .filter-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 28px; }
 .filter-btn {
   font-family: var(--font-mono); font-size: 0.82rem; font-weight: 500;
@@ -246,14 +249,14 @@ a:hover { text-decoration: underline; }
   padding: 5px 11px; border-radius: 999px;
 }
 
-/* ============ Skills ============ */
+/* ============ Skills: three-column Grid of skill cards - CSS ============ */
 .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; transition: border-color .15s, transform .15s; }
 .skill-card:hover { border-color: var(--accent-dark); transform: translateY(-3px); }
 .skill-card h3 { font-family: var(--font-display); font-size: 1.12rem; margin-bottom: 16px; }
 .skill-card.is-hidden, .project-card.is-hidden { display: none; }
 
-/* ============ Timeline ============ */
+/* ============ Experience timeline: left border, dots and stacked text - CSS ============ */
 .timeline { border-left: 2px solid var(--border); margin-left: 8px; padding-left: 34px; position: relative; }
 .timeline-item { position: relative; max-width: 860px; }
 .timeline-item::before {
@@ -270,7 +273,7 @@ a:hover { text-decoration: underline; }
 .timeline-body li::marker { color: var(--accent); }
 .timeline-body li strong { color: var(--text); }
 
-/* ============ Projects ============ */
+/* ============ Projects: two-column Grid of cards, featured card spans both - CSS ============ */
 .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .project-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -299,7 +302,7 @@ a:hover { text-decoration: underline; }
 .more-projects summary:hover { color: var(--accent); }
 .more-grid { margin-top: 16px; }
 
-/* ============ Education ============ */
+/* ============ Education: two-column Grid cards and certification list - CSS ============ */
 .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .edu-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
 .edu-date { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); font-weight: 600; }
@@ -313,7 +316,7 @@ a:hover { text-decoration: underline; }
 .cert-list strong { display: block; font-size: 0.95rem; }
 .cert-list span { color: var(--muted); font-size: 0.85rem; }
 
-/* ============ Contact ============ */
+/* ============ Contact: contact list with Flexbox, copy button and form - CSS ============ */
 .contact-grid { display: grid; grid-template-columns: 1fr; gap: 40px; max-width: 780px; }
 .contact-list { list-style: none; margin-top: 30px; display: flex; flex-direction: column; gap: 15px; }
 .contact-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
@@ -327,7 +330,7 @@ a:hover { text-decoration: underline; }
 }
 .copy-btn:hover { border-color: var(--accent); }
 
-/* ============ Footer ============ */
+/* ============ Footer: Flexbox row with links and copyright - CSS ============ */
 .site-footer { border-top: 1px solid var(--border); padding: 34px 0; }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .site-footer p { color: var(--muted); font-size: 0.88rem; }
@@ -335,11 +338,11 @@ a:hover { text-decoration: underline; }
 .footer-nav a { color: var(--muted); }
 .footer-nav a:hover { color: var(--accent); }
 
-/* ============ Reveal animation ============ */
+/* ============ Scroll reveal: opacity and transform transitions toggled by JavaScript ============ */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.visible { opacity: 1; transform: none; }
 
-/* ============ Animations ============ */
+/* ============ Keyframe animations: fadeUp, chipIn, blink, shake - CSS ============ */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(26px); }
   to { opacity: 1; transform: none; }
@@ -421,7 +424,7 @@ a:hover { text-decoration: underline; }
 /* 3D tilt targets (transform set via JS on hover) */
 .project-card, .skill-card, .mini-card, .edu-card { transform-style: preserve-3d; }
 
-/* ============ Availability pill ============ */
+/* ============ Availability pill: inline status link - CSS ============ */
 .availability {
   display: inline-flex; align-items: center; gap: 9px;
   font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500;
@@ -430,7 +433,7 @@ a:hover { text-decoration: underline; }
 }
 .availability:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
 
-/* ============ GitHub activity strip ============ */
+/* ============ GitHub activity strip: horizontal Flexbox list under the hero - CSS ============ */
 .activity-strip { background: var(--bg-alt); border-bottom: 1px solid var(--border); padding: 15px 0; }
 .activity-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 26px; }
 .activity-label {
@@ -447,7 +450,7 @@ a:hover { text-decoration: underline; }
 .activity-list time { color: var(--muted); }
 .activity-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
 
-/* ============ Play teaser (Cyber-Heist mini) ============ */
+/* ============ Play teaser: mini game UI and answer form - CSS ============ */
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
@@ -499,7 +502,7 @@ a:hover { text-decoration: underline; }
 }
 .game-shake { animation: shake .35s ease; }
 
-/* ============ Contact form ============ */
+/* ============ Contact form: Grid layout for labels, inputs and textarea - CSS ============ */
 .hire-form {
   margin-top: 36px; background: var(--surface);
   border: 1px solid var(--border); border-radius: var(--radius); padding: 26px;
@@ -521,7 +524,7 @@ a:hover { text-decoration: underline; }
 .hire-note { color: var(--muted); font-size: 0.85rem; margin-top: 12px; }
 
 
-/* ============ Case study pages ============ */
+/* ============ Case study pages: shared styles for case-study.html - CSS ============ */
 .case-study { padding: 52px 0 84px; max-width: 880px; }
 .cs-back { font-family: var(--font-mono); font-size: 0.85rem; }
 .cs-title { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; margin-top: 14px; }
@@ -565,7 +568,7 @@ a:hover { text-decoration: underline; }
   .cs-arrow { transform: rotate(-90deg); align-self: center; padding: 0 2px; }
 }
 
-/* ============ Spider-Man cursor companion ============ */
+/* ============ Spider-Man companion: styles for the SVG pet, web line and splat - CSS ============ */
 .spidey-pet {
   position: fixed;
   inset: 0;
@@ -604,7 +607,7 @@ a:hover { text-decoration: underline; }
 .spidey-pet.is-dozing .spidey-zzz { opacity: .95; }
 @media print { .spidey-pet { display: none !important; } }
 
-/* ============ Responsive ============ */
+/* ============ Responsive layout: CSS media queries for tablet and phone screens ============ */
 @media (max-width: 1100px) {
   .main-nav a { padding-inline: 9px; }
 }
@@ -649,6 +652,7 @@ a:hover { text-decoration: underline; }
   .contact-list li { flex-direction: column; align-items: flex-start; gap: 6px; }
   .contact-label { width: auto; }
 }
+/* Accessibility: turn off animations and smooth scrolling when the visitor prefers reduced motion - CSS */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }

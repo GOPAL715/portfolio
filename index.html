@@ -1,6 +1,8 @@
 <!DOCTYPE html>
+<!-- index.html: main portfolio page. Language: HTML5. Inline SVG icons and JSON-LD metadata are also written in HTML. -->
 <html lang="en">
 <head>
+  <!-- ============ HEAD: page metadata, social preview, fonts, icons - HTML ============ -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gopal Gudipati: Backend Developer</title>
@@ -21,11 +23,13 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <!-- App icons and PWA manifest - HTML link tags -->
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <!-- Vercel Analytics: enable in the Vercel project dashboard (Analytics tab); harmless 404 until enabled -->
   <script defer src="/_vercel/insights/script.js"></script>
   <link rel="canonical" href="https://gopal-gudipati-portfolio.vercel.app/" />
+  <!-- Structured data for search engines: JSON-LD written inside HTML -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,16 +58,18 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj4PVnskPMA.woff2" />
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hiA.woff2" />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Theme boot: reads the saved theme before paint - JavaScript -->
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
+  <!-- Main stylesheet: every visual style lives in styles.css - HTML link -->
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- ============ HEADER ============ -->
+  <!-- ============ HEADER: logo, navigation and theme button - HTML ============ -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#home" class="logo">
@@ -91,7 +97,7 @@
   </header>
 
   <main id="main">
-    <!-- ============ HERO ============ -->
+    <!-- ============ HERO: intro, buttons and social links - HTML. The role text is typed by JavaScript. ============ -->
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div class="hero-copy reveal">
@@ -130,7 +136,7 @@
       </div>
     </section>
 
-    <!-- ============ GITHUB ACTIVITY ============ -->
+    <!-- ============ GITHUB ACTIVITY: static list - HTML. JavaScript replaces it with fresh API data. ============ -->
     <section class="activity-strip" aria-label="Latest GitHub activity">
       <div class="container activity-inner">
         <span class="activity-label"><span class="status-dot" aria-hidden="true"></span> Latest on GitHub</span>
@@ -142,7 +148,7 @@
       </div>
     </section>
 
-    <!-- ============ ABOUT ============ -->
+    <!-- ============ ABOUT: bio text and highlight cards - HTML ============ -->
     <section id="about" class="section">
       <div class="container">
         <header class="section-head reveal">
@@ -202,7 +208,7 @@
       </div>
     </section>
 
-    <!-- ============ PROJECTS ============ -->
+    <!-- ============ PROJECTS: filter buttons and project cards - HTML. Filtering is done by JavaScript. ============ -->
     <section id="projects" class="section section-alt">
       <div class="container">
         <header class="section-head reveal">
@@ -347,7 +353,7 @@
       </div>
     </section>
 
-    <!-- ============ EXPERIENCE ============ -->
+    <!-- ============ EXPERIENCE: work timeline - HTML ============ -->
     <section id="experience" class="section">
       <div class="container">
         <header class="section-head reveal">
@@ -377,7 +383,7 @@
       </div>
     </section>
 
-    <!-- ============ SKILLS ============ -->
+    <!-- ============ SKILLS: filter buttons and skill cards - HTML. Filtering is done by JavaScript. ============ -->
     <section id="skills" class="section section-alt">
       <div class="container">
         <header class="section-head reveal">
@@ -427,7 +433,7 @@
       </div>
     </section>
 
-    <!-- ============ PLAY TEASER ============ -->
+    <!-- ============ PLAY TEASER: mini game UI - HTML. Game logic is JavaScript. ============ -->
     <section id="play" class="section">
       <div class="container">
         <header class="section-head reveal">
@@ -446,6 +452,7 @@
           <p class="game-type" id="gameType">Ready when you are</p>
           <p class="game-prompt" id="gamePrompt">60 seconds. How many can you crack?</p>
           <p class="game-hint" id="gameHint">Cipher, sequence, anagram and arithmetic puzzles, the same families as the full game.</p>
+          <!-- Forms: game answer form with text input and submit button - HTML5 form (checked by JavaScript) -->
           <form class="game-form" id="gameForm">
             <label class="visually-hidden" for="gameAnswer">Your answer</label>
             <input id="gameAnswer" type="text" placeholder="Type your answer…" autocomplete="off" autocapitalize="off" spellcheck="false" disabled />
@@ -463,7 +470,7 @@
       </div>
     </section>
 
-    <!-- ============ EDUCATION ============ -->
+    <!-- ============ EDUCATION: degree cards and certification list - HTML ============ -->
     <section id="education" class="section section-alt">
       <div class="container">
         <header class="section-head reveal">
@@ -496,7 +503,7 @@
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
+    <!-- ============ CONTACT: contact links and message form - HTML ============ -->
     <section id="contact" class="section">
       <div class="container contact-grid">
         <div class="reveal">
@@ -518,6 +525,7 @@
               <span><a href="https://github.com/GOPAL715" target="_blank" rel="noopener">@GOPAL715</a></span>
             </li>
           </ul>
+          <!-- Forms: contact form with text, email and message fields - HTML5 form (JavaScript builds a mailto link) -->
           <form class="hire-form reveal" id="hireForm">
             <h3>Send a message</h3>
             <div class="hire-grid">
@@ -548,7 +556,7 @@
 
   <!-- ============ COMMAND PALETTE ============ -->
 
-  <!-- ============ FOOTER ============ -->
+  <!-- ============ FOOTER: logo, copyright and links - HTML ============ -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <a href="#home" class="logo"><span class="logo-mark" aria-hidden="true">GG</span><span class="logo-text">Gopal <span>Gudipati</span></span></a>
@@ -563,10 +571,12 @@
     </div>
   </footer>
 
+  <!-- Back-to-top button: HTML button + inline SVG arrow (behavior in JavaScript) -->
   <button class="back-top" id="backTop" type="button" aria-label="Back to top">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
   </button>
 
+  <!-- Behavior: all page interactions are written in script.js (JavaScript) -->
   <script src="script.js" defer></script>
 </body>
 </html>

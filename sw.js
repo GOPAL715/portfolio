@@ -1,13 +1,17 @@
-/* Portfolio service worker — network-first HTML, cache-first assets. Bump CACHE on releases. */
-var CACHE = "gopal-portfolio-v22";
+/* sw.js: service worker for offline loading. Language: JavaScript (Service Worker + Cache API).
+   Strategy: network-first HTML, cache-first assets. Bump CACHE on releases. */
+var CACHE = "gopal-portfolio-v23";
+/* Precache list: every file downloaded on install - JavaScript array */
 var SHELL = ["./", "./index.html", "./styles.css", "./script.js", "./case-study.html", "./case-studies.js", "./writing.html", "./writing-puzzle-engine.html", "./writing-db-scheduler.html", "./favicon.svg", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
+/* Install event: download and store the app shell, then activate at once - JavaScript (service worker events) */
 self.addEventListener("install", function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })
   );
 });
 
+/* Activate event: remove old cache versions and take control of open pages - JavaScript */
 self.addEventListener("activate", function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
@@ -16,6 +20,7 @@ self.addEventListener("activate", function (e) {
   );
 });
 
+/* Fetch event: network-first for page loads, cache-first for static files - JavaScript (Fetch + Cache API) */
 self.addEventListener("fetch", function (e) {
   var req = e.request;
   if (req.method !== "GET") return;

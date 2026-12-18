@@ -1,6 +1,8 @@
 <!DOCTYPE html>
+<!-- case-study.html: project case studies page. Language: HTML5. Content is rendered from case-studies.js. -->
 <html lang="en">
 <head>
+  <!-- ============ HEAD: metadata, fonts and stylesheet links - HTML ============ -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Case Study: Gopal Gudipati</title>
@@ -20,9 +22,11 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj4PVnskPMA.woff2" />
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hiA.woff2" />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Theme boot: apply the saved theme before paint - JavaScript -->
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
+  <!-- Stylesheet: shared visual styles from styles.css - HTML link -->
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -50,7 +54,7 @@
     <div class="container case-study">
       <a class="cs-back" href="/#projects">← Back to all projects</a>
 
-      <!-- Single study view (populated by case-studies.js) -->
+      <!-- Single study view: skeleton markup filled by case-studies.js - HTML + JavaScript -->
       <div id="csStudy">
         <p class="section-kicker" id="csKicker">Case Study</p>
         <h1 class="cs-title" id="csTitle">Loading case study…</h1>
@@ -88,7 +92,7 @@
         </div>
       </div>
 
-      <!-- Index view (no or unknown ?project=) -->
+      <!-- Index view: list of all case studies, shown when no project is selected - HTML -->
       <div id="csIndex" hidden>
         <p class="section-kicker">Case Studies</p>
         <h1 class="cs-title">Four builds, four architectures.</h1>
@@ -96,6 +100,7 @@
         <div class="cs-index-grid" id="csIndexGrid"></div>
       </div>
 
+      <!-- Fallback message when JavaScript is disabled - HTML noscript -->
       <noscript>
         <p class="cs-body">JavaScript is needed to view case studies here. Direct links:
           <a href="https://cyber-heist-nine.vercel.app" target="_blank" rel="noopener">Cyber-Heist live demo</a>,
@@ -123,6 +128,7 @@
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
   </button>
 
+  <!-- Behavior: shared site interactions in script.js, then case study rendering in case-studies.js - JavaScript -->
   <script src="script.js" defer></script>
   <script src="case-studies.js" defer></script>
 </body>

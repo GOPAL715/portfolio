@@ -1,6 +1,8 @@
 <!DOCTYPE html>
+<!-- writing.html: index of engineering write-ups. Language: HTML5. -->
 <html lang="en">
 <head>
+  <!-- ============ HEAD: metadata, fonts and stylesheet links - HTML ============ -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Writing: Gopal Gudipati</title>
@@ -21,9 +23,11 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj4PVnskPMA.woff2" />
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hiA.woff2" />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Theme boot: apply the saved theme before paint - JavaScript -->
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
+  <!-- Stylesheet: shared visual styles from styles.css - HTML link -->
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -48,6 +52,7 @@
   </header>
 
   <main id="main">
+    <!-- Writing index: two article cards linking to the full write-ups - HTML -->
     <div class="container case-study">
       <a class="cs-back" href="/#projects">← Back to all projects</a>
       <p class="section-kicker" style="margin-top:20px">Writing</p>
@@ -92,6 +97,7 @@
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
   </button>
 
+  <!-- Behavior: shared site interactions in script.js - JavaScript -->
   <script src="script.js" defer></script>
 </body>
 </html>
