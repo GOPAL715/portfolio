@@ -547,12 +547,15 @@
       .catch(function () { /* keep the static fallback items already in the HTML */ });
   }
 
-  /* ---------- Spider-Man cursor companion (fine pointers only) ----------
+  /* ---------- Spider-Man cursor companion (mouse, pen and touch) ----------
      Spidey starts out hanging in the top-left corner, then webs the pointer
      and swings after the cursor like a little pet, settling just beside it.
-     After a long pause he dozes off with a tiny z. */
+     On touch screens a tap calls him over. After a long pause he dozes off. */
   (function initSpideyPet() {
-    if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (!window.matchMedia) return;
+    var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    var coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    if (!finePointer && !coarsePointer) return;
     if (reducedMotion && reducedMotion.matches) return;
     if (!document.createElementNS) return;
 
@@ -707,6 +710,8 @@
       shown: false,
       disabled: false,
       dozing: false,
+      touch: false,
+      touchId: null,
       ax: 0, ay: 0,
       gx: 0, gy: 0, vx: 0, vy: 0,
       angle: 0, calm: 1, pulse: 0, doze: 0,
@@ -738,10 +743,7 @@
       }
     }
 
-    function onPointerMove(e) {
-      if (state.disabled) return;
-      if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-      var x = e.clientX, y = e.clientY;
+    function moveAnchor(x, y) {
       var dx = x - state.lastX, dy = y - state.lastY;
       var dist = Math.sqrt(dx * dx + dy * dy);
       if (dist > 0.5) {
@@ -752,6 +754,29 @@
       state.lastMoveAt = performance.now();
       wake();
       ensureLoop();
+    }
+
+    function onPointerMove(e) {
+      if (state.disabled) return;
+      if (e.pointerType === "touch") {
+        if (e.pointerId !== state.touchId) return;
+      } else {
+        if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+        state.touch = false;
+      }
+      moveAnchor(e.clientX, e.clientY);
+    }
+
+    function onPointerDown(e) {
+      if (state.disabled) return;
+      if (e.pointerType !== "touch") return;
+      state.touchId = e.pointerId;
+      state.touch = true;
+      moveAnchor(e.clientX, e.clientY);
+    }
+
+    function onPointerUp(e) {
+      if (e.pointerId === state.touchId) state.touchId = null;
     }
 
     function tick(now) {
@@ -817,7 +842,8 @@
       var splatScale = 0.82 + state.pulse * 0.32;
       splat.setAttribute("transform",
         "translate(" + state.ax.toFixed(1) + " " + state.ay.toFixed(1) + ") scale(" + splatScale.toFixed(3) + ")");
-      splat.setAttribute("opacity", (0.66 + state.pulse * 0.28).toFixed(2));
+      var splatAlpha = state.touch ? state.pulse * 0.9 : 0.66 + state.pulse * 0.28;
+      splat.setAttribute("opacity", splatAlpha.toFixed(2));
 
       rig.setAttribute("transform",
         "translate(" + state.gx.toFixed(2) + " " + renderGy.toFixed(2) + ") rotate(" + (state.angle + sway).toFixed(2) + ")");
@@ -826,11 +852,18 @@
       state.raf = requestAnimationFrame(tick);
     }
 
-    // Start visible, hanging from the top-left corner before the pointer moves.
+    // Start visible, hanging in the top-left corner before the pointer moves.
+    // On touch screens hang just below the sticky header so the logo stays clear.
     var startNow = performance.now();
+    var startAx = 48, startAy = 4;
+    if (!finePointer) {
+      var siteHeader = document.querySelector(".site-header");
+      startAx = 26;
+      startAy = siteHeader ? Math.round(siteHeader.getBoundingClientRect().bottom) : 56;
+    }
     state.shown = true;
-    state.ax = 48;
-    state.ay = 4;
+    state.ax = startAx;
+    state.ay = startAy;
     state.gx = state.ax + REST_X;
     state.gy = state.ay + REST_Y;
     state.lastX = state.ax;
@@ -842,6 +875,9 @@
     ensureLoop();
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
+    window.addEventListener("pointerup", onPointerUp, { passive: true });
+    window.addEventListener("pointercancel", onPointerUp, { passive: true });
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) {
         if (state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; }
