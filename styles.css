@@ -87,6 +87,7 @@ a:hover { text-decoration: underline; }
 .skip-link:focus { left: 12px; top: 12px; }
 
 /* ============ Header: sticky bar with Flexbox layout and mobile hamburger - CSS ============ */
+/* Sticky top bar: stays visible while scrolling, blurred background - CSS position + backdrop-filter */
 .site-header {
   position: sticky; top: 0; z-index: 50;
   background: rgba(12, 15, 14, 0.92);
@@ -95,6 +96,7 @@ a:hover { text-decoration: underline; }
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 
+/* Logo: Flexbox row with an accent square badge - CSS */
 .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
 .logo:hover { text-decoration: none; }
 .logo-mark {
@@ -106,6 +108,7 @@ a:hover { text-decoration: underline; }
 
 .main-nav { display: flex; align-items: center; gap: 6px; position: relative; margin-left: auto; }
 
+/* Theme toggle: round icon button with hover lift - CSS */
 .theme-toggle {
   display: grid; place-items: center; flex-shrink: 0;
   width: 40px; height: 40px; margin-left: 10px;
@@ -114,6 +117,7 @@ a:hover { text-decoration: underline; }
   cursor: pointer; transition: color .2s, border-color .2s, transform .2s;
 }
 .theme-toggle:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+/* Sliding nav pill: absolutely positioned highlight that follows the active link (position set by JavaScript) - CSS */
 .nav-pill {
   position: absolute; top: 0; left: 0; width: 0; height: 0;
   background: var(--accent); border-radius: 9px; opacity: 0;
@@ -130,6 +134,7 @@ a:hover { text-decoration: underline; }
 .main-nav a:not(.nav-active):hover { color: var(--text); text-decoration: none; background: var(--surface); }
 .main-nav a.nav-active { color: #161006; font-weight: 600; }
 
+/* Hamburger button: hidden on desktop, three bars that turn into an X when open - CSS */
 .nav-toggle {
   display: none; flex-direction: column; gap: 5px;
   background: none; border: 1px solid var(--border); border-radius: 8px;
@@ -141,6 +146,7 @@ a:hover { text-decoration: underline; }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* ============ Buttons: reusable button classes (accent, outline, sizes) - CSS ============ */
+/* Base button: shared by links and real buttons, Flexbox centering - CSS */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   font-family: var(--font-body); font-weight: 600; font-size: 0.98rem;
@@ -148,6 +154,7 @@ a:hover { text-decoration: underline; }
   cursor: pointer; transition: transform .15s, background .15s, border-color .15s;
 }
 .btn:hover { text-decoration: none; transform: translateY(-1px); }
+/* Accent and outline variants, plus small and full-width sizes - CSS */
 .btn-accent { background: var(--accent); color: #161006; }
 .btn-accent:hover { background: #f6b55e; }
 .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
@@ -156,6 +163,7 @@ a:hover { text-decoration: underline; }
 .btn-block { width: 100%; }
 
 /* ============ Hero: centered intro with Grid and Flexbox, animated status dot - CSS ============ */
+/* Hero wrapper and one-column Grid - CSS */
 .hero { padding: 60px 0 52px; border-bottom: 1px solid var(--border); text-align: center; }
 .hero-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
 .hero-copy { max-width: 860px; margin-inline: auto; }
@@ -166,6 +174,7 @@ a:hover { text-decoration: underline; }
   color: var(--teal); background: var(--surface); border: 1px solid var(--border);
   padding: 7px 14px; border-radius: 999px; margin-bottom: 22px; max-width: 100%;
 }
+/* Pulsing green dot: CSS keyframe animation - CSS */
 .status-dot { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
 @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
 
@@ -174,6 +183,7 @@ a:hover { text-decoration: underline; }
   line-height: 1.03; letter-spacing: -0.02em; font-weight: 700;
 }
 .hero h1 .accent { color: var(--accent); }
+/* Role line and intro paragraph - CSS typography */
 .hero-role {
   font-family: var(--font-mono); font-size: clamp(0.95rem, 2vw, 1.12rem);
   color: var(--accent); margin: 16px 0 14px; font-weight: 500;
@@ -181,10 +191,13 @@ a:hover { text-decoration: underline; }
 .hero-lede { color: var(--muted); font-size: 1.12rem; max-width: 62ch; margin-inline: auto; }
 .hero-lede strong { color: var(--text); }
 
+/* Action buttons row: Flexbox wrap - CSS */
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 28px 0 26px; }
 
+/* Social link pills: Flexbox row of rounded links - CSS */
 .social-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
+/* Technology chips and social link styling - CSS */
 .hero-tech { justify-content: center; margin-top: 38px; padding-top: 26px; border-top: 1px solid var(--border); }
 .hero-tech span {
   font-family: var(--font-mono); font-size: 0.78rem; color: var(--teal);
@@ -200,8 +213,10 @@ a:hover { text-decoration: underline; }
 .social-row a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; transform: translateY(-2px); }
 
 /* ============ Section shells: shared spacing, headings and kicker labels - CSS ============ */
+/* Section padding and alternating background - CSS */
 .section { padding: 84px 0; }
 .section-alt { background: var(--bg-alt); border-block: 1px solid var(--border); }
+/* Section heading typography: kicker, title, subtitle and notes - CSS */
 .section-head { margin-bottom: 40px; max-width: 720px; }
 .section-kicker {
   font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em;
@@ -218,6 +233,7 @@ a:hover { text-decoration: underline; }
 .about-grid em { color: var(--accent); font-style: normal; font-weight: 500; }
 
 /* ============ About: two-column Grid text layout and highlight cards - CSS ============ */
+/* About Grid: text column and card column - CSS Grid */
 .about-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: start; }
 .about-points { display: flex; flex-direction: column; gap: 10px; margin-top: 26px; }
 .about-points span {
@@ -225,6 +241,7 @@ a:hover { text-decoration: underline; }
   background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent);
   padding: 11px 16px; border-radius: 8px;
 }
+/* Highlight cards: two-column Grid of mini cards with hover lift - CSS */
 .about-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .mini-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; transition: transform .15s, border-color .15s; }
 .mini-card:hover { transform: translateY(-3px); border-color: var(--accent-dark); }
@@ -233,6 +250,7 @@ a:hover { text-decoration: underline; }
 .mini-card p { color: var(--muted); font-size: 0.9rem; margin-top: 0; }
 
 /* ============ Filters and chips: pill-shaped buttons and technology tags - CSS ============ */
+/* Filter row and buttons: Flexbox wrap, active state in accent color - CSS */
 .filter-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 28px; }
 .filter-btn {
   font-family: var(--font-mono); font-size: 0.82rem; font-weight: 500;
@@ -242,6 +260,7 @@ a:hover { text-decoration: underline; }
 .filter-btn:hover { color: var(--text); border-color: var(--muted); }
 .filter-btn.active { background: var(--accent); color: #161006; border-color: var(--accent); font-weight: 600; }
 
+/* Chip lists: inline tag pills used by skills, projects and hero - CSS */
 .chip-list { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; }
 .chip-list li {
   font-family: var(--font-mono); font-size: 0.75rem; color: var(--teal);
@@ -250,6 +269,7 @@ a:hover { text-decoration: underline; }
 }
 
 /* ============ Skills: three-column Grid of skill cards - CSS ============ */
+/* Skills Grid: three equal columns - CSS Grid */
 .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; transition: border-color .15s, transform .15s; }
 .skill-card:hover { border-color: var(--accent-dark); transform: translateY(-3px); }
@@ -257,6 +277,7 @@ a:hover { text-decoration: underline; }
 .skill-card.is-hidden, .project-card.is-hidden { display: none; }
 
 /* ============ Experience timeline: left border, dots and stacked text - CSS ============ */
+/* Timeline line: left border plus a dot drawn with a pseudo-element - CSS */
 .timeline { border-left: 2px solid var(--border); margin-left: 8px; padding-left: 34px; position: relative; }
 .timeline-item { position: relative; max-width: 860px; }
 .timeline-item::before {
@@ -274,6 +295,7 @@ a:hover { text-decoration: underline; }
 .timeline-body li strong { color: var(--text); }
 
 /* ============ Projects: two-column Grid of cards, featured card spans both - CSS ============ */
+/* Projects Grid: two columns that collapse to one on phones - CSS Grid */
 .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .project-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -303,6 +325,7 @@ a:hover { text-decoration: underline; }
 .more-grid { margin-top: 16px; }
 
 /* ============ Education: two-column Grid cards and certification list - CSS ============ */
+/* Education Grid and cards - CSS Grid */
 .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .edu-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
 .edu-date { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); font-weight: 600; }
@@ -317,12 +340,14 @@ a:hover { text-decoration: underline; }
 .cert-list span { color: var(--muted); font-size: 0.85rem; }
 
 /* ============ Contact: contact list with Flexbox, copy button and form - CSS ============ */
+/* Contact layout and list: each row is a Flexbox line with a label - CSS */
 .contact-grid { display: grid; grid-template-columns: 1fr; gap: 40px; max-width: 780px; }
 .contact-list { list-style: none; margin-top: 30px; display: flex; flex-direction: column; gap: 15px; }
 .contact-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
 .contact-label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); width: 78px; flex-shrink: 0; }
 .contact-list a { color: var(--text); font-weight: 500; word-break: break-all; }
 .contact-list a:hover { color: var(--accent); }
+/* Copy email button: small pill button - CSS */
 .copy-btn {
   font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
   background: var(--surface); color: var(--accent); border: 1px solid var(--border);
@@ -332,6 +357,7 @@ a:hover { text-decoration: underline; }
 
 /* ============ Footer: Flexbox row with links and copyright - CSS ============ */
 .site-footer { border-top: 1px solid var(--border); padding: 34px 0; }
+/* Footer inner row: Flexbox spread of logo, copyright and links - CSS */
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .site-footer p { color: var(--muted); font-size: 0.88rem; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.9rem; }
@@ -339,10 +365,12 @@ a:hover { text-decoration: underline; }
 .footer-nav a:hover { color: var(--accent); }
 
 /* ============ Scroll reveal: opacity and transform transitions toggled by JavaScript ============ */
+/* Hidden by default, made visible when JavaScript adds the .visible class - CSS */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.visible { opacity: 1; transform: none; }
 
 /* ============ Keyframe animations: fadeUp, chipIn, blink, shake - CSS ============ */
+/* Keyframe definitions: reusable named animations - CSS @keyframes */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(26px); }
   to { opacity: 1; transform: none; }
@@ -354,6 +382,7 @@ a:hover { text-decoration: underline; }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
 /* Hero entrance (staggered) */
+/* Staggered hero entrance: each child fades up with a longer delay - CSS animation-delay */
 .hero-copy > * { animation: fadeUp .7s ease both; }
 .hero-copy > *:nth-child(1) { animation-delay: .05s; }
 .hero-copy > *:nth-child(2) { animation-delay: .14s; }
@@ -404,12 +433,14 @@ a:hover { text-decoration: underline; }
 .contact-grid .reveal.visible .section-kicker::after { transform: scaleX(1); }
 
 /* Scroll progress bar */
+/* Scroll progress bar: fixed thin line at the top, width set by JavaScript - CSS */
 .scroll-progress {
   position: fixed; top: 0; left: 0; height: 3px; width: 0;
   background: var(--accent); z-index: 100;
 }
 
 /* Floating back-to-top */
+/* Floating back-to-top button: fixed circle, shown by JavaScript after scrolling - CSS */
 .back-top {
   position: fixed; right: 22px; bottom: 22px; z-index: 90;
   width: 46px; height: 46px; border-radius: 50%; border: none;
@@ -451,6 +482,7 @@ a:hover { text-decoration: underline; }
 .activity-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
 
 /* ============ Play teaser: mini game UI and answer form - CSS ============ */
+/* Accessibility helper: hides text visually but keeps it readable by screen readers - CSS */
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
@@ -482,6 +514,7 @@ a:hover { text-decoration: underline; }
   margin: 10px 0 8px; word-break: break-word;
 }
 .game-hint { color: var(--muted); font-family: var(--font-mono); font-size: 0.85rem; min-height: 1.4em; }
+/* Game form: input and submit button in a Flexbox row - CSS */
 .game-form { display: flex; gap: 10px; margin-top: 20px; }
 .game-form input {
   flex: 1; min-width: 0;
@@ -494,6 +527,7 @@ a:hover { text-decoration: underline; }
 .game-feedback.good { color: var(--teal); }
 .game-feedback.bad { color: #e0655a; }
 .game-controls { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+/* Shake animation: played when an answer is wrong (class added by JavaScript) - CSS */
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-7px); }
@@ -503,6 +537,7 @@ a:hover { text-decoration: underline; }
 .game-shake { animation: shake .35s ease; }
 
 /* ============ Contact form: Grid layout for labels, inputs and textarea - CSS ============ */
+/* Card wrapper and two-column Grid for fields - CSS */
 .hire-form {
   margin-top: 36px; background: var(--surface);
   border: 1px solid var(--border); border-radius: var(--radius); padding: 26px;
@@ -514,6 +549,7 @@ a:hover { text-decoration: underline; }
   display: block; font-family: var(--font-mono); font-size: 0.72rem;
   letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px;
 }
+/* Inputs and textarea: shared field styling with a custom border and radius - CSS */
 .hire-form input, .hire-form textarea {
   width: 100%; background: var(--bg); border: 1px solid var(--border);
   border-radius: 10px; padding: 12px 14px; color: var(--text);
@@ -525,6 +561,7 @@ a:hover { text-decoration: underline; }
 
 
 /* ============ Case study pages: shared styles for case-study.html - CSS ============ */
+/* Page shell and headings for the case study and writing pages - CSS */
 .case-study { padding: 52px 0 84px; max-width: 880px; }
 .cs-back { font-family: var(--font-mono); font-size: 0.85rem; }
 .cs-title { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; margin-top: 14px; }
@@ -538,6 +575,7 @@ a:hover { text-decoration: underline; }
 .cs-stat span { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 5px; }
 .cs-h2 { font-family: var(--font-display); font-size: 1.65rem; margin: 46px 0 14px; }
 .cs-body { color: var(--muted); margin-top: 12px; max-width: 70ch; }
+/* Architecture flow: stacked boxes with arrows, side by side on wide screens via media query - CSS Flexbox */
 .cs-flow { display: flex; flex-direction: column; margin-top: 20px; }
 .cs-flow-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
 .cs-flow-box strong { display: block; font-family: var(--font-display); font-size: 1.05rem; margin-bottom: 4px; }
@@ -569,6 +607,7 @@ a:hover { text-decoration: underline; }
 }
 
 /* ============ Spider-Man companion: styles for the SVG pet, web line and splat - CSS ============ */
+/* Fixed full-screen SVG overlay: never blocks clicks (pointer-events none) - CSS */
 .spidey-pet {
   position: fixed;
   inset: 0;
@@ -583,6 +622,7 @@ a:hover { text-decoration: underline; }
 }
 .spidey-pet.is-visible { opacity: 1; }
 .spidey-pet * { pointer-events: none; }
+/* Web line and splat: two layers each (dark shadow under a light web) - CSS strokes */
 .spidey-web-shadow { fill: none; stroke: #0b0d12; stroke-width: 3.2; stroke-linecap: round; opacity: .38; }
 .spidey-web-line { fill: none; stroke: #fff7e8; stroke-width: 1.35; stroke-linecap: round; opacity: .92; }
 .spidey-splat-shadow line { fill: none; stroke: #0b0d12; stroke-width: 2.5; stroke-linecap: round; opacity: .32; }
@@ -590,6 +630,7 @@ a:hover { text-decoration: underline; }
 .spidey-splat-web line { fill: none; stroke: #fff7e8; stroke-width: 1; stroke-linecap: round; opacity: .9; }
 .spidey-splat-web circle { fill: #fff7e8; stroke: none; opacity: .95; }
 .spidey-rig { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); }
+/* Dozing state: swap the awake sprite for the closed-eyes one and fade in the z marks - CSS */
 .spidey-pose-doze { display: none; }
 .spidey-pet.is-dozing .spidey-pose-awake { display: none; }
 .spidey-pet.is-dozing .spidey-pose-doze { display: block; }
@@ -608,9 +649,11 @@ a:hover { text-decoration: underline; }
 @media print { .spidey-pet { display: none !important; } }
 
 /* ============ Responsive layout: CSS media queries for tablet and phone screens ============ */
+/* Tablet: tighter nav spacing - CSS media query */
 @media (max-width: 1100px) {
   .main-nav a { padding-inline: 9px; }
 }
+/* Tablet: single-column layouts and smaller grids - CSS media query */
 @media (max-width: 920px) {
   .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .skills-grid { grid-template-columns: repeat(2, 1fr); }
@@ -619,6 +662,7 @@ a:hover { text-decoration: underline; }
   .projects-grid { grid-template-columns: 1fr; }
   .project-featured { grid-column: span 1; }
 }
+/* Tablet: mobile menu panel, bigger tap targets, tighter sections - CSS media query */
 @media (max-width: 920px) {
   .nav-toggle { display: flex; margin-left: 10px; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
   /* Group theme toggle + hamburger at the right edge (logo stays left) */

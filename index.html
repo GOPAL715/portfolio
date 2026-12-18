@@ -3,11 +3,13 @@
 <html lang="en">
 <head>
   <!-- ============ HEAD: page metadata, social preview, fonts, icons - HTML ============ -->
+  <!-- Basic metadata: character set, mobile scaling, title and description - HTML meta tags -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gopal Gudipati: Backend Developer</title>
   <meta name="description" content="Portfolio of Gopal Gudipati: M.Tech Computer Science graduate and Backend Developer building Spring Boot REST APIs, React frontends, and PostgreSQL-backed applications. Software Developer Intern at Leadrat Real Estate CRM." />
   <meta name="author" content="Gopal Gudipati" />
+  <!-- Social preview: Open Graph tags (used by LinkedIn, WhatsApp, Facebook...) - HTML meta tags -->
   <meta property="og:title" content="Gopal Gudipati: Backend Developer" />
   <meta property="og:description" content="Java • Spring Boot • REST APIs • React • PostgreSQL, building secure, scalable backend systems." />
   <meta property="og:type" content="website" />
@@ -15,10 +17,12 @@
   <meta property="og:image" content="https://gopal-gudipati-portfolio.vercel.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <!-- Social preview: Twitter card tags - HTML meta tags -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Gopal Gudipati: Backend Developer" />
   <meta name="twitter:description" content="Java • Spring Boot • REST APIs • React • PostgreSQL, building secure, scalable backend systems." />
   <meta name="twitter:image" content="https://gopal-gudipati-portfolio.vercel.app/og-image.png" />
+  <!-- Browser and phone chrome: theme color and app-like display - HTML meta tags -->
   <meta name="theme-color" content="#0c0f0e" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -26,8 +30,9 @@
   <!-- App icons and PWA manifest - HTML link tags -->
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <!-- Vercel Analytics: enable in the Vercel project dashboard (Analytics tab); harmless 404 until enabled -->
+  <!-- Analytics: Vercel Analytics script. Enable it in the Vercel dashboard (Analytics tab); harmless 404 until enabled - JavaScript -->
   <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Canonical URL: tells search engines the official address of this page - HTML link -->
   <link rel="canonical" href="https://gopal-gudipati-portfolio.vercel.app/" />
   <!-- Structured data for search engines: JSON-LD written inside HTML -->
   <script type="application/ld+json">
@@ -52,7 +57,9 @@
     "worksFor": { "@type": "Organization", "name": "Leadrat Real Estate CRM" }
   }
   </script>
+  <!-- Favicon: small browser tab icon - HTML link (SVG file) -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <!-- Fonts: connect early to Google Fonts, preload the two main fonts, then load the CSS - HTML links -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj4PVnskPMA.woff2" />
@@ -72,10 +79,12 @@
   <!-- ============ HEADER: logo, navigation and theme button - HTML ============ -->
   <header class="site-header" id="top">
     <div class="container header-inner">
+      <!-- Logo: initials badge plus name, links back to the hero - HTML anchor -->
       <a href="#home" class="logo">
         <span class="logo-mark" aria-hidden="true">GG</span>
         <span class="logo-text">Gopal <span>Gudipati</span></span>
       </a>
+      <!-- Navigation menu: list of links to page sections - HTML nav + anchors -->
       <nav class="main-nav" id="mainNav" aria-label="Primary">
         <span class="nav-pill" id="navPill" aria-hidden="true"></span>
         <a href="#about" data-nav>About</a>
@@ -86,10 +95,12 @@
         <a href="#education" data-nav>Education</a>
         <a href="#contact" data-nav>Contact</a>
       </nav>
+      <!-- Theme switch button: sun and moon icons are inline SVG, the click is handled in JavaScript -->
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
         <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
       </button>
+      <!-- Mobile menu button (hamburger): three bars, toggled by JavaScript - HTML button -->
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">
         <span></span><span></span><span></span>
       </button>
@@ -101,19 +112,25 @@
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div class="hero-copy reveal">
+          <!-- Eyebrow: small status line with a pulsing dot (dot animated in CSS) - HTML -->
           <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Software Developer Intern @ Leadrat Real Estate CRM</p>
+          <!-- Main heading: one h1 per page - HTML -->
           <h1>Hi, I&rsquo;m Gopal Gudipati<span class="accent">.</span></h1>
+          <!-- Role line: the visible word is rotated by a JavaScript typewriter, a hidden span keeps it accessible -->
           <p class="hero-role"><span class="visually-hidden">Backend Developer, Software Developer, Full-Stack Developer</span><span id="roleTyper" aria-hidden="true">Backend Developer</span><span class="caret" aria-hidden="true"></span></p>
+          <!-- Short intro paragraph - HTML -->
           <p class="hero-lede">
             Java and Spring Boot developer specializing in secure REST APIs, PostgreSQL and authentication,
             with full-stack applications in React. Currently gaining enterprise CRM experience at Leadrat
             Real Estate CRM, and shipping my own products like Cyber-Heist and Smart Todo.
           </p>
+          <!-- Call-to-action buttons: styled links (button look comes from CSS) - HTML -->
           <div class="hero-actions">
             <a href="#projects" class="btn btn-accent">View Projects</a>
             <a href="#contact" class="btn btn-outline">Contact Me</a>
             <a href="Gopal-Gudipati-Resume.pdf" download="Gopal-Gudipati-Resume.pdf" class="btn btn-outline">Download Résumé ↓</a>
           </div>
+          <!-- Social links: each has an inline SVG icon plus a label - HTML + SVG -->
           <div class="social-row" aria-label="Social links">
             <a href="https://github.com/GOPAL715" target="_blank" rel="noopener" aria-label="GitHub, GOPAL715 (primary)">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg>
@@ -128,7 +145,9 @@
               <span>Email</span>
             </a>
           </div>
+          <!-- Availability pill: status link that scrolls to Contact - HTML anchor (pill shape from CSS) -->
           <a class="availability" href="#contact"><span class="status-dot" aria-hidden="true"></span> Open to Backend Developer roles, Remote · Hybrid · On-site</a>
+          <!-- Core technology tags: plain spans styled as chips by CSS - HTML -->
           <div class="chip-list hero-tech" aria-label="Core technologies">
             <span>Java</span><span>Spring Boot</span><span>PostgreSQL</span><span>REST APIs</span><span>Docker</span><span>JWT Security</span>
           </div>
@@ -139,7 +158,9 @@
     <!-- ============ GITHUB ACTIVITY: static list - HTML. JavaScript replaces it with fresh API data. ============ -->
     <section class="activity-strip" aria-label="Latest GitHub activity">
       <div class="container activity-inner">
+        <!-- Label with a small pulsing dot - HTML + CSS -->
         <span class="activity-label"><span class="status-dot" aria-hidden="true"></span> Latest on GitHub</span>
+        <!-- Repository list: static fallback items, refreshed from the GitHub API by JavaScript - HTML ul + li -->
         <ul class="activity-list" id="activityList">
           <li><a href="https://github.com/GOPAL715/Cyber-Heist" target="_blank" rel="noopener">Cyber-Heist</a> pushed <time datetime="2026-12-10">Dec 10</time></li>
           <li><a href="https://github.com/GOPAL715/Smart-Todo" target="_blank" rel="noopener">Smart-Todo</a> pushed <time datetime="2026-12-10">Dec 10</time></li>
@@ -151,12 +172,15 @@
     <!-- ============ ABOUT: bio text and highlight cards - HTML ============ -->
     <section id="about" class="section">
       <div class="container">
+        <!-- Section heading: number kicker plus title (revealed on scroll by JavaScript + CSS) - HTML header -->
         <header class="section-head reveal">
           <p class="section-kicker">01: About</p>
           <h2>I turn messy problems<br />into reliable backends.</h2>
         </header>
+        <!-- Two-column layout from CSS: left is text, right is the cards -->
         <div class="about-grid">
           <div class="reveal">
+            <!-- Bio paragraphs - HTML p -->
             <p class="lead">
               I&rsquo;m a Backend Developer with an M.Tech in Computer Science and Engineering, currently a
               Software Developer Intern at Leadrat Real Estate CRM, building features on an enterprise CRM
@@ -176,12 +200,14 @@
               and validation to backend systems, is why I care about clean data models, honest reporting,
               and code the next developer can actually read.
             </p>
+            <!-- Quick facts: stacked highlight lines - HTML spans styled by CSS -->
             <div class="about-points">
               <span>Currently: Software Developer Intern at Leadrat CRM (Jun 2026 to Present)</span>
               <span>Latest build: Cyber-Heist, server-authoritative puzzle game with WebSocket duels (22 phases shipped, live demo)</span>
               <span>Open to: Backend Developer / Software Developer opportunities, Remote · Hybrid · On-site</span>
             </div>
           </div>
+          <!-- Highlight cards: Grid of small cards (Grid from CSS) - HTML article elements -->
           <div class="about-cards">
             <article class="mini-card reveal">
               <span class="mini-icon" aria-hidden="true">{ }</span>
@@ -211,11 +237,13 @@
     <!-- ============ PROJECTS: filter buttons and project cards - HTML. Filtering is done by JavaScript. ============ -->
     <section id="projects" class="section section-alt">
       <div class="container">
+        <!-- Section heading - HTML header -->
         <header class="section-head reveal">
           <p class="section-kicker">02: Projects</p>
           <h2>Featured work.</h2>
           <p class="section-sub">A live multiplayer game, full-stack platforms, a production task app, and a machine-learning research project, most with live demos.</p>
         </header>
+        <!-- Filter buttons: each button carries a data-project-filter value read by JavaScript - HTML buttons -->
         <div class="filter-row reveal" role="group" aria-label="Filter projects by type">
           <button class="filter-btn active" data-project-filter="all" aria-pressed="true">All</button>
           <button class="filter-btn" data-project-filter="fullstack" aria-pressed="false">Full-Stack</button>
@@ -223,8 +251,10 @@
           <button class="filter-btn" data-project-filter="ml" aria-pressed="false">ML / AI</button>
           <button class="filter-btn" data-project-filter="java" aria-pressed="false">Java</button>
         </div>
+        <!-- Project cards: each card has a data-category attribute used by the filter - HTML article elements -->
         <div class="projects-grid" id="projectsGrid">
 
+          <!-- Project card: Cyber-Heist (featured, spans two columns in CSS) -->
           <article class="project-card project-featured reveal" data-category="fullstack java">
             <div class="project-top">
               <span class="project-badge">Featured · Full-Stack Game</span>
@@ -246,6 +276,7 @@
             <ul class="chip-list"><li>Java</li><li>Spring Boot</li><li>Spring Security · JWT</li><li>React 19</li><li>TypeScript</li><li>PostgreSQL</li><li>Flyway</li><li>WebSockets</li><li>Tailwind CSS</li><li>Vite</li></ul>
           </article>
 
+          <!-- Project card: StayNest -->
           <article class="project-card reveal" data-category="fullstack java">
             <div class="project-top">
               <span class="project-badge">Full-Stack</span>
@@ -265,6 +296,7 @@
             <ul class="chip-list"><li>Java 25</li><li>Spring Boot 4</li><li>React 19</li><li>PostgreSQL</li><li>JWT + Spring Security</li><li>TanStack Query</li><li>Tailwind CSS</li><li>Liquibase</li><li>Docker Compose</li><li>JUnit 5 · Mockito</li></ul>
           </article>
 
+          <!-- Project card: AI FitTrack -->
           <article class="project-card reveal" data-category="fullstack java ml">
             <div class="project-top">
               <span class="project-badge">Full-Stack + AI</span>
@@ -280,6 +312,7 @@
             <ul class="chip-list"><li>React 18</li><li>TypeScript</li><li>Vite</li><li>Spring Boot 3.3</li><li>Java 21</li><li>PostgreSQL</li><li>Flyway</li><li>JWT Auth</li><li>AI Coach</li><li>Fitbit API</li><li>Docker</li><li>PWA</li></ul>
           </article>
 
+          <!-- Project card: Smart Air Pollution Detector -->
           <article class="project-card reveal" data-category="ml">
             <div class="project-top">
               <span class="project-badge">M.Tech Research · ML</span>
@@ -295,6 +328,7 @@
             <ul class="chip-list"><li>Python</li><li>Flask</li><li>scikit-learn</li><li>CatBoost</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li></ul>
           </article>
 
+          <!-- Project card: Smart Todo -->
           <article class="project-card reveal" data-category="fullstack frontend">
             <div class="project-top">
               <span class="project-badge">Full-Stack · Production</span>
@@ -320,9 +354,11 @@
           
 
         </div>
+        <!-- More projects: collapsible details element with a summary and extra cards - HTML details/summary -->
         <details class="more-projects reveal" id="moreProjects">
           <summary>More projects: Library Management System and Todo List (Vanilla JS)</summary>
           <div class="projects-grid more-grid">
+<!-- Project card: Library Management System -->
 <article class="project-card reveal" data-category="fullstack java">
             <div class="project-top">
               <span class="project-badge">Full-Stack · Java</span>
@@ -336,6 +372,7 @@
             <ul class="chip-list"><li>Java</li><li>Frontend + Backend</li><li>CRUD</li></ul>
           </article>
 
+<!-- Project card: Todo List (Vanilla JS) -->
 <article class="project-card reveal" data-category="frontend">
             <div class="project-top">
               <span class="project-badge">Frontend Basics</span>
@@ -347,6 +384,7 @@
           </article>
           </div>
         </details>
+        <!-- Closing note: link to the full GitHub repository list - HTML -->
         <p class="section-note reveal">See everything, including ongoing experiments, on
           <a href="https://github.com/GOPAL715?tab=repositories" target="_blank" rel="noopener">github.com/GOPAL715</a>.
         </p>
@@ -356,11 +394,14 @@
     <!-- ============ EXPERIENCE: work timeline - HTML ============ -->
     <section id="experience" class="section">
       <div class="container">
+        <!-- Section heading - HTML header -->
         <header class="section-head reveal">
           <p class="section-kicker">03: Experience</p>
           <h2>Where I&rsquo;ve worked.</h2>
         </header>
+        <!-- Timeline: vertical line and dot drawn by CSS - HTML div -->
         <div class="timeline">
+          <!-- Timeline entry: date, tag, role title, tech line and bullet list - HTML article -->
           <article class="timeline-item reveal">
             <div class="timeline-meta">
               <span class="timeline-date">Jun 2026 to Present</span>
@@ -377,6 +418,7 @@
             </div>
           </article>
         </div>
+        <!-- Closing note with a GitHub link - HTML -->
         <p class="section-note reveal">Always learning in public, explore my code and experiments on
           <a href="https://github.com/GOPAL715" target="_blank" rel="noopener">GitHub @GOPAL715</a>.
         </p>
@@ -386,10 +428,12 @@
     <!-- ============ SKILLS: filter buttons and skill cards - HTML. Filtering is done by JavaScript. ============ -->
     <section id="skills" class="section section-alt">
       <div class="container">
+        <!-- Section heading - HTML header -->
         <header class="section-head reveal">
           <p class="section-kicker">04: Skills</p>
           <h2>What I build with.</h2>
         </header>
+        <!-- Filter buttons: data-skill-filter values are read by JavaScript - HTML buttons -->
         <div class="filter-row reveal" role="group" aria-label="Filter skills by category">
           <button class="filter-btn active" data-skill-filter="all" aria-pressed="true">All</button>
           <button class="filter-btn" data-skill-filter="backend" aria-pressed="false">Backend</button>
@@ -400,6 +444,7 @@
           <button class="filter-btn" data-skill-filter="data" aria-pressed="false">Languages</button>
           <button class="filter-btn" data-skill-filter="ai" aria-pressed="false">AI &amp; ML</button>
         </div>
+        <!-- Skill cards: each card has a data-skill attribute and a chip list - HTML article elements -->
         <div class="skills-grid" id="skillsGrid">
           <article class="skill-card reveal" data-skill="backend">
             <h3>Backend Development</h3>
@@ -436,19 +481,24 @@
     <!-- ============ PLAY TEASER: mini game UI - HTML. Game logic is JavaScript. ============ -->
     <section id="play" class="section">
       <div class="container">
+        <!-- Section heading - HTML header -->
         <header class="section-head reveal">
           <p class="section-kicker">05: Play the Proof</p>
           <h2>Cyber-Heist, in miniature.</h2>
           <p class="section-sub">Don&rsquo;t take my word for the puzzle engine. Try it. Sixty seconds, four puzzle families, answers checked instantly. In the real game the server generates every puzzle and the answer is never stored or sent; it&rsquo;s re-derived from a seed. This teaser runs entirely in your browser.</p>
         </header>
+        <!-- Game card: scoreboard, timer, question text and controls - HTML + CSS -->
         <div class="game-card reveal" id="gameCard">
+          <!-- Scoreboard: XP, solved, streak and clock values updated by JavaScript - HTML -->
           <div class="game-stats" aria-label="Game status">
             <span>XP <strong id="gameScore">0</strong></span>
             <span>Solved <strong id="gameSolved">0</strong></span>
             <span>Streak <strong id="gameStreak">0</strong></span>
             <span>Time <strong id="gameClock">60</strong>s</span>
           </div>
+          <!-- Timer bar: width set by JavaScript, animated by CSS - HTML div -->
           <div class="game-timer" aria-hidden="true"><span id="gameTimerBar"></span></div>
+          <!-- Puzzle text: type, prompt and hint, replaced by JavaScript - HTML -->
           <p class="game-type" id="gameType">Ready when you are</p>
           <p class="game-prompt" id="gamePrompt">60 seconds. How many can you crack?</p>
           <p class="game-hint" id="gameHint">Cipher, sequence, anagram and arithmetic puzzles, the same families as the full game.</p>
@@ -458,7 +508,9 @@
             <input id="gameAnswer" type="text" placeholder="Type your answer…" autocomplete="off" autocapitalize="off" spellcheck="false" disabled />
             <button class="btn btn-accent" id="gameSubmit" type="submit" disabled>Submit</button>
           </form>
+          <!-- Feedback line: announces right or wrong answers to screen readers too - HTML aria-live -->
           <p class="game-feedback" id="gameFeedback" role="status" aria-live="polite"></p>
+          <!-- Controls: start button and link to the full game - HTML -->
           <div class="game-controls">
             <button class="btn btn-accent btn-sm" id="gameStart" type="button">Start 60s Blitz</button>
             <a class="btn btn-outline btn-sm" href="https://cyber-heist-nine.vercel.app" target="_blank" rel="noopener">Play the full Cyber-Heist ↗</a>
@@ -473,10 +525,12 @@
     <!-- ============ EDUCATION: degree cards and certification list - HTML ============ -->
     <section id="education" class="section section-alt">
       <div class="container">
+        <!-- Section heading - HTML header -->
         <header class="section-head reveal">
           <p class="section-kicker">06: Education &amp; Certifications</p>
           <h2>Learning journey.</h2>
         </header>
+        <!-- Degree cards: two-column Grid from CSS - HTML article elements -->
         <div class="edu-grid">
           <article class="edu-card reveal">
             <span class="edu-date">Completed Apr 2024</span>
@@ -491,6 +545,7 @@
             <p class="edu-gpa">GPA: <strong>7.0</strong> · The data-and-process foundation of my engineering career</p>
           </article>
         </div>
+        <!-- Certifications: subheading plus a Grid list - HTML h3 + ul -->
         <h3 class="subhead reveal">Certifications</h3>
         <ul class="cert-list reveal">
           <li><strong>Accenture Nordics</strong><span>Software Engineering Job Simulation: Forage</span></li>
@@ -507,16 +562,19 @@
     <section id="contact" class="section">
       <div class="container contact-grid">
         <div class="reveal">
+          <!-- Section heading - HTML -->
           <p class="section-kicker">07: Contact</p>
           <h2 class="contact-title">Let&rsquo;s build something<br />reliable together.</h2>
           <p class="lead">
             I&rsquo;m looking for opportunities where backend engineering, clean REST APIs, and
             curious debugging make a real difference. Reach out. I reply fast.
           </p>
+          <!-- Contact list: email with a copy button, phone, LinkedIn and GitHub - HTML ul -->
           <ul class="contact-list">
             <li>
               <span class="contact-label">Email</span>
               <a href="mailto:gopalgudipati8@gmail.com">gopalgudipati8@gmail.com</a>
+              <!-- Copy button: copies the email with the Clipboard API (JavaScript) - HTML button -->
               <button class="copy-btn" id="copyEmail" type="button" aria-label="Copy email address">Copy</button>
             </li>
             <li><span class="contact-label">Phone</span><a href="tel:+919182835241">+91-9182835241</a></li>
@@ -528,6 +586,7 @@
           <!-- Forms: contact form with text, email and message fields - HTML5 form (JavaScript builds a mailto link) -->
           <form class="hire-form reveal" id="hireForm">
             <h3>Send a message</h3>
+            <!-- Form fields: Grid layout, each input paired with a label - HTML -->
             <div class="hire-grid">
               <div>
                 <label for="hireName">Your name</label>
@@ -559,8 +618,11 @@
   <!-- ============ FOOTER: logo, copyright and links - HTML ============ -->
   <footer class="site-footer">
     <div class="container footer-inner">
+      <!-- Footer logo - HTML anchor -->
       <a href="#home" class="logo"><span class="logo-mark" aria-hidden="true">GG</span><span class="logo-text">Gopal <span>Gudipati</span></span></a>
+      <!-- Copyright line: the year is filled in by JavaScript - HTML -->
       <p>Backend Developer · © <span id="year">2026</span></p>
+      <!-- Footer links - HTML nav -->
       <nav class="footer-nav" aria-label="Footer">
         <a href="https://github.com/GOPAL715" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/v-s-s-s-gopal-gudipati/" target="_blank" rel="noopener">LinkedIn</a>

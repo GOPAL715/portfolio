@@ -8,6 +8,7 @@
   var reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   var themeTransitionId = 0;
 
+  /* Keep button label and pressed state in sync with the theme - JavaScript */
   function syncThemeToggle() {
     if (!themeToggle) return;
     var isLight = rootEl.dataset.theme === "light";
@@ -15,6 +16,7 @@
     themeToggle.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
   }
 
+  /* Apply a theme: set the data-theme attribute, save it, refresh the button - JavaScript */
   function applyTheme(next) {
     rootEl.dataset.theme = next;
     try { localStorage.setItem("theme", next); } catch (e) { /* private mode */ }
@@ -48,6 +50,7 @@
     return frames;
   }
 
+  /* Animate the theme change: generate clip-path shapes and run them with the View Transitions API - JavaScript + CSS */
   function switchTheme(next) {
     if (!document.startViewTransition || !themeToggle || (reduceMotion && reduceMotion.matches)) {
       applyTheme(next);
@@ -88,6 +91,7 @@
     transition.finished.then(cleanup, cleanup);
   }
 
+  /* Click listener on the theme button - JavaScript event */
   if (themeToggle) {
     themeToggle.addEventListener("click", function () {
       switchTheme(rootEl.dataset.theme === "light" ? "dark" : "light");
@@ -177,6 +181,7 @@
   var navPill = document.getElementById("navPill");
   var mobileQuery = window.matchMedia("(max-width: 920px)");
 
+  /* Move the highlight pill onto a link (or hide it on mobile) - JavaScript */
   function movePill(link) {
     if (!navPill) return;
     if (!link || mobileQuery.matches) {
@@ -190,6 +195,7 @@
     navPill.classList.add("visible");
   }
 
+  /* Mark one nav link active based on the section in view - JavaScript */
   function setActiveNav(id) {
     var current = null;
     navLinks.forEach(function (link) {
@@ -200,10 +206,12 @@
     movePill(current);
   }
 
+  /* Find the link matching the current scroll position - JavaScript */
   function currentActiveLink() {
     return document.querySelector(".main-nav a.nav-active");
   }
 
+  /* Section list and observer: watch each section to update the active link - JavaScript */
   var sections = ["home", "about", "projects", "experience", "skills", "play", "education", "contact"]
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
@@ -342,9 +350,11 @@
       feedback: document.getElementById("gameFeedback"),
       start: document.getElementById("gameStart")
     };
+    /* Word bank and game state - JavaScript variables */
     var WORDS = ["JAVA", "CYBER", "SECRET", "PUZZLE", "CIPHER", "HEIST", "SIGNAL", "VECTOR", "MATRIX"];
     var state = { playing: false, timeLeft: 60, timerId: null, score: 0, solved: 0, streak: 0, lastType: "", current: null };
 
+    /* Small helpers: random number, random item, shuffle letters - JavaScript */
     function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
     function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
     function scramble(s) {
@@ -406,6 +416,7 @@
       return { type: "Arithmetic · missing number", prompt: b + " × ? = " + (a * b), hint: "Think times tables.", answer: String(a) };
     }
 
+    /* Update the scoreboard numbers and timer bar - JavaScript (DOM) */
     function renderStats() {
       el.score.textContent = String(state.score);
       el.solved.textContent = String(state.solved);
@@ -413,10 +424,12 @@
       el.clock.textContent = String(state.timeLeft);
       el.bar.style.width = (state.timeLeft / 60) * 100 + "%";
     }
+    /* Show the right or wrong feedback message - JavaScript (DOM + CSS class) */
     function setFeedback(text, kind) {
       el.feedback.textContent = text;
       el.feedback.className = "game-feedback" + (kind ? " " + kind : "");
     }
+    /* Load the next puzzle into the page - JavaScript */
     function nextPuzzle() {
       if (!state.playing) return;
       state.current = makePuzzle();
@@ -426,6 +439,7 @@
       el.answer.value = "";
       el.answer.focus({ preventScroll: true });
     }
+    /* End the round: stop the timer, disable inputs, show the result - JavaScript */
     function endGame() {
       state.playing = false;
       if (state.timerId) clearInterval(state.timerId);
@@ -440,6 +454,7 @@
       setFeedback("Time! " + state.solved + " puzzle" + (state.solved === 1 ? "" : "s") + " cracked. Try the live game for the real leaderboard.", "good");
       renderStats();
     }
+    /* Start the round: reset state, enable inputs, run a one-second countdown - JavaScript (setInterval) */
     function startGame() {
       state.playing = true; state.timeLeft = 60; state.score = 0; state.solved = 0; state.streak = 0; state.lastType = "";
       el.answer.disabled = false;
@@ -457,6 +472,7 @@
       }, 1000);
     }
 
+    /* Event listeners: start button and answer form submit - JavaScript */
     el.start.addEventListener("click", startGame);
     el.form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -554,6 +570,7 @@
      and swings after the cursor like a little pet, settling just beside it.
      On touch screens a tap calls him over. After a long pause he dozes off. */
   (function initSpideyPet() {
+    /* Feature checks: only run on devices with a mouse, pen or touch, and not for reduced motion - JavaScript */
     if (!window.matchMedia) return;
     var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     var coarsePointer = window.matchMedia("(pointer: coarse)").matches;
@@ -561,6 +578,7 @@
     if (reducedMotion && reducedMotion.matches) return;
     if (!document.createElementNS) return;
 
+    /* SVG helper: create an SVG element with attributes - JavaScript (createElementNS) */
     var NS = "http://www.w3.org/2000/svg";
     function svgEl(tag, attrs) {
       var node = document.createElementNS(NS, tag);
@@ -568,6 +586,7 @@
       return node;
     }
 
+    /* Sprite size and resting offset from the cursor - JavaScript constants */
     var SCALE = 2;
     var PIVOT_X = 15;
     var PIVOT_Y = 2;
@@ -605,6 +624,7 @@
       "...KRRDKKKKRRDK....."
     ];
 
+    /* Dozing sprite: a copy of the grid with closed eyes - JavaScript (Array.map + replace) */
     var SPRITE_DOZE = SPRITE.map(function (row, y) {
       if (y === 7 || y === 8 || y === 10) return row.replace(/W/g, "R");
       if (y === 9) return row.replace(/W/g, "D");
@@ -632,13 +652,16 @@
       return group;
     }
 
+    /* Build one full-screen SVG overlay with web line, splat and rig - JavaScript + SVG DOM */
     var svg = svgEl("svg", { class: "spidey-pet", "aria-hidden": "true", focusable: "false" });
     svg.setAttribute("width", "100%");
     svg.setAttribute("height", "100%");
 
+    /* Web line: a shadow path under a light path, both updated every frame - SVG */
     var webShadow = svgEl("path", { class: "spidey-web-shadow", d: "" });
     var webLine = svgEl("path", { class: "spidey-web-line", d: "" });
 
+    /* Splat at the pointer: eight rays plus a center dot, drawn twice for depth - SVG */
     var splat = svgEl("g", { class: "spidey-splat", transform: "translate(0 0)" });
     var splatShadow = svgEl("g", { class: "spidey-splat-shadow" });
     var splatWeb = svgEl("g", { class: "spidey-splat-web" });
@@ -656,6 +679,7 @@
     splat.appendChild(splatShadow);
     splat.appendChild(splatWeb);
 
+    /* Rig: the group that holds both poses and the z marks, moved every frame - SVG */
     var rig = svgEl("g", { class: "spidey-rig" });
     var poseAwake = buildSprite(SPRITE);
     poseAwake.classList.add("spidey-pose-awake");
@@ -678,6 +702,7 @@
     svg.appendChild(rig);
     document.body.appendChild(svg);
 
+    /* Bounds and clamping: keep the whole rotated sprite inside the viewport - JavaScript (math) */
     var LOCAL_BOUNDS = { minX: -26, maxX: 6, minY: -4, maxY: 48 };
     function rotatedExtents(deg) {
       var rad = deg * Math.PI / 180;
@@ -709,6 +734,7 @@
       else if (state.gy < loY) { state.gy = loY; if (state.vy < 0) state.vy = 0; }
       else if (state.gy > hiY) { state.gy = hiY; if (state.vy > 0) state.vy = 0; }
     }
+    /* State object: every value the animation needs in one place - JavaScript object */
     var state = {
       shown: false,
       disabled: false,
@@ -722,6 +748,7 @@
       lastNow: 0, raf: 0
     };
 
+    /* Wake Spidey from his doze when the pointer moves - JavaScript */
     function wake() {
       state.doze = 0;
       if (state.dozing) {
@@ -730,12 +757,14 @@
       }
     }
 
+    /* Start the animation loop once (unless the tab is hidden) - JavaScript (requestAnimationFrame) */
     function ensureLoop() {
       if (state.raf || document.hidden) return;
       state.lastNow = performance.now();
       state.raf = requestAnimationFrame(tick);
     }
 
+    /* Hide the pet and stop the loop - JavaScript */
     function hidePet() {
       if (!state.shown) return;
       state.shown = false;
@@ -746,6 +775,7 @@
       }
     }
 
+    /* Move the web anchor to a new point - JavaScript */
     function moveAnchor(x, y) {
       var dx = x - state.lastX, dy = y - state.lastY;
       var dist = Math.sqrt(dx * dx + dy * dy);
@@ -759,6 +789,7 @@
       ensureLoop();
     }
 
+    /* Pointer handlers: mouse and pen move, touch tap and drag - JavaScript events */
     function onPointerMove(e) {
       if (state.disabled) return;
       if (e.pointerType === "touch") {
@@ -856,6 +887,7 @@
       state.raf = requestAnimationFrame(tick);
     }
 
+    /* Initial placement: visible right away in the top-left corner - JavaScript */
     // Start visible, hanging in the top-left corner before the pointer moves.
     // On touch screens hang just below the sticky header so the logo stays clear.
     var startNow = performance.now();
