@@ -4,7 +4,7 @@ Personal portfolio website for **Gopal Gudipati**, Backend Developer / Software 
 
 **Live:** https://gopal-gudipati-portfolio.vercel.app/
 
-- M.Tech Computer Science & Engineering (GITAM, GPA 8.1)
+- M.Tech Computer Science & Engineering (GITAM University)
 - Software Developer Intern at Leadrat Real Estate CRM (Jun 2026 to Present)
 - Stack: Java · Spring Boot · REST APIs · React 19 · TypeScript · PostgreSQL · Supabase · WebSockets
 
