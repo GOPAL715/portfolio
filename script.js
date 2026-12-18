@@ -548,8 +548,8 @@
   }
 
   /* ---------- Spider-Man cursor companion (fine pointers only) ----------
-     A small pixel Spidey hangs from a web attached to the pointer. He swings
-     after the cursor as it moves, then settles with a gentle idle sway. */
+     Spidey webs the pointer and swings after the cursor like a little pet,
+     settling just beside it. After a long pause he dozes off with a tiny z. */
   (function initSpideyPet() {
     if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     if (reducedMotion && reducedMotion.matches) return;
@@ -565,7 +565,9 @@
     var SCALE = 2;
     var PIVOT_X = 15;
     var PIVOT_Y = 2;
-    var ROPE = 15;
+    var REST_X = -16;
+    var REST_Y = 28;
+    var MAX_STEP = 12;
     var PALETTE = { K: "#101116", R: "#e23636", D: "#9e1725", B: "#2c63d9", U: "#1d3d8c", W: "#f8f5ed" };
     var SPRITE = [
       "..............KK....",
@@ -595,6 +597,12 @@
       "...KRRDKBBKRRDK.....",
       "...KRRDKKKKRRDK....."
     ];
+
+    var SPRITE_DOZE = SPRITE.map(function (row, y) {
+      if (y === 7 || y === 8 || y === 10) return row.replace(/W/g, "R");
+      if (y === 9) return row.replace(/W/g, "D");
+      return row;
+    });
 
     function buildSprite(rows) {
       var group = svgEl("g", { class: "spidey-sprite", "shape-rendering": "crispEdges" });
@@ -642,7 +650,20 @@
     splat.appendChild(splatWeb);
 
     var rig = svgEl("g", { class: "spidey-rig" });
-    rig.appendChild(buildSprite(SPRITE));
+    var poseAwake = buildSprite(SPRITE);
+    poseAwake.classList.add("spidey-pose-awake");
+    var poseDoze = buildSprite(SPRITE_DOZE);
+    poseDoze.classList.add("spidey-pose-doze");
+    rig.appendChild(poseAwake);
+    rig.appendChild(poseDoze);
+    var zzz = svgEl("g", { class: "spidey-zzz" });
+    var z1 = svgEl("text", { x: "-23", y: "-3" });
+    z1.textContent = "z";
+    var z2 = svgEl("text", { x: "-12", y: "-12" });
+    z2.textContent = "z";
+    zzz.appendChild(z1);
+    zzz.appendChild(z2);
+    rig.appendChild(zzz);
 
     svg.appendChild(webShadow);
     svg.appendChild(webLine);
@@ -681,21 +702,24 @@
       else if (state.gy < loY) { state.gy = loY; if (state.vy < 0) state.vy = 0; }
       else if (state.gy > hiY) { state.gy = hiY; if (state.vy > 0) state.vy = 0; }
     }
-    function ropeAngle() {
-      var ropeDx = state.gx - state.ax;
-      var ropeDy = Math.max(8, state.gy - state.ay);
-      return Math.max(-68, Math.min(68, Math.atan2(ropeDx, ropeDy) * 180 / Math.PI));
-    }
-
     var state = {
       shown: false,
       disabled: false,
+      dozing: false,
       ax: 0, ay: 0,
       gx: 0, gy: 0, vx: 0, vy: 0,
-      angle: 0, calm: 1, pulse: 0,
+      angle: 0, calm: 1, pulse: 0, doze: 0,
       lastX: 0, lastY: 0, lastMoveAt: 0,
       lastNow: 0, raf: 0
     };
+
+    function wake() {
+      state.doze = 0;
+      if (state.dozing) {
+        state.dozing = false;
+        svg.classList.remove("is-dozing");
+      }
+    }
 
     function ensureLoop() {
       if (state.raf || document.hidden) return;
@@ -721,10 +745,11 @@
       if (!state.shown) {
         state.shown = true;
         state.ax = x; state.ay = y;
-        state.gx = x; state.gy = y + ROPE * 0.45;
+        state.gx = x + REST_X; state.gy = y + REST_Y;
         state.vx = 0; state.vy = 0;
         state.angle = 0; state.calm = 0; state.pulse = 1;
         state.lastX = x; state.lastY = y;
+        wake();
         svg.classList.add("is-visible");
       } else {
         var dx = x - state.lastX, dy = y - state.lastY;
@@ -734,6 +759,7 @@
           state.lastX = x; state.lastY = y;
           state.pulse = Math.min(1, state.pulse + Math.min(0.75, dist / 80));
         }
+        wake();
       }
       state.lastMoveAt = p;
       ensureLoop();
@@ -745,26 +771,45 @@
       var dt = Math.min(2.4, Math.max(0.35, (now - state.lastNow) / 16.6667));
       state.lastNow = now;
 
-      var tx = state.ax;
-      var ty = state.ay + ROPE;
+      var tx = state.ax + REST_X;
+      var ty = state.ay + REST_Y;
       var friction = Math.pow(0.74, dt);
       var pull = 0.18 * dt;
       state.vx = (state.vx + (tx - state.gx) * pull) * friction;
       state.vy = (state.vy + (ty - state.gy) * pull) * friction;
+      var speed = Math.sqrt(state.vx * state.vx + state.vy * state.vy);
+      if (speed > MAX_STEP) {
+        var cap = MAX_STEP / speed;
+        state.vx *= cap;
+        state.vy *= cap;
+      }
       state.gx += state.vx * dt;
       state.gy += state.vy * dt;
 
       var vw = window.innerWidth, vh = window.innerHeight;
+      var tiltTarget = Math.max(-28, Math.min(28, -state.vx * 1.45));
       for (var pass = 0; pass < 2; pass++) {
-        state.angle += (ropeAngle() - state.angle) * Math.min(1, 0.32 * dt);
+        state.angle += (tiltTarget - state.angle) * Math.min(1, 0.16 * dt);
         clampGrip(state.angle, vw, vh);
       }
-      var calmTarget = (now - state.lastMoveAt > 170 && state.vx * state.vx + state.vy * state.vy < 0.04) ? 1 : 0;
+
+      var speedSq = state.vx * state.vx + state.vy * state.vy;
+      var idleFor = now - state.lastMoveAt;
+      var calmTarget = (idleFor > 200 && speedSq < 0.04) ? 1 : 0;
       state.calm += (calmTarget - state.calm) * Math.min(1, 0.1 * dt);
       state.pulse *= Math.pow(0.88, dt);
 
-      var sway = state.calm * Math.sin(now * 0.0021) * 2.2;
-      var bob = state.calm * Math.sin(now * 0.0021 + 1.3) * 0.8;
+      var dozeTarget = (idleFor > 10000 && speedSq < 0.04) ? 1 : 0;
+      state.doze += (dozeTarget - state.doze) * Math.min(1, 0.05 * dt);
+      var dozingNow = state.doze > 0.5;
+      if (dozingNow !== state.dozing) {
+        state.dozing = dozingNow;
+        svg.classList.toggle("is-dozing", dozingNow);
+      }
+
+      var breath = 1 - state.doze * 0.55;
+      var sway = state.calm * breath * Math.sin(now * 0.0021) * 2.2;
+      var bob = state.calm * Math.sin(now * 0.0021 + 1.3) * 0.8 * (1 + state.doze * 0.4);
       var renderGy = state.gy + bob;
 
       var mx = (state.ax + state.gx) / 2;
@@ -787,6 +832,7 @@
 
       rig.setAttribute("transform",
         "translate(" + state.gx.toFixed(2) + " " + renderGy.toFixed(2) + ") rotate(" + (state.angle + sway).toFixed(2) + ")");
+      zzz.setAttribute("transform", "translate(0 " + (Math.sin(now * 0.0025) * 1.4).toFixed(2) + ")");
 
       state.raf = requestAnimationFrame(tick);
     }
