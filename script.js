@@ -2,21 +2,95 @@
 (function () {
   "use strict";
 
-  /* ---------- Theme toggle (light / dark) ---------- */
+  /* ---------- Theme toggle (light / dark) with symbiote spread ---------- */
   var themeToggle = document.getElementById("themeToggle");
+  var rootEl = document.documentElement;
+  var reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var themeTransitionId = 0;
+
   function syncThemeToggle() {
     if (!themeToggle) return;
-    var isLight = document.documentElement.dataset.theme === "light";
+    var isLight = rootEl.dataset.theme === "light";
     themeToggle.setAttribute("aria-pressed", String(isLight));
     themeToggle.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
   }
+
+  function applyTheme(next) {
+    rootEl.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) { /* private mode */ }
+    syncThemeToggle();
+    movePill(currentActiveLink());
+  }
+
+  /* Organic blob polygon: swells fast from the button, writhes with tendrils
+     ahead of the front, then settles so the final frame covers the viewport. */
+  function venomClipFrames(cx, cy, maxR) {
+    var count = 72;
+    var steps = 24;
+    var frames = [];
+    for (var s = 0; s <= steps; s++) {
+      var p = s / steps;
+      var grow = 1 - Math.pow(1 - p, 1.55);
+      var amp = 0.34 * Math.sin(Math.PI * Math.min(1, p * 1.08)) * Math.pow(1 - p, 0.35);
+      var coords = [];
+      for (var i = 0; i < count; i++) {
+        var a = (i / count) * Math.PI * 2;
+        var wob = Math.sin(3 * a + 0.9 + p * 6.5) * 0.48 +
+                  Math.sin(5 * a - 0.4 - p * 8.3) * 0.3 +
+                  Math.sin(8 * a + 1.6 + p * 13.0) * 0.22;
+        var fingers = Math.pow(Math.max(0, Math.sin(4 * a + p * 8.2 + 0.7)), 5) * 0.7 +
+                      Math.pow(Math.max(0, Math.sin(7 * a - p * 10.5 + 2.1)), 9) * 0.45;
+        var r = maxR * grow * (1 + amp * (wob + fingers * (1.15 - p)));
+        coords.push((cx + Math.cos(a) * r).toFixed(1) + "px " + (cy + Math.sin(a) * r).toFixed(1) + "px");
+      }
+      frames.push("polygon(" + coords.join(", ") + ")");
+    }
+    return frames;
+  }
+
+  function switchTheme(next) {
+    if (!document.startViewTransition || !themeToggle || (reduceMotion && reduceMotion.matches)) {
+      applyTheme(next);
+      return;
+    }
+    var rect = themeToggle.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    var far = Math.max(
+      Math.hypot(cx, cy),
+      Math.hypot(w - cx, cy),
+      Math.hypot(cx, h - cy),
+      Math.hypot(w - cx, h - cy)
+    );
+    var frames = venomClipFrames(cx, cy, far * 1.06);
+    var id = ++themeTransitionId;
+    rootEl.classList.add("theme-venom");
+    var transition;
+    try {
+      transition = document.startViewTransition(function () { applyTheme(next); });
+    } catch (e) {
+      rootEl.classList.remove("theme-venom");
+      applyTheme(next);
+      return;
+    }
+    transition.ready.then(function () {
+      var anim = rootEl.animate(
+        { clipPath: frames },
+        { duration: 1050, easing: "linear", fill: "both", pseudoElement: "::view-transition-new(root)" }
+      );
+      anim.finished.catch(function () {});
+    }).catch(function () {});
+    function cleanup() {
+      if (id === themeTransitionId) rootEl.classList.remove("theme-venom");
+    }
+    transition.finished.then(cleanup, cleanup);
+  }
+
   if (themeToggle) {
     themeToggle.addEventListener("click", function () {
-      var next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-      document.documentElement.dataset.theme = next;
-      try { localStorage.setItem("theme", next); } catch (e) { /* private mode */ }
-      syncThemeToggle();
-      movePill(currentActiveLink());
+      switchTheme(rootEl.dataset.theme === "light" ? "dark" : "light");
     });
   }
   syncThemeToggle();

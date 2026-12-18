@@ -34,6 +34,25 @@
 :root[data-theme="light"] .icon-sun { display: none; }
 :root[data-theme="light"] .icon-moon { display: block; }
 
+/* ============ Theme transition: symbiote spread ============ */
+/* Freeze normal CSS transitions while the snapshots are taken, so the old
+   and new themes capture cleanly instead of fading mid-swap. */
+html.theme-venom *,
+html.theme-venom *::before,
+html.theme-venom *::after { transition: none !important; }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+/* Glossy dark edge as the symbiote crawls over the light page. */
+html[data-theme="dark"]::view-transition-new(root) {
+  filter: drop-shadow(0 0 16px rgba(0, 0, 0, 0.55));
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
