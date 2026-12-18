@@ -548,8 +548,9 @@
   }
 
   /* ---------- Spider-Man cursor companion (fine pointers only) ----------
-     Spidey webs the pointer and swings after the cursor like a little pet,
-     settling just beside it. After a long pause he dozes off with a tiny z. */
+     Spidey starts out hanging in the top-left corner, then webs the pointer
+     and swings after the cursor like a little pet, settling just beside it.
+     After a long pause he dozes off with a tiny z. */
   (function initSpideyPet() {
     if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     if (reducedMotion && reducedMotion.matches) return;
@@ -741,27 +742,15 @@
       if (state.disabled) return;
       if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
       var x = e.clientX, y = e.clientY;
-      var p = performance.now();
-      if (!state.shown) {
-        state.shown = true;
+      var dx = x - state.lastX, dy = y - state.lastY;
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist > 0.5) {
         state.ax = x; state.ay = y;
-        state.gx = x + REST_X; state.gy = y + REST_Y;
-        state.vx = 0; state.vy = 0;
-        state.angle = 0; state.calm = 0; state.pulse = 1;
         state.lastX = x; state.lastY = y;
-        wake();
-        svg.classList.add("is-visible");
-      } else {
-        var dx = x - state.lastX, dy = y - state.lastY;
-        var dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist > 0.5) {
-          state.ax = x; state.ay = y;
-          state.lastX = x; state.lastY = y;
-          state.pulse = Math.min(1, state.pulse + Math.min(0.75, dist / 80));
-        }
-        wake();
+        state.pulse = Math.min(1, state.pulse + Math.min(0.75, dist / 80));
       }
-      state.lastMoveAt = p;
+      state.lastMoveAt = performance.now();
+      wake();
       ensureLoop();
     }
 
@@ -837,9 +826,22 @@
       state.raf = requestAnimationFrame(tick);
     }
 
+    // Start visible, hanging from the top-left corner before the pointer moves.
+    var startNow = performance.now();
+    state.shown = true;
+    state.ax = 48;
+    state.ay = 4;
+    state.gx = state.ax + REST_X;
+    state.gy = state.ay + REST_Y;
+    state.lastX = state.ax;
+    state.lastY = state.ay;
+    state.lastMoveAt = startNow;
+    state.calm = 1;
+    clampGrip(0, window.innerWidth, window.innerHeight);
+    svg.classList.add("is-visible");
+    ensureLoop();
+
     window.addEventListener("pointermove", onPointerMove, { passive: true });
-    document.documentElement.addEventListener("mouseleave", hidePet);
-    window.addEventListener("blur", hidePet);
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) {
         if (state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; }
