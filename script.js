@@ -547,6 +547,271 @@
       .catch(function () { /* keep the static fallback items already in the HTML */ });
   }
 
+  /* ---------- Spider-Man cursor companion (fine pointers only) ----------
+     A small pixel Spidey hangs from a web attached to the pointer. He swings
+     after the cursor as it moves, then settles with a gentle idle sway. */
+  (function initSpideyPet() {
+    if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (reducedMotion && reducedMotion.matches) return;
+    if (!document.createElementNS) return;
+
+    var NS = "http://www.w3.org/2000/svg";
+    function svgEl(tag, attrs) {
+      var node = document.createElementNS(NS, tag);
+      if (attrs) Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+      return node;
+    }
+
+    var SCALE = 2;
+    var PIVOT_X = 15;
+    var PIVOT_Y = 2;
+    var ROPE = 15;
+    var PALETTE = { K: "#101116", R: "#e23636", D: "#9e1725", B: "#2c63d9", U: "#1d3d8c", W: "#f8f5ed" };
+    var SPRITE = [
+      "..............KK....",
+      ".............KRRK...",
+      ".............KRRK...",
+      ".............KBUK...",
+      "....KKKKKKKK.KBUK...",
+      "...KRRRRRRRRKKBUK...",
+      "..KRRRRRRRRRRKBUK...",
+      "..KRRWWKRWWKRKBUK...",
+      "..KRWWWKRWWWKKBUK...",
+      "..KRWWWKRWWWKKBUK...",
+      "..KRRWKKRWWKRKBUK...",
+      "..KRRRRRRRRRRKBUK...",
+      "...KRRRRRRRRKKBUK...",
+      "....KKKRRRKKKKBUK...",
+      "......KRRRKKBBUK....",
+      "....KKRRRRRRBBUUK...",
+      "...KBRRRRRRRRBBUUK..",
+      "...KBRRRRRRRRBBUUK..",
+      "...KBRRRRRRRRBBUUK..",
+      "....KBKBBBBKBBUK....",
+      "....KKKBBBBKKKK.....",
+      ".....KBBBBBBK.......",
+      ".....KBBBBBBK.......",
+      "....KKBBBBBBKK......",
+      "...KRRDKBBKRRDK.....",
+      "...KRRDKKKKRRDK....."
+    ];
+
+    function buildSprite(rows) {
+      var group = svgEl("g", { class: "spidey-sprite", "shape-rendering": "crispEdges" });
+      rows.forEach(function (row, y) {
+        var x = 0;
+        while (x < row.length) {
+          var ch = row.charAt(x);
+          if (ch === "." || !PALETTE[ch]) { x++; continue; }
+          var start = x;
+          while (x < row.length && row.charAt(x) === ch) x++;
+          group.appendChild(svgEl("rect", {
+            x: ((start - PIVOT_X) * SCALE).toString(),
+            y: ((y - PIVOT_Y) * SCALE).toString(),
+            width: ((x - start) * SCALE).toString(),
+            height: SCALE.toString(),
+            fill: PALETTE[ch]
+          }));
+        }
+      });
+      return group;
+    }
+
+    var svg = svgEl("svg", { class: "spidey-pet", "aria-hidden": "true", focusable: "false" });
+    svg.setAttribute("width", "100%");
+    svg.setAttribute("height", "100%");
+
+    var webShadow = svgEl("path", { class: "spidey-web-shadow", d: "" });
+    var webLine = svgEl("path", { class: "spidey-web-line", d: "" });
+
+    var splat = svgEl("g", { class: "spidey-splat", transform: "translate(0 0)" });
+    var splatShadow = svgEl("g", { class: "spidey-splat-shadow" });
+    var splatWeb = svgEl("g", { class: "spidey-splat-web" });
+    var splatRays = [
+      [0, -7.5, 0, 7.5], [-7.5, 0, 7.5, 0],
+      [-5.2, -5.2, 5.2, 5.2], [-5.2, 5.2, 5.2, -5.2]
+    ];
+    splatRays.forEach(function (r) {
+      [splatShadow, splatWeb].forEach(function (g) {
+        g.appendChild(svgEl("line", { x1: r[0], y1: r[1], x2: r[2], y2: r[3] }));
+      });
+    });
+    splatShadow.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 3.1 }));
+    splatWeb.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 1.9 }));
+    splat.appendChild(splatShadow);
+    splat.appendChild(splatWeb);
+
+    var rig = svgEl("g", { class: "spidey-rig" });
+    rig.appendChild(buildSprite(SPRITE));
+
+    svg.appendChild(webShadow);
+    svg.appendChild(webLine);
+    svg.appendChild(splat);
+    svg.appendChild(rig);
+    document.body.appendChild(svg);
+
+    var LOCAL_BOUNDS = { minX: -26, maxX: 6, minY: -4, maxY: 48 };
+    function rotatedExtents(deg) {
+      var rad = deg * Math.PI / 180;
+      var cos = Math.cos(rad), sin = Math.sin(rad);
+      var corners = [
+        [LOCAL_BOUNDS.minX, LOCAL_BOUNDS.minY], [LOCAL_BOUNDS.maxX, LOCAL_BOUNDS.minY],
+        [LOCAL_BOUNDS.maxX, LOCAL_BOUNDS.maxY], [LOCAL_BOUNDS.minX, LOCAL_BOUNDS.maxY]
+      ];
+      var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      corners.forEach(function (c) {
+        var x = c[0] * cos - c[1] * sin;
+        var y = c[0] * sin + c[1] * cos;
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      });
+      return { minX: minX, maxX: maxX, minY: minY, maxY: maxY };
+    }
+    function clampGrip(deg, vw, vh) {
+      var ext = rotatedExtents(deg);
+      var pad = 4;
+      var loX = pad - ext.minX, hiX = vw - pad - ext.maxX;
+      var loY = pad - ext.minY, hiY = vh - pad - ext.maxY;
+      if (loX > hiX) { state.gx = (loX + hiX) / 2; state.vx = 0; }
+      else if (state.gx < loX) { state.gx = loX; if (state.vx < 0) state.vx = 0; }
+      else if (state.gx > hiX) { state.gx = hiX; if (state.vx > 0) state.vx = 0; }
+      if (loY > hiY) { state.gy = (loY + hiY) / 2; state.vy = 0; }
+      else if (state.gy < loY) { state.gy = loY; if (state.vy < 0) state.vy = 0; }
+      else if (state.gy > hiY) { state.gy = hiY; if (state.vy > 0) state.vy = 0; }
+    }
+    function ropeAngle() {
+      var ropeDx = state.gx - state.ax;
+      var ropeDy = Math.max(8, state.gy - state.ay);
+      return Math.max(-68, Math.min(68, Math.atan2(ropeDx, ropeDy) * 180 / Math.PI));
+    }
+
+    var state = {
+      shown: false,
+      disabled: false,
+      ax: 0, ay: 0,
+      gx: 0, gy: 0, vx: 0, vy: 0,
+      angle: 0, calm: 1, pulse: 0,
+      lastX: 0, lastY: 0, lastMoveAt: 0,
+      lastNow: 0, raf: 0
+    };
+
+    function ensureLoop() {
+      if (state.raf || document.hidden) return;
+      state.lastNow = performance.now();
+      state.raf = requestAnimationFrame(tick);
+    }
+
+    function hidePet() {
+      if (!state.shown) return;
+      state.shown = false;
+      svg.classList.remove("is-visible");
+      if (state.raf) {
+        cancelAnimationFrame(state.raf);
+        state.raf = 0;
+      }
+    }
+
+    function onPointerMove(e) {
+      if (state.disabled) return;
+      if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      var x = e.clientX, y = e.clientY;
+      var p = performance.now();
+      if (!state.shown) {
+        state.shown = true;
+        state.ax = x; state.ay = y;
+        state.gx = x; state.gy = y + ROPE * 0.45;
+        state.vx = 0; state.vy = 0;
+        state.angle = 0; state.calm = 0; state.pulse = 1;
+        state.lastX = x; state.lastY = y;
+        svg.classList.add("is-visible");
+      } else {
+        var dx = x - state.lastX, dy = y - state.lastY;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist > 0.5) {
+          state.ax = x; state.ay = y;
+          state.lastX = x; state.lastY = y;
+          state.pulse = Math.min(1, state.pulse + Math.min(0.75, dist / 80));
+        }
+      }
+      state.lastMoveAt = p;
+      ensureLoop();
+    }
+
+    function tick(now) {
+      state.raf = 0;
+      if (!state.shown || document.hidden) return;
+      var dt = Math.min(2.4, Math.max(0.35, (now - state.lastNow) / 16.6667));
+      state.lastNow = now;
+
+      var tx = state.ax;
+      var ty = state.ay + ROPE;
+      var friction = Math.pow(0.74, dt);
+      var pull = 0.18 * dt;
+      state.vx = (state.vx + (tx - state.gx) * pull) * friction;
+      state.vy = (state.vy + (ty - state.gy) * pull) * friction;
+      state.gx += state.vx * dt;
+      state.gy += state.vy * dt;
+
+      var vw = window.innerWidth, vh = window.innerHeight;
+      for (var pass = 0; pass < 2; pass++) {
+        state.angle += (ropeAngle() - state.angle) * Math.min(1, 0.32 * dt);
+        clampGrip(state.angle, vw, vh);
+      }
+      var calmTarget = (now - state.lastMoveAt > 170 && state.vx * state.vx + state.vy * state.vy < 0.04) ? 1 : 0;
+      state.calm += (calmTarget - state.calm) * Math.min(1, 0.1 * dt);
+      state.pulse *= Math.pow(0.88, dt);
+
+      var sway = state.calm * Math.sin(now * 0.0021) * 2.2;
+      var bob = state.calm * Math.sin(now * 0.0021 + 1.3) * 0.8;
+      var renderGy = state.gy + bob;
+
+      var mx = (state.ax + state.gx) / 2;
+      var my = (state.ay + renderGy) / 2;
+      var len = Math.sqrt((state.gx - state.ax) * (state.gx - state.ax) + (renderGy - state.ay) * (renderGy - state.ay)) || 1;
+      var nx = -(renderGy - state.ay) / len;
+      var ny = (state.gx - state.ax) / len;
+      var bend = state.calm * 2.1 * Math.sin(now * 0.0021 + 0.5);
+      var cx = mx + nx * bend, cy = my + ny * bend;
+      var d = "M" + state.ax.toFixed(1) + " " + state.ay.toFixed(1) +
+              " Q" + cx.toFixed(1) + " " + cy.toFixed(1) +
+              " " + state.gx.toFixed(1) + " " + renderGy.toFixed(1);
+      webShadow.setAttribute("d", d);
+      webLine.setAttribute("d", d);
+
+      var splatScale = 0.82 + state.pulse * 0.32;
+      splat.setAttribute("transform",
+        "translate(" + state.ax.toFixed(1) + " " + state.ay.toFixed(1) + ") scale(" + splatScale.toFixed(3) + ")");
+      splat.setAttribute("opacity", (0.66 + state.pulse * 0.28).toFixed(2));
+
+      rig.setAttribute("transform",
+        "translate(" + state.gx.toFixed(2) + " " + renderGy.toFixed(2) + ") rotate(" + (state.angle + sway).toFixed(2) + ")");
+
+      state.raf = requestAnimationFrame(tick);
+    }
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    document.documentElement.addEventListener("mouseleave", hidePet);
+    window.addEventListener("blur", hidePet);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        if (state.raf) { cancelAnimationFrame(state.raf); state.raf = 0; }
+      } else if (state.shown) {
+        ensureLoop();
+      }
+    });
+    if (reducedMotion && reducedMotion.addEventListener) {
+      reducedMotion.addEventListener("change", function (e) {
+        if (e.matches) {
+          state.disabled = true;
+          hidePet();
+          svg.remove();
+        }
+      });
+    }
+  })();
+
   /* ---------- PWA service worker ---------- */
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {

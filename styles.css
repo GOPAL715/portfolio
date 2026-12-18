@@ -565,6 +565,30 @@ a:hover { text-decoration: underline; }
   .cs-arrow { transform: rotate(-90deg); align-self: center; padding: 0 2px; }
 }
 
+/* ============ Spider-Man cursor companion ============ */
+.spidey-pet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 95;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease;
+  user-select: none;
+}
+.spidey-pet.is-visible { opacity: 1; }
+.spidey-pet * { pointer-events: none; }
+.spidey-web-shadow { fill: none; stroke: #0b0d12; stroke-width: 3.2; stroke-linecap: round; opacity: .38; }
+.spidey-web-line { fill: none; stroke: #fff7e8; stroke-width: 1.35; stroke-linecap: round; opacity: .92; }
+.spidey-splat-shadow line { fill: none; stroke: #0b0d12; stroke-width: 2.5; stroke-linecap: round; opacity: .32; }
+.spidey-splat-shadow circle { fill: #0b0d12; stroke: none; opacity: .32; }
+.spidey-splat-web line { fill: none; stroke: #fff7e8; stroke-width: 1; stroke-linecap: round; opacity: .9; }
+.spidey-splat-web circle { fill: #fff7e8; stroke: none; opacity: .95; }
+.spidey-rig { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); }
+@media print { .spidey-pet { display: none !important; } }
+
 /* ============ Responsive ============ */
 @media (max-width: 1100px) {
   .main-nav a { padding-inline: 9px; }
