@@ -443,13 +443,6 @@ a:hover { text-decoration: underline; }
 .section-head.visible .section-kicker::after,
 .contact-grid .reveal.visible .section-kicker::after { transform: scaleX(1); }
 
-/* Scroll progress bar */
-/* Scroll progress bar: fixed thin line at the top, width set by JavaScript - CSS */
-.scroll-progress {
-  position: fixed; top: 0; left: 0; height: 3px; width: 0;
-  background: var(--accent); z-index: 100;
-}
-
 /* Floating back-to-top */
 /* Floating back-to-top button: fixed circle, shown by JavaScript after scrolling - CSS */
 .back-top {

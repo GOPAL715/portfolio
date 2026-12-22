@@ -335,8 +335,7 @@
     })();
   }
 
-  /* ---------- Scroll progress bar and back-to-top button - JavaScript (scroll event + requestAnimationFrame) ---------- */
-  var progressBar = document.getElementById("scrollProgress");
+  /* ---------- Back-to-top button: appears after scrolling and scrolls to top - JavaScript (scroll event + requestAnimationFrame) ---------- */
   var backTop = document.getElementById("backTop");
   var scrollTicking = false;
   function onScroll() {
@@ -344,9 +343,6 @@
     scrollTicking = true;
     requestAnimationFrame(function () {
       scrollTicking = false;
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-      if (progressBar) progressBar.style.width = pct + "%";
       if (backTop) backTop.classList.toggle("show", window.scrollY > 600);
     });
   }
