@@ -55,6 +55,17 @@ html[data-theme="dark"]::view-transition-new(root) {
   filter: drop-shadow(0 0 16px rgba(0, 0, 0, 0.55));
 }
 
+/* ============ Venom cursor: swaps the pointer for a symbiote head on theme clicks - CSS ============ */
+/* Two cursor frames: normal grin and tongue-out bite, both with the hotspot on the face - CSS url() */
+html.venom-cursor-on,
+html.venom-cursor-on * {
+  cursor: url("venom-cursor.svg") 27 24, auto !important;
+}
+html.venom-cursor-bite,
+html.venom-cursor-bite * {
+  cursor: url("venom-cursor-bite.svg") 27 24, auto !important;
+}
+
 /* ============ Base styles: box-sizing reset, page colors, links and focus ring - CSS ============ */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -606,7 +617,7 @@ a:hover { text-decoration: underline; }
   .cs-arrow { transform: rotate(-90deg); align-self: center; padding: 0 2px; }
 }
 
-/* ============ Spider-Man companion: styles for the SVG pet, web line and splat - CSS ============ */
+/* ============ Spider-Man companion: styles for the SVG pet, Spidey and Venom skins, web line and splat - CSS ============ */
 /* Fixed full-screen SVG overlay: never blocks clicks (pointer-events none) - CSS */
 .spidey-pet {
   position: fixed;
@@ -630,6 +641,10 @@ a:hover { text-decoration: underline; }
 .spidey-splat-web line { fill: none; stroke: #fff7e8; stroke-width: 1; stroke-linecap: round; opacity: .9; }
 .spidey-splat-web circle { fill: #fff7e8; stroke: none; opacity: .95; }
 .spidey-rig { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); }
+/* Skin swap: Spidey in light mode, Venom in dark mode (the default theme) - CSS */
+.spidey-skin { display: none; }
+:root[data-theme="light"] .spidey-skin-spidey { display: block; }
+:root:not([data-theme="light"]) .spidey-skin-venom { display: block; }
 /* Dozing state: swap the awake sprite for the closed-eyes one and fade in the z marks - CSS */
 .spidey-pose-doze { display: none; }
 .spidey-pet.is-dozing .spidey-pose-awake { display: none; }

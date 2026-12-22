@@ -6,7 +6,41 @@
   var themeToggle = document.getElementById("themeToggle");
   var rootEl = document.documentElement;
   var reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var touchOnly = window.matchMedia ? window.matchMedia("(hover: none)").matches : false;
   var themeTransitionId = 0;
+
+  /* Venom cursor effect: swaps the pointer for a symbiote head after a theme click - JavaScript + CSS */
+  var venomCursorTimers = [];
+  function stopVenomCursor() {
+    venomCursorTimers.forEach(function (id) { clearTimeout(id); });
+    venomCursorTimers = [];
+    rootEl.classList.remove("venom-cursor-on", "venom-cursor-bite");
+  }
+  function playVenomCursor(animate) {
+    stopVenomCursor();
+    rootEl.classList.add("venom-cursor-on");
+    if (animate) {
+      venomCursorTimers.push(setTimeout(function () { rootEl.classList.add("venom-cursor-bite"); }, 160));
+      venomCursorTimers.push(setTimeout(function () { rootEl.classList.remove("venom-cursor-bite"); }, 430));
+      venomCursorTimers.push(setTimeout(function () { rootEl.classList.add("venom-cursor-bite"); }, 700));
+      venomCursorTimers.push(setTimeout(function () { rootEl.classList.remove("venom-cursor-bite"); }, 970));
+    }
+    venomCursorTimers.push(setTimeout(function () {
+      rootEl.classList.remove("venom-cursor-on", "venom-cursor-bite");
+      venomCursorTimers = [];
+    }, animate ? 1750 : 1300));
+  }
+  /* Safety cleanup: restore the normal pointer if the tab hides or the window loses focus - JavaScript events */
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stopVenomCursor();
+  });
+  window.addEventListener("blur", stopVenomCursor);
+  document.addEventListener("mouseleave", stopVenomCursor);
+  /* Warm up the cursor images so the first theme click swaps instantly - JavaScript (Image) */
+  ["venom-cursor.svg", "venom-cursor-bite.svg"].forEach(function (src) {
+    var img = new Image();
+    img.src = src;
+  });
 
   /* Keep button label and pressed state in sync with the theme - JavaScript */
   function syncThemeToggle() {
@@ -51,8 +85,12 @@
   }
 
   /* Animate the theme change: generate clip-path shapes and run them with the View Transitions API - JavaScript + CSS */
-  function switchTheme(next) {
-    if (!document.startViewTransition || !themeToggle || (reduceMotion && reduceMotion.matches)) {
+  function switchTheme(next, event) {
+    var pointerType = event && event.pointerType;
+    var isPointerClick = !!event && event.detail > 0 && pointerType !== "touch" && !(touchOnly && !pointerType);
+    var canAnimate = !(reduceMotion && reduceMotion.matches);
+    if (isPointerClick) playVenomCursor(canAnimate);
+    if (!document.startViewTransition || !themeToggle || !canAnimate) {
       applyTheme(next);
       return;
     }
@@ -93,8 +131,8 @@
 
   /* Click listener on the theme button - JavaScript event */
   if (themeToggle) {
-    themeToggle.addEventListener("click", function () {
-      switchTheme(rootEl.dataset.theme === "light" ? "dark" : "light");
+    themeToggle.addEventListener("click", function (e) {
+      switchTheme(rootEl.dataset.theme === "light" ? "dark" : "light", e);
     });
   }
   syncThemeToggle();
@@ -568,7 +606,8 @@
   /* ---------- Spider-Man companion - JavaScript + inline SVG (requestAnimationFrame, pointer events) ----------
      Spidey starts out hanging in the top-left corner, then webs the pointer
      and swings after the cursor like a little pet, settling just beside it.
-     On touch screens a tap calls him over. After a long pause he dozes off. */
+     In dark mode his suit swaps to Venom. On touch screens a tap calls him
+     over. After a long pause he dozes off. */
   (function initSpideyPet() {
     /* Feature checks: only run on devices with a mouse, pen or touch, and not for reduced motion - JavaScript */
     if (!window.matchMedia) return;
@@ -631,13 +670,50 @@
       return row;
     });
 
-    function buildSprite(rows) {
+    /* Venom palette and sprite: black symbiote skin with white eyes, teeth, tongue and chest emblem - JavaScript + SVG */
+    var PALETTE_VENOM = { K: "#2b2f3c", V: "#15171f", S: "#3a4053", W: "#f4f7ff", M: "#4a0c1a", T: "#e02d4f" };
+    var SPRITE_VENOM = [
+      "..............KK....",
+      ".............KWWK...",
+      ".............KVVK...",
+      ".............KSSK...",
+      "....KKKKKKKK.KSSK...",
+      "...KVVVVVVVVKKSSK...",
+      "..KVVVVVVVVVVKSSK...",
+      "..KVWWWVWWWWVKSSK...",
+      "..KWWWWVWWWWWKSSK...",
+      "..KWWWWVWWWWWKSSK...",
+      "..KVWWWVWWWWVKSSK...",
+      "..KVVWWVWWVVVKSSK...",
+      "...KVVMMMMMVKKSSK...",
+      "....KKWVWVWVKKSSK...",
+      "......KVVTTVKSSK....",
+      "....KKVVVVVVSSSSK...",
+      "...KSVVVWVWVVSSSK...",
+      "...KSVVWWWWVVSSSK...",
+      "...KSVVVWVWVVSSSK...",
+      "....KSKVVVVKSSSK....",
+      "....KKKVVVVKKKK.....",
+      ".....KVVVVVVK.......",
+      ".....KVVVVVVK.......",
+      "....KKVVVVVVKK......",
+      "...KVVVKVVKVVVK.....",
+      "...KVVVKKKKVVVK....."
+    ];
+
+    /* Venom doze: close the eye rows and keep the emblem and tongue - JavaScript (Array.map + replace) */
+    var SPRITE_VENOM_DOZE = SPRITE_VENOM.map(function (row, y) {
+      if (y >= 7 && y <= 10) return row.replace(/W/g, "V");
+      return row;
+    });
+
+    function buildSprite(rows, palette) {
       var group = svgEl("g", { class: "spidey-sprite", "shape-rendering": "crispEdges" });
       rows.forEach(function (row, y) {
         var x = 0;
         while (x < row.length) {
           var ch = row.charAt(x);
-          if (ch === "." || !PALETTE[ch]) { x++; continue; }
+          if (ch === "." || !palette[ch]) { x++; continue; }
           var start = x;
           while (x < row.length && row.charAt(x) === ch) x++;
           group.appendChild(svgEl("rect", {
@@ -645,7 +721,7 @@
             y: ((y - PIVOT_Y) * SCALE).toString(),
             width: ((x - start) * SCALE).toString(),
             height: SCALE.toString(),
-            fill: PALETTE[ch]
+            fill: palette[ch]
           }));
         }
       });
@@ -679,14 +755,24 @@
     splat.appendChild(splatShadow);
     splat.appendChild(splatWeb);
 
-    /* Rig: the group that holds both poses and the z marks, moved every frame - SVG */
+    /* Rig: the group that holds the Spidey and Venom skins, poses and z marks, moved every frame - SVG */
     var rig = svgEl("g", { class: "spidey-rig" });
-    var poseAwake = buildSprite(SPRITE);
+    var skinSpidey = svgEl("g", { class: "spidey-skin spidey-skin-spidey" });
+    var poseAwake = buildSprite(SPRITE, PALETTE);
     poseAwake.classList.add("spidey-pose-awake");
-    var poseDoze = buildSprite(SPRITE_DOZE);
+    var poseDoze = buildSprite(SPRITE_DOZE, PALETTE);
     poseDoze.classList.add("spidey-pose-doze");
-    rig.appendChild(poseAwake);
-    rig.appendChild(poseDoze);
+    skinSpidey.appendChild(poseAwake);
+    skinSpidey.appendChild(poseDoze);
+    var skinVenom = svgEl("g", { class: "spidey-skin spidey-skin-venom" });
+    var venomAwake = buildSprite(SPRITE_VENOM, PALETTE_VENOM);
+    venomAwake.classList.add("spidey-pose-awake");
+    var venomDoze = buildSprite(SPRITE_VENOM_DOZE, PALETTE_VENOM);
+    venomDoze.classList.add("spidey-pose-doze");
+    skinVenom.appendChild(venomAwake);
+    skinVenom.appendChild(venomDoze);
+    rig.appendChild(skinSpidey);
+    rig.appendChild(skinVenom);
     var zzz = svgEl("g", { class: "spidey-zzz" });
     var z1 = svgEl("text", { x: "-23", y: "-3" });
     z1.textContent = "z";
