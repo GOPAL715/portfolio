@@ -55,7 +55,7 @@ html[data-theme="dark"]::view-transition-new(root) {
   filter: drop-shadow(0 0 16px rgba(0, 0, 0, 0.55));
 }
 
-/* ============ Venom cursor: swaps the pointer for a symbiote head on theme clicks - CSS ============ */
+/* ============ Venom cursor: swaps the pointer for a symbiote head when dark mode turns on - CSS ============ */
 /* Two cursor frames: normal grin and tongue-out bite, both with the hotspot on the face - CSS url() */
 html.venom-cursor-on,
 html.venom-cursor-on * {

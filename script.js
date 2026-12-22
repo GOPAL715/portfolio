@@ -9,7 +9,7 @@
   var touchOnly = window.matchMedia ? window.matchMedia("(hover: none)").matches : false;
   var themeTransitionId = 0;
 
-  /* Venom cursor effect: swaps the pointer for a symbiote head after a theme click - JavaScript + CSS */
+  /* Venom cursor effect: swaps the pointer for a symbiote head only when dark mode turns on - JavaScript + CSS */
   var venomCursorTimers = [];
   function stopVenomCursor() {
     venomCursorTimers.forEach(function (id) { clearTimeout(id); });
@@ -20,15 +20,15 @@
     stopVenomCursor();
     rootEl.classList.add("venom-cursor-on");
     if (animate) {
-      venomCursorTimers.push(setTimeout(function () { rootEl.classList.add("venom-cursor-bite"); }, 160));
-      venomCursorTimers.push(setTimeout(function () { rootEl.classList.remove("venom-cursor-bite"); }, 430));
-      venomCursorTimers.push(setTimeout(function () { rootEl.classList.add("venom-cursor-bite"); }, 700));
-      venomCursorTimers.push(setTimeout(function () { rootEl.classList.remove("venom-cursor-bite"); }, 970));
+      venomCursorTimers.push(setTimeout(function () { rootEl.classList.add("venom-cursor-bite"); }, 140));
+      venomCursorTimers.push(setTimeout(function () { rootEl.classList.remove("venom-cursor-bite"); }, 380));
+      venomCursorTimers.push(setTimeout(function () { rootEl.classList.add("venom-cursor-bite"); }, 620));
+      venomCursorTimers.push(setTimeout(function () { rootEl.classList.remove("venom-cursor-bite"); }, 860));
     }
     venomCursorTimers.push(setTimeout(function () {
       rootEl.classList.remove("venom-cursor-on", "venom-cursor-bite");
       venomCursorTimers = [];
-    }, animate ? 1750 : 1300));
+    }, animate ? 1150 : 900));
   }
   /* Safety cleanup: restore the normal pointer if the tab hides or the window loses focus - JavaScript events */
   document.addEventListener("visibilitychange", function () {
@@ -89,7 +89,11 @@
     var pointerType = event && event.pointerType;
     var isPointerClick = !!event && event.detail > 0 && pointerType !== "touch" && !(touchOnly && !pointerType);
     var canAnimate = !(reduceMotion && reduceMotion.matches);
-    if (isPointerClick) playVenomCursor(canAnimate);
+    if (next === "dark") {
+      if (isPointerClick) playVenomCursor(canAnimate);
+    } else {
+      stopVenomCursor();
+    }
     if (!document.startViewTransition || !themeToggle || !canAnimate) {
       applyTheme(next);
       return;
