@@ -1,8 +1,8 @@
 /* sw.js: service worker for offline loading. Language: JavaScript (Service Worker + Cache API).
    Strategy: network-first HTML, cache-first assets. Bump CACHE on releases. */
-var CACHE = "gopal-portfolio-v27";
+var CACHE = "gopal-portfolio-v28";
 /* Precache list: every file downloaded on install - JavaScript array */
-var SHELL = ["./", "./index.html", "./styles.css", "./script.js", "./case-study.html", "./case-studies.js", "./writing.html", "./writing-puzzle-engine.html", "./writing-db-scheduler.html", "./favicon.svg", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./venom-cursor.svg", "./venom-cursor-bite.svg"];
+var SHELL = ["./", "./index.html", "./styles.css", "./script.js", "./case-study.html", "./case-study-content.js", "./case-studies.js", "./writing.html", "./writing-puzzle-engine.html", "./writing-db-scheduler.html", "./favicon.svg", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./venom-cursor.svg", "./venom-cursor-bite.svg"];
 
 /* Install event: download and store the app shell, then activate at once - JavaScript (service worker events) */
 self.addEventListener("install", function (e) {
@@ -30,10 +30,16 @@ self.addEventListener("fetch", function (e) {
   if (req.mode === "navigate") {
     e.respondWith(
       fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put("./index.html", copy); });
+        if (res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { return c.put(req, copy); });
+        }
         return res;
-      }).catch(function () { return caches.match("./index.html"); })
+      }).catch(function () {
+        return caches.match(req, { ignoreSearch: true }).then(function (cached) {
+          return cached || new Response("This page is not available offline.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+        });
+      })
     );
     return;
   }
@@ -49,3 +55,5 @@ self.addEventListener("fetch", function (e) {
     })
   );
 });
+
+
