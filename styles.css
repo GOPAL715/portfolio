@@ -604,6 +604,30 @@ a:hover { text-decoration: underline; }
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
 }
 .cs-foot .cs-links { margin: 14px 0 18px; }
+
+/* Case studies: editorial hierarchy, compact navigation and responsive cards. */
+.case-study { max-width: 1040px; }
+.case-study .cs-title { max-width: 24ch; font-size: clamp(2.3rem, 5vw, 4rem); letter-spacing: -.035em; }
+.case-study .cs-tagline { font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.6; }
+.case-study .cs-h2 { padding-top: 18px; border-top: 1px solid var(--border); scroll-margin-top: 100px; }
+.case-study .cs-body { max-width: 78ch; line-height: 1.8; }
+.cs-jump { display: flex; gap: 12px 20px; align-items: center; flex-wrap: wrap; margin: 32px 0 0; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; font-size: .88rem; }
+.cs-jump span { font-family: var(--font-mono); color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
+.cs-jump a { color: var(--text); }
+.cs-feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.cs-feature { padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+.cs-feature-number { display: block; color: var(--accent); font-family: var(--font-mono); font-size: .8rem; margin-bottom: 18px; }
+.cs-feature h3 { font-family: var(--font-display); font-size: 1.13rem; }
+.cs-feature p { color: var(--muted); line-height: 1.7; margin-top: 8px; }
+.case-study .cs-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.case-study .cs-flow-box { border-top: 3px solid var(--accent); }
+.case-study .cs-card { line-height: 1.7; }
+@media (max-width: 720px) {
+  .case-study .cs-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-feature-grid { grid-template-columns: 1fr; }
+  .cs-jump { gap: 10px 14px; }
+}
+@media (max-width: 420px) { .case-study .cs-flow { grid-template-columns: 1fr; } }
 @media (min-width: 760px) {
   .cs-flow { flex-direction: row; align-items: stretch; }
   .cs-flow-box { flex: 1; }
@@ -713,3 +737,5 @@ a:hover { text-decoration: underline; }
   .section-kicker::after { transform: scaleX(1); transition: none; }
   * { transition: none !important; }
 }
+
+
