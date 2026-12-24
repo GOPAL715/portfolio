@@ -5,7 +5,7 @@
   <!-- ============ HEAD: metadata, fonts, stylesheet and BlogPosting structured data - HTML + JSON-LD ============ -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The answer is never stored: Cyber-Heist puzzle engine · Gopal Gudipati</title>
+  <title>The answer is never stored: Cyber-Heist puzzle engine � Gopal Gudipati</title>
   <meta name="description" content="How Cyber-Heist generates puzzles from server-side seeds so correct answers are never stored or sent, and how the provider registry, validation checklist and lock ordering keep the game honest under concurrency." />
   <meta name="author" content="Gopal Gudipati" />
   <meta property="og:title" content="The answer is never stored: Cyber-Heist puzzle engine" />
@@ -66,8 +66,8 @@
   <main id="main">
     <!-- Article: long-form text, headings and code snippets - HTML -->
     <article class="container case-study">
-      <a class="cs-back" href="/#projects">← Back to all projects</a>
-      <p class="section-kicker" style="margin-top:20px">Writing · Cyber-Heist deep dive</p>
+      <a class="cs-back" href="/#projects"> Back to all projects</a>
+      <p class="section-kicker" style="margin-top:20px">Writing � Cyber-Heist deep dive</p>
       <h1 class="cs-title">The answer is never stored</h1>
       <p class="cs-tagline">Most games keep the correct answer somewhere a determined player can reach it. Cyber-Heist generates every puzzle from a server-side seed, so there is no answer to steal: not in the response, not in the database, not in DevTools.</p>
 
@@ -78,8 +78,8 @@
       <p class="cs-body">Each puzzle is a pure function of three inputs: its type, its difficulty, and a 64-bit seed drawn from SecureRandom when the mission starts. Only the seed is persisted. The challenge is rebuilt on demand from (type, difficulty, seed), and validation re-derives it the same way. Three consequences fall out of this. A database dump cannot leak answers, because none are stored. DevTools cannot reveal an answer, because it is never in a response body; the challenge view object has no answer field at all, not even a null one. And there is no hash to crack and no plaintext to protect.</p>
       <p class="cs-body">The constraint this creates is real: providers must be deterministic. The engine uses java.util.Random precisely because its algorithm is fixed by the JDK specification, and a contract test asserts determinism for every registered provider across many seeds and all four difficulties. Change the generation algorithm carelessly and in-flight puzzles break, which is exactly the kind of regression the contract test exists to catch.</p>
 
-      <h2 class="cs-h2">One contract, seven puzzle families</h2>
-      <p class="cs-body">Adding a puzzle type means writing one new provider component. MissionService knows nothing about puzzle shapes; it asks PuzzleService for a challenge and later asks it to grade an answer. The families shipped today:</p>
+      <h2 class="cs-h2">One contract, many puzzle families</h2>
+      <p class="cs-body">Adding a puzzle type means writing one new provider component. MissionService knows nothing about puzzle shapes; it asks PuzzleService for a challenge and later asks it to grade an answer. The catalog continues to grow as new families are added.</p>
       <ul class="cs-outcomes">
         <li><strong>Cipher:</strong> decode a Caesar-shifted word</li>
         <li><strong>Sequence:</strong> name the rule, then the next term (120 to 210 second windows by difficulty)</li>
@@ -96,11 +96,11 @@
       <h2 class="cs-h2">Validation is a checklist, executed in order</h2>
       <div class="cs-flow">
         <div class="cs-flow-box"><strong>Start mission</strong><span>Profile locked, energy charged, fresh seed generated, previous puzzle superseded</span></div>
-        <div class="cs-arrow" aria-hidden="true">↓</div>
+        <div class="cs-arrow" aria-hidden="true"></div>
         <div class="cs-flow-box"><strong>Submit answer</strong><span>Body carries only puzzle id and answer</span></div>
-        <div class="cs-arrow" aria-hidden="true">↓</div>
+        <div class="cs-arrow" aria-hidden="true"></div>
         <div class="cs-flow-box"><strong>Six server checks</strong><span>Authenticated, in progress, owned by this player and mission, unanswered, inside the server-side window, then graded</span></div>
-        <div class="cs-arrow" aria-hidden="true">↓</div>
+        <div class="cs-arrow" aria-hidden="true"></div>
         <div class="cs-flow-box"><strong>Rewards pipeline</strong><span>Only a correct, in-window answer pays XP and coins, exactly once</span></div>
       </div>
       <p class="cs-body">Wrong and expired answers never pay. A wrong answer burns the puzzle and offers a retry with a fresh challenge; an expired window leaves the mission open. Re-submitting an already-solved puzzle is not an error: it returns zero rewards, so retry storms cannot double-pay. Ownership is checked before any lock is taken, so probing another player&rsquo;s puzzle id gets the same 404 whether or not the probe started that mission.</p>
@@ -114,12 +114,12 @@
       <div class="cs-foot">
         <p class="cs-foot-label">Keep reading</p>
         <div class="cs-links">
-          <a class="btn btn-outline btn-sm" href="https://cyber-heist-nine.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
-          <a class="btn btn-outline btn-sm" href="https://github.com/GOPAL715/Cyber-Heist" target="_blank" rel="noopener">Code on GitHub ↗</a>
-          <a class="btn btn-outline btn-sm" href="case-study.html?project=cyber-heist">Cyber-Heist case study ↗</a>
-          <a class="btn btn-outline btn-sm" href="writing-db-scheduler.html">Next: the database is the scheduler ↗</a>
+          <a class="btn btn-outline btn-sm" href="https://cyber-heist-nine.vercel.app" target="_blank" rel="noopener">Live Demo ?</a>
+          <a class="btn btn-outline btn-sm" href="https://github.com/GOPAL715/Cyber-Heist" target="_blank" rel="noopener">Code on GitHub ?</a>
+          <a class="btn btn-outline btn-sm" href="case-study.html?project=cyber-heist">Cyber-Heist case study ?</a>
+          <a class="btn btn-outline btn-sm" href="writing-db-scheduler.html">Next: the database is the scheduler ?</a>
         </div>
-        <a class="cs-back" href="/#projects">← Back to all projects</a>
+        <a class="cs-back" href="/#projects"> Back to all projects</a>
       </div>
     </article>
   </main>
@@ -128,7 +128,7 @@
     <!-- Footer: logo, copyright and links - HTML -->
     <div class="container footer-inner">
       <a href="/" class="logo"><span class="logo-mark" aria-hidden="true">GG</span><span class="logo-text">Gopal <span>Gudipati</span></span></a>
-      <p>Backend Developer · © <span id="year">2026</span></p>
+      <p>Software Developer � c <span id="year">2026</span></p>
       <nav class="footer-nav" aria-label="Footer">
         <a href="https://github.com/GOPAL715" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/v-s-s-s-gopal-gudipati/" target="_blank" rel="noopener">LinkedIn</a>
@@ -145,3 +145,5 @@
   <script src="script.js" defer></script>
 </body>
 </html>
+
+
