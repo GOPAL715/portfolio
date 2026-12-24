@@ -9,7 +9,7 @@
       headline: "Cyber-Heist: Server-Authoritative Multiplayer Puzzle Game",
       tagline: "How I built a multiplayer puzzle game where the server is the only referee.",
       role: "Solo build: system design, Spring Boot backend, React frontend, game economy",
-      stack: ["Java", "Spring Boot", "Spring Security � JWT", "React 19", "TypeScript", "PostgreSQL", "Flyway", "WebSockets", "Tailwind CSS", "Vite"],
+      stack: ["Java", "Spring Boot", "Spring Security · JWT", "React 19", "TypeScript", "PostgreSQL", "Flyway", "WebSockets", "Tailwind CSS", "Vite"],
       links: [
         { label: "Live Demo", href: "https://cyber-heist-nine.vercel.app" },
         { label: "Code on GitHub", href: "https://github.com/GOPAL715/Cyber-Heist" },
@@ -55,7 +55,7 @@
       headline: "StayNest: Full-Stack Property Rental Platform",
       tagline: "A rental platform with four user roles and separate customer and host applications.",
       role: "Full-stack build: Spring Boot API, two React applications, data model and deployment",
-      stack: ["Java 25", "Spring Boot 4", "React 19", "PostgreSQL", "JWT + Spring Security", "TanStack Query", "Tailwind CSS", "Liquibase", "Docker Compose", "JUnit 5 � Mockito"],
+      stack: ["Java 25", "Spring Boot 4", "React 19", "PostgreSQL", "JWT + Spring Security", "TanStack Query", "Tailwind CSS", "Liquibase", "Docker Compose", "JUnit 5 · Mockito"],
       links: [
         { label: "Live Demo", href: "https://stay-nest-delta.vercel.app" },
         { label: "Code on GitHub", href: "https://github.com/GOPAL715/Stay-Nest" }
@@ -97,7 +97,7 @@
       headline: "Smart Todo: Production Task Management App",
       tagline: "A task app whose reminders work with the browser closed, because a database scheduler fires them every minute.",
       role: "Full-stack build: React frontend, Supabase backend, scheduling architecture, testing",
-      stack: ["React 18", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL � RLS", "pg_cron Scheduler", "TanStack Query", "PWA", "Vitest � Playwright"],
+      stack: ["React 18", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL · RLS", "pg_cron Scheduler", "TanStack Query", "PWA", "Vitest · Playwright"],
       links: [
         { label: "Live Demo", href: "https://smart-todo-murex.vercel.app" },
         { label: "Code on GitHub", href: "https://github.com/GOPAL715/Smart-Todo" }
@@ -217,7 +217,7 @@
 
   /* Renderer: fills the HTML skeleton from the chosen study object - JavaScript (DOM) */
   document.title = s_title(study);
-  function s_title(s) { return s.headline + " � Gopal Gudipati"; }
+  function s_title(s) { return s.headline + " · Gopal Gudipati"; }
 
   document.getElementById("csTitle").textContent = study.headline;
   document.getElementById("csKicker").textContent = "Case Study: " + study.title;
@@ -229,7 +229,7 @@
 
   var links = document.getElementById("csLinks");
   study.links.forEach(function (l) {
-    var a = el("a", "btn btn-outline btn-sm", l.label + " ?");
+    var a = el("a", "btn btn-outline btn-sm", l.label + " ↗");
     a.href = l.href;
     if (l.href.indexOf("http") === 0) { a.target = "_blank"; a.rel = "noopener"; }
     links.appendChild(a);
@@ -237,7 +237,7 @@
 
 
   if (study.article) {
-    var art = el("a", "btn btn-accent btn-sm", study.article.label + " ?");
+    var art = el("a", "btn btn-accent btn-sm", study.article.label + " ↗");
     art.href = study.article.href;
     links.insertBefore(art, links.firstChild);
   }
@@ -292,10 +292,9 @@
   var footerLinks = document.getElementById("csFooterLinks");
   Object.keys(STUDIES).forEach(function (k) {
     if (k === key) return;
-    var a = el("a", "btn btn-outline btn-sm", STUDIES[k].title + " case study ?");
+    var a = el("a", "btn btn-outline btn-sm", STUDIES[k].title + " case study ↗");
     a.href = "case-study.html?project=" + k;
     footerLinks.appendChild(a);
   });
 })();
-
 

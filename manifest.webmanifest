@@ -1,7 +1,7 @@
 {
-  "name": "Gopal Gudipati - Software Developer",
+  "name": "Gopal Gudipati — Software Developer",
   "short_name": "Gopal Gudipati",
-  "description": "Portfolio of Gopal Gudipati - Software Developer building Spring Boot REST APIs, React frontends, and PostgreSQL-backed applications.",
+  "description": "Portfolio of Gopal Gudipati — Software Developer building Spring Boot REST APIs, React frontends, and PostgreSQL-backed applications.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -13,5 +13,4 @@
     { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }
-
 

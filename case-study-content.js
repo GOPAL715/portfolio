@@ -63,4 +63,3 @@ window.CASE_STUDY_CONTENT = {
     outcomes: ["A fitness and nutrition application with granular logging and progress views.", "Optional AI-assisted scanning and coaching, subject to provider configuration.", "A web app and mobile project shells; platform distribution and integrations have documented prerequisites."]
   }
 };
-

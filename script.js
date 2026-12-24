@@ -288,7 +288,7 @@
     copyBtn.addEventListener("click", function () {
       var email = "gopalgudipati8@gmail.com";
       function done() {
-        copyBtn.textContent = "Copied �";
+        copyBtn.textContent = "Copied ✓";
         setTimeout(function () { copyBtn.textContent = "Copy"; }, 2000);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -421,7 +421,7 @@
           return String.fromCharCode(((ch.charCodeAt(0) - 65 + shift) % 26) + 65);
         }).join(" ");
         return {
-          type: "Cipher � decode the word",
+          type: "Cipher · decode the word",
           prompt: enc,
           hint: "Caesar cipher, each letter shifted forward by " + shift + ".",
           answer: word.toLowerCase()
@@ -441,17 +441,17 @@
           for (var k = 0; k < 4; k++) terms.push(start + k * k);
           answer = String(start + 16);
         }
-        return { type: "Sequence � what's next?", prompt: terms.join(", ") + ", ?", hint: "Look for steady addition, multiplication, or squares.", answer: answer };
+        return { type: "Sequence · what's next?", prompt: terms.join(", ") + ", ?", hint: "Look for steady addition, multiplication, or squares.", answer: answer };
       }
       if (type === "anagram") {
         var w = pick(WORDS);
-        return { type: "Anagram � unscramble it", prompt: scramble(w), hint: "Letters are shuffled, think like a hacker.", answer: w.toLowerCase() };
+        return { type: "Anagram · unscramble it", prompt: scramble(w), hint: "Letters are shuffled, think like a hacker.", answer: w.toLowerCase() };
       }
       var a = rand(3, 19), b = rand(3, 14);
       if (rand(0, 1) === 0) {
-        return { type: "Arithmetic � missing number", prompt: a + " + ? = " + (a + b), hint: "Simple addition.", answer: String(b) };
+        return { type: "Arithmetic · missing number", prompt: a + " + ? = " + (a + b), hint: "Simple addition.", answer: String(b) };
       }
-      return { type: "Arithmetic � missing number", prompt: b + " x ? = " + (a * b), hint: "Think times tables.", answer: String(a) };
+      return { type: "Arithmetic · missing number", prompt: b + " × ? = " + (a * b), hint: "Think times tables.", answer: String(a) };
     }
 
     /* Update the scoreboard numbers and timer bar - JavaScript (DOM) */
@@ -487,7 +487,7 @@
       el.start.disabled = false;
       el.start.textContent = "Play Again (60s Blitz)";
       el.type.textContent = "Blitz complete";
-      el.prompt.textContent = state.score + " XP � " + state.solved + " solved";
+      el.prompt.textContent = state.score + " XP · " + state.solved + " solved";
       el.hint.textContent = "Nice run. The full game adds progression, bosses, duels and tournaments.";
       setFeedback("Time! " + state.solved + " puzzle" + (state.solved === 1 ? "" : "s") + " cracked. Try the live game for the real leaderboard.", "good");
       renderStats();
@@ -498,7 +498,7 @@
       el.answer.disabled = false;
       el.submit.disabled = false;
       el.start.disabled = true;
-      el.start.textContent = "Blitz running.";
+      el.start.textContent = "Blitz running…";
       renderStats();
       nextPuzzle();
       setFeedback("Go! Wrong answers reset your streak. Streaks pay bonus XP.", null);
@@ -522,7 +522,7 @@
         var gained = 100 + (state.streak - 1) * 25;
         state.score += gained;
         state.solved += 1;
-        setFeedback("Solved! +" + gained + " XP" + (state.streak > 1 ? " � streak x" + state.streak : ""), "good");
+        setFeedback("Solved! +" + gained + " XP" + (state.streak > 1 ? " · streak ×" + state.streak : ""), "good");
         renderStats();
         setTimeout(nextPuzzle, 650);
       } else {
@@ -552,7 +552,7 @@
       window.location.href =
         "mailto:gopalgudipati8@gmail.com?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(body);
-      if (note) note.textContent = "Opening your mail app with the message prefilled.";
+      if (note) note.textContent = "Opening your mail app with the message prefilled…";
     });
   }
 
@@ -1026,5 +1026,4 @@
     });
   }
 })();
-
 

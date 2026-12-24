@@ -5,7 +5,7 @@
   <!-- ============ HEAD: metadata, fonts, stylesheet and BlogPosting structured data - HTML + JSON-LD ============ -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The database is the scheduler: Smart Todo reminders � Gopal Gudipati</title>
+  <title>The database is the scheduler: Smart Todo reminders · Gopal Gudipati</title>
   <meta name="description" content="How Smart Todo fires reminders server-side every minute with pg_cron, pg_net and a Supabase Edge Function, including exactly-once delivery, scheduler credentials in Vault, and timezone-correct recurrence." />
   <meta name="author" content="Gopal Gudipati" />
   <meta property="og:title" content="The database is the scheduler: Smart Todo reminders" />
@@ -66,8 +66,8 @@
   <main id="main">
     <!-- Article: long-form text, headings and code snippets - HTML -->
     <article class="container case-study">
-      <a class="cs-back" href="/#projects"> Back to all projects</a>
-      <p class="section-kicker" style="margin-top:20px">Writing � Smart Todo deep dive</p>
+      <a class="cs-back" href="/#projects">← Back to all projects</a>
+      <p class="section-kicker" style="margin-top:20px">Writing · Smart Todo deep dive</p>
       <h1 class="cs-title">The database is the scheduler</h1>
       <p class="cs-tagline">A browser tab is a terrible place to keep a promise. Smart Todo fires its reminders from inside PostgreSQL instead, every minute, whether or not anyone has the app open.</p>
 
@@ -77,11 +77,11 @@
       <h2 class="cs-h2">The moving parts</h2>
       <div class="cs-flow">
         <div class="cs-flow-box"><strong>Task created</strong><span>Stored in UTC with per-task reminder offsets (1 day down to at-start)</span></div>
-        <div class="cs-arrow" aria-hidden="true"></div>
+        <div class="cs-arrow" aria-hidden="true">↓</div>
         <div class="cs-flow-box"><strong>pg_cron, every minute</strong><span>invoke_reminder_processor() runs inside PostgreSQL</span></div>
-        <div class="cs-arrow" aria-hidden="true"></div>
+        <div class="cs-arrow" aria-hidden="true">↓</div>
         <div class="cs-flow-box"><strong>pg_net HTTPS call</strong><span>Plus a scheduler token read from Vault at call time</span></div>
-        <div class="cs-arrow" aria-hidden="true"></div>
+        <div class="cs-arrow" aria-hidden="true">↓</div>
         <div class="cs-flow-box"><strong>Edge Function fan-out</strong><span>In-app notification, optional email digest, optional Web Push, all best-effort after the scheduler commits</span></div>
       </div>
       <p class="cs-body">When a task is created, the app computes reminder times from the chosen offsets and stores them as rows. A task that has not started ten minutes after its start gets a NOT_STARTED notification; one still pending past its end gets marked OVERDUE by the same sweep. The Edge Function is deliberately thin: the durable record is the notification row the scheduler already wrote, and push and email are best-effort fan-out after that commit. If the push provider is down, the in-app record still exists.</p>
@@ -104,12 +104,12 @@
       <div class="cs-foot">
         <p class="cs-foot-label">Keep reading</p>
         <div class="cs-links">
-          <a class="btn btn-outline btn-sm" href="https://smart-todo-murex.vercel.app" target="_blank" rel="noopener">Live Demo ?</a>
-          <a class="btn btn-outline btn-sm" href="https://github.com/GOPAL715/Smart-Todo" target="_blank" rel="noopener">Code on GitHub ?</a>
-          <a class="btn btn-outline btn-sm" href="case-study.html?project=smart-todo">Smart Todo case study ?</a>
-          <a class="btn btn-outline btn-sm" href="writing-puzzle-engine.html">Previous: the answer is never stored ?</a>
+          <a class="btn btn-outline btn-sm" href="https://smart-todo-murex.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
+          <a class="btn btn-outline btn-sm" href="https://github.com/GOPAL715/Smart-Todo" target="_blank" rel="noopener">Code on GitHub ↗</a>
+          <a class="btn btn-outline btn-sm" href="case-study.html?project=smart-todo">Smart Todo case study ↗</a>
+          <a class="btn btn-outline btn-sm" href="writing-puzzle-engine.html">Previous: the answer is never stored ↗</a>
         </div>
-        <a class="cs-back" href="/#projects"> Back to all projects</a>
+        <a class="cs-back" href="/#projects">← Back to all projects</a>
       </div>
     </article>
   </main>
@@ -118,7 +118,7 @@
     <!-- Footer: logo, copyright and links - HTML -->
     <div class="container footer-inner">
       <a href="/" class="logo"><span class="logo-mark" aria-hidden="true">GG</span><span class="logo-text">Gopal <span>Gudipati</span></span></a>
-      <p>Software Developer � c <span id="year">2026</span></p>
+      <p>Software Developer · © <span id="year">2026</span></p>
       <nav class="footer-nav" aria-label="Footer">
         <a href="https://github.com/GOPAL715" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/v-s-s-s-gopal-gudipati/" target="_blank" rel="noopener">LinkedIn</a>
@@ -135,5 +135,4 @@
   <script src="script.js" defer></script>
 </body>
 </html>
-
 
