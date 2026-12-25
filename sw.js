@@ -1,6 +1,6 @@
 /* sw.js: service worker for offline loading. Language: JavaScript (Service Worker + Cache API).
    Strategy: network-first HTML, cache-first assets. Bump CACHE on releases. */
-var CACHE = "gopal-portfolio-v28";
+var CACHE = "gopal-portfolio-v29";
 /* Precache list: every file downloaded on install - JavaScript array */
 var SHELL = ["./", "./index.html", "./styles.css", "./script.js", "./case-study.html", "./case-study-content.js", "./case-studies.js", "./writing.html", "./writing-puzzle-engine.html", "./writing-db-scheduler.html", "./favicon.svg", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./venom-cursor.svg", "./venom-cursor-bite.svg"];
 

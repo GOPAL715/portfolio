@@ -1,4 +1,4 @@
-/* Case-study copy is based on the project repositories; avoid live metrics that age quickly. */
+/* Case-study copy is based on the project repositories; avoid live metrics that age quickly - JavaScript */
 window.CASE_STUDY_CONTENT = {
   "staynest": {
     tagline: "A rental experience connecting guests, hosts and administrators through one platform.",
